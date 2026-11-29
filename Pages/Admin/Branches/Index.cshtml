@@ -1,0 +1,60 @@
+@page
+@model BatteryPeykCustomers.Pages.Admin.Branches.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Branch[0].Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Branch[0].NewBatteries)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Branch[0].OldBatteries)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Branch[0].UsedBatteries)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Branch[0].WarrantyBatteries)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Branch) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.NewBatteries)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.OldBatteries)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.UsedBatteries)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.WarrantyBatteries)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

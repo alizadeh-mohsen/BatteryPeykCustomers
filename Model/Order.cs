@@ -19,9 +19,7 @@ namespace BatteryPeykCustomers.Model
         public int BatteryId { get; set; }
         public Battery? Battery { get; set; } = null!;
 
-        [Required]
-        public int TransactionId { get; set; }
-        public Transaction? Transaction { get; set; } = null!;
+        public ICollection<Transaction>? Transactions { get; set; } = new List<Transaction>();
 
         public DateTime PurchaseDate { get; set; }
 

@@ -10,7 +10,7 @@ namespace BatteryPeykCustomers.Model
         public DateTime Date { get; set; } = DateTime.Now;
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
-        public int Amount { get; set; }
+        public required int BranchId { get; set; }
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public required int CounterpartyId { get; set; }
@@ -18,9 +18,16 @@ namespace BatteryPeykCustomers.Model
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public required int ReasonId { get; set; }
 
+        public int BankAccountId { get; set; }
+
+        [Required(ErrorMessage = "این فیلد اجباری است")]
+        public int Amount { get; set; }
+
         public Reason? Reason { get; set; }
 
         public Counterparty? Counterparty { get; set; }
+
+        public Branch? Branch { get; set; }
 
         public string? Description { get; set; }
     }

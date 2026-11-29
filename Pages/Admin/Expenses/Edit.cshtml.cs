@@ -1,9 +1,9 @@
+using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using BatteryPeykCustomers.Model;
-using BatteryPeykCustomers.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace BatteryPeykCustomers.Pages.Admin.Expenses;
 
@@ -26,7 +26,9 @@ public class EditModel : PageModel
             return NotFound();
         }
 
-        var expense = await _context.Expense.FirstOrDefaultAsync(m => m.Id == id);
+        var expense = await _context.Expense
+             .Include(e => e.Counterparty).Include(e => e.Reason)
+            .FirstOrDefaultAsync(m => m.Id == id);
         if (expense is null)
         {
             return NotFound();
@@ -46,8 +48,14 @@ public class EditModel : PageModel
             return Page();
         }
 
+        var branch = await _context.Branch.FindAsync(Expense.BranchId);
         var counterparty = await _context.Counterparty.FindAsync(Expense.CounterpartyId);
         var reason = await _context.Reason.FindAsync(Expense.ReasonId);
+
+        if (branch is null)
+        {
+            ModelState.AddModelError(nameof(Expense.BranchId), "شعبه معتبر انتخاب کنید.");
+        }
 
         if (counterparty is null)
         {
@@ -65,6 +73,7 @@ public class EditModel : PageModel
             return Page();
         }
 
+        Expense.Branch = branch!;
         Expense.Counterparty = counterparty!;
         Expense.Reason = reason!;
         _context.Attach(Expense).State = EntityState.Modified;
@@ -90,10 +99,12 @@ public class EditModel : PageModel
 
     private async Task PopulateDropdownsAsync()
     {
-        var counterparties = await _context.Counterparty.OrderBy(c => c.Title).ToListAsync();
+        var BranchIdes = await _context.Branch.OrderBy(b => b.Name).ToListAsync();
+        var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
         var reasons = await _context.Reason.OrderBy(r => r.Title).ToListAsync();
 
-        ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Title", Expense?.CounterpartyId);
+        ViewData["BranchId"] = new SelectList(BranchIdes, "Id", "Name", Expense?.BranchId);
+        ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Name", Expense?.CounterpartyId);
         ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title", Expense?.ReasonId);
     }
 

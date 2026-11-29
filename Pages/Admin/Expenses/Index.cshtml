@@ -40,25 +40,21 @@ test
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Expense[0].Date)
+                تاریخ
+            </th>
+            <th>شعبه</th>
+            <th>
+                مبلغ
+            </th>
+            
+            <th>
+                بابت
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Expense[0].Amount)
+                طرف حساب
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Expense[0].CounterpartyId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Expense[0].ReasonId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Expense[0].Reason)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Expense[0].Counterparty)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Expense[0].Description)
+                توضیحات
             </th>
             <th></th>
         </tr>
@@ -67,6 +63,9 @@ test
 @foreach (var item in Model.Expense) {
         <tr>
                 <td>
+                    @Html.DisplayFor(model => item.Branch.Name)
+                </td>
+                <td>
                     @item.Date.ToShortDateString()
                 </td>
                 
@@ -74,16 +73,10 @@ test
                     @item.Amount.ToString("N0")
                 </td>
             <td>
-                @Html.DisplayFor(model => item.CounterpartyId)
+                @Html.DisplayFor(model => item.Reason.Title)
             </td>
             <td>
-                @Html.DisplayFor(model => item.ReasonId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Reason)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Counterparty)
+                @Html.DisplayFor(model => item.Counterparty.Name)
             </td>
             <td>
                 @Html.DisplayFor(model => item.Description)

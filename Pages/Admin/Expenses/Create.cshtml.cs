@@ -37,8 +37,14 @@ public class CreateModel : PageModel
             return Page();
         }
 
+        var branch = await _context.Branch.FindAsync(Expense.BranchId);
         var counterparty = await _context.Counterparty.FindAsync(Expense.CounterpartyId);
         var reason = await _context.Reason.FindAsync(Expense.ReasonId);
+
+        if (branch is null)
+        {
+            ModelState.AddModelError(nameof(Expense.BranchId), "شعبه معتبر انتخاب کنید.");
+        }
 
         if (counterparty is null)
         {
@@ -57,6 +63,7 @@ public class CreateModel : PageModel
         }
 
         Expense.Date = Date ?? DateTime.Today;
+        Expense.Branch = branch!;
         Expense.Counterparty = counterparty!;
         Expense.Reason = reason!;
 
@@ -68,10 +75,12 @@ public class CreateModel : PageModel
 
     private async Task PopulateDropdownsAsync()
     {
-        var counterparties = await _context.Counterparty.OrderBy(c => c.Title).ToListAsync();
+        var branches = await _context.Branch.OrderBy(b => b.Name).ToListAsync();
+        var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
         var reasons = await _context.Reason.OrderBy(r => r.Title).ToListAsync();
 
-        ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Title", Expense?.CounterpartyId);
+        ViewData["BranchId"] = new SelectList(branches, "Id", "Name", Expense?.BranchId);
+        ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Name", Expense?.CounterpartyId);
         ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title", Expense?.ReasonId);
     }
 }

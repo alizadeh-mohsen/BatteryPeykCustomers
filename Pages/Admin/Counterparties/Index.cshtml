@@ -14,7 +14,7 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Counterparty[0].Title)
+                @Html.DisplayNameFor(model => model.Counterparty[0].Name)
             </th>
            
             <th></th>
@@ -24,7 +24,7 @@
 @foreach (var item in Model.Counterparty) {
         <tr>
             <td>
-                @Html.DisplayFor(model => item.Title)
+                @Html.DisplayFor(model => item.Name)
             </td>
            
             <td>

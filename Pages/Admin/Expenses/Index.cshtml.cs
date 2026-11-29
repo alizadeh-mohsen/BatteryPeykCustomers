@@ -28,7 +28,9 @@ public class IndexModel : PageModel
         TimeSpan ts = new TimeSpan(11, 59, 59);
 
         IQueryable<Expense> query = _context.Expense
-             //.Include(e => e.Counterparty).Include(e => e.Reason)
+             .Include(e => e.Branch)
+             .Include(e => e.Counterparty)
+             .Include(e => e.Reason)
              .OrderByDescending(c => c.Id);
         if (From != null && To != null)
         {

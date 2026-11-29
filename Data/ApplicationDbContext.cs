@@ -41,7 +41,7 @@ namespace BatteryPeykCustomers.Data
                     .HasIndex(x => new
                     {
                         x.AmperId,
-                        x.BatteryBrandId
+                        x.BrandId
                     })
                     .IsUnique();
             builder.Entity<NewBattery>()
@@ -79,9 +79,9 @@ namespace BatteryPeykCustomers.Data
                     .HasIndex(x => x.AccountNumber)
                     .IsUnique();
 
-            builder.Entity<Branch>()
-                    .HasIndex(x => x.Code)
-                    .IsUnique();
+            //builder.Entity<Branch>()
+            //        .HasIndex(x => x.Code)
+            //        .IsUnique();
 
             builder.Entity<Customer>()
                     .HasIndex(x => x.Phone)

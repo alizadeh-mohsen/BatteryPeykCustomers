@@ -1,8 +1,8 @@
+using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using BatteryPeykCustomers.Model;
-using BatteryPeykCustomers.Data;
 
 namespace BatteryPeykCustomers.Pages.Admin.Expenses;
 
@@ -25,7 +25,9 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        var expense = await _context.Expense.FirstOrDefaultAsync(m => m.Id == id);
+        var expense = await _context.Expense
+            .Include(e => e.Branch)
+            .FirstOrDefaultAsync(m => m.Id == id);
         if (expense is null)
         {
             return NotFound();

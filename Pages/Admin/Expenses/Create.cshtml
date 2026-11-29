@@ -26,10 +26,19 @@
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>
+                <label asp-for="Expense.BranchId" class="control-label">شعبه</label>
+                <select asp-for="Expense.BranchId" class="form-select" asp-items="ViewBag.BranchId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Expense.BranchId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
                 <label asp-for="Expense.Amount" class="control-label"></label>
                 <input asp-for="Expense.Amount" class="form-control" aria-required="true" />
                 <span asp-validation-for="Expense.Amount" class="text-danger"></span>
             </div>
+        
             <div class="form-group">
                 <span class="text-danger">*</span>
                 <label asp-for="Expense.CounterpartyId" class="control-label">طرف حساب</label>

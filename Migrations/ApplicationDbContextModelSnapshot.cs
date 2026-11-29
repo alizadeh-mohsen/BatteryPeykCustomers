@@ -77,20 +77,17 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("AmperId")
                         .HasColumnType("int");
 
-                    b.Property<int>("BatteryBrandId")
-                        .HasColumnType("int");
-
                     b.Property<int>("BatteryType")
                         .HasColumnType("int");
 
-                    b.Property<int?>("BrandId")
+                    b.Property<int>("BrandId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("BrandId");
 
-                    b.HasIndex("AmperId", "BatteryBrandId")
+                    b.HasIndex("AmperId", "BrandId")
                         .IsUnique();
 
                     b.ToTable("Battery");
@@ -104,18 +101,11 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("Code")
-                        .IsUnique();
 
                     b.ToTable("Branch");
                 });
@@ -151,7 +141,7 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Title")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -298,6 +288,12 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("Amount")
                         .HasColumnType("int");
 
+                    b.Property<int>("BankAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BranchId")
+                        .HasColumnType("int");
+
                     b.Property<int>("CounterpartyId")
                         .HasColumnType("int");
 
@@ -311,6 +307,8 @@ namespace BatteryPeykCustomers.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BranchId");
 
                     b.HasIndex("CounterpartyId");
 
@@ -409,12 +407,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("Sms")
                         .HasColumnType("int");
 
-                    b.Property<int>("TransactionId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("TransactionId1")
-                        .HasColumnType("int");
-
                     b.Property<int>("VehicleId")
                         .HasColumnType("int");
 
@@ -423,8 +415,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.HasIndex("BatteryId");
 
                     b.HasIndex("CustomerId");
-
-                    b.HasIndex("TransactionId1");
 
                     b.HasIndex("VehicleId");
 
@@ -494,8 +484,17 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("BankAccountId")
                         .HasColumnType("int");
 
+                    b.Property<int>("BranchId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CounterpartyId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("OrderId")
                         .HasColumnType("int");
@@ -509,6 +508,12 @@ namespace BatteryPeykCustomers.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("BankAccountId");
+
+                    b.HasIndex("BranchId");
+
+                    b.HasIndex("CounterpartyId");
+
+                    b.HasIndex("OrderId");
 
                     b.HasIndex("ReasonId");
 
@@ -872,7 +877,9 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasOne("BatteryPeykCustomers.Model.Brand", "Brand")
                         .WithMany()
-                        .HasForeignKey("BrandId");
+                        .HasForeignKey("BrandId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Amper");
 
@@ -900,6 +907,12 @@ namespace BatteryPeykCustomers.Migrations
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.Expense", b =>
                 {
+                    b.HasOne("BatteryPeykCustomers.Model.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("BatteryPeykCustomers.Model.Counterparty", "Counterparty")
                         .WithMany()
                         .HasForeignKey("CounterpartyId")
@@ -911,6 +924,8 @@ namespace BatteryPeykCustomers.Migrations
                         .HasForeignKey("ReasonId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Branch");
 
                     b.Navigation("Counterparty");
 
@@ -969,10 +984,6 @@ namespace BatteryPeykCustomers.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BatteryPeykCustomers.Model.Transaction", "Transaction")
-                        .WithMany()
-                        .HasForeignKey("TransactionId1");
-
                     b.HasOne("BatteryPeykCustomers.Model.Vehicle", "Vehicle")
                         .WithMany()
                         .HasForeignKey("VehicleId")
@@ -982,8 +993,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.Navigation("Battery");
 
                     b.Navigation("Customer");
-
-                    b.Navigation("Transaction");
 
                     b.Navigation("Vehicle");
                 });
@@ -1015,11 +1024,31 @@ namespace BatteryPeykCustomers.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("BatteryPeykCustomers.Model.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BatteryPeykCustomers.Model.Counterparty", "Counterparty")
+                        .WithMany()
+                        .HasForeignKey("CounterpartyId");
+
+                    b.HasOne("BatteryPeykCustomers.Model.Order", "Order")
+                        .WithMany("Transactions")
+                        .HasForeignKey("OrderId");
+
                     b.HasOne("BatteryPeykCustomers.Model.Reason", "Reason")
                         .WithMany()
                         .HasForeignKey("ReasonId");
 
                     b.Navigation("BankAccount");
+
+                    b.Navigation("Branch");
+
+                    b.Navigation("Counterparty");
+
+                    b.Navigation("Order");
 
                     b.Navigation("Reason");
                 });
@@ -1149,6 +1178,11 @@ namespace BatteryPeykCustomers.Migrations
             modelBuilder.Entity("BatteryPeykCustomers.Model.Customer", b =>
                 {
                     b.Navigation("Orders");
+                });
+
+            modelBuilder.Entity("BatteryPeykCustomers.Model.Order", b =>
+                {
+                    b.Navigation("Transactions");
                 });
 #pragma warning restore 612, 618
         }
