@@ -15,3 +15,5 @@
 	}
 	)
 7- uploadimage <form method="post" enctype="multipart/form-data">
+
+Persian Date Picker: https://github.com/Mds92/MD.BootstrapPersianDateTimePicker

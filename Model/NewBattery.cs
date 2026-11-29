@@ -10,7 +10,7 @@ namespace BatteryPeykCustomers.Model
         public int BatteryId { get; set; }
         public required Battery Battery { get; set; }
 
-        public int? BranchId { get; set; }
+        public required int BranchId { get; set; }
         public Branch? Branch { get; set; }
 
         [Required(ErrorMessage = "سود را وارد کنید")]

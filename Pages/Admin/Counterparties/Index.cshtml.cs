@@ -1,8 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
+using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using BatteryPeykCustomers.Model;
-using BatteryPeykCustomers.Data;
 
 namespace BatteryPeykCustomers.Pages.Admin.Counterparties;
 

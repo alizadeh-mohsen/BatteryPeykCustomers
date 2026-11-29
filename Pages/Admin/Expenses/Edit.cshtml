@@ -1,11 +1,11 @@
 @page
-@model BatteryPeykCustomers.Pages.ExpensePages.CreateModel
+@model BatteryPeykCustomers.Pages.Admin.Expenses.EditModel
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Edit";
 }
 
-<h1>Create</h1>
+<h1>Edit</h1>
 
 <h4>Expense</h4>
 <hr />
@@ -13,6 +13,7 @@
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Expense.Id" />
             <div class="form-group">
                 <label asp-for="Expense.Date" class="control-label"></label>
                 <input asp-for="Expense.Date" class="form-control" />
@@ -26,25 +27,19 @@
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>
-                <label asp-for="Expense.CounterpartyId" class="control-label"></label>
-                <input asp-for="Expense.CounterpartyId" class="form-control" aria-required="true"/>
+                <label asp-for="Expense.CounterpartyId" class="control-label">طرف حساب</label>
+                <select asp-for="Expense.CounterpartyId" class="form-select" asp-items="ViewBag.CounterpartyId" aria-required="true">
+                    <option value="">انتخاب طرف حساب</option>
+                </select>
                 <span asp-validation-for="Expense.CounterpartyId" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>
-                <label asp-for="Expense.ReasonId" class="control-label"></label>
-                <input asp-for="Expense.ReasonId" class="form-control" aria-required="true"/>
+                <label asp-for="Expense.ReasonId" class="control-label">بابت</label>
+                <select asp-for="Expense.ReasonId" class="form-select" asp-items="ViewBag.ReasonId" aria-required="true">
+                    <option value="">انتخاب دلیل</option>
+                </select>
                 <span asp-validation-for="Expense.ReasonId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Expense.Reason" class="control-label"></label>
-                <input asp-for="Expense.Reason" class="form-control" />
-                <span asp-validation-for="Expense.Reason" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Expense.Counterparty" class="control-label"></label>
-                <input asp-for="Expense.Counterparty" class="form-control" />
-                <span asp-validation-for="Expense.Counterparty" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Expense.Description" class="control-label"></label>
@@ -52,7 +47,7 @@
                 <span asp-validation-for="Expense.Description" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Save" class="btn btn-primary" />
             </div>
         </form>
     </div>

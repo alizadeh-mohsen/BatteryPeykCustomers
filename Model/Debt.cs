@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BatteryPeykCustomers.Model
 {
@@ -14,9 +13,6 @@ namespace BatteryPeykCustomers.Model
         public long Amount { get; set; }
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
-        public string? Description { get; set; }
-
-        [Required(ErrorMessage = "این فیلد اجباری است")]
         public int CounterpartyId { get; set; }
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
@@ -26,11 +22,10 @@ namespace BatteryPeykCustomers.Model
 
         public bool Settled { get; set; } = false;
 
-        [ForeignKey(nameof(ReasonId))]
-        public Reason Reason { get; set; } = null!;
+        public Reason? Reason { get; set; }
 
-        [ForeignKey(nameof(CounterpartyId))]
-        public Counterparty Counterparty { get; set; } = null!;
+        public Counterparty? Counterparty { get; set; }
 
+        public string? Description { get; set; }
     }
 }

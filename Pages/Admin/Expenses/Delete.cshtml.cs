@@ -4,16 +4,18 @@ using Microsoft.EntityFrameworkCore;
 using BatteryPeykCustomers.Model;
 using BatteryPeykCustomers.Data;
 
-namespace BatteryPeykCustomers.Pages.ExpensePages;
+namespace BatteryPeykCustomers.Pages.Admin.Expenses;
 
-public class DetailsModel : PageModel
+public class DeleteModel : PageModel
 {
     private readonly ApplicationDbContext _context;
-    public DetailsModel(ApplicationDbContext context)
+
+    public DeleteModel(ApplicationDbContext context)
     {
         _context = context;
     }
 
+    [BindProperty]
     public Expense Expense { get; set; } = default!;
 
     public async Task<IActionResult> OnGetAsync(int? id)
@@ -34,5 +36,23 @@ public class DetailsModel : PageModel
         }
 
         return Page();
+    }
+
+    public async Task<IActionResult> OnPostAsync(int? id)
+    {
+        if (id is null)
+        {
+            return NotFound();
+        }
+
+        var expense = await _context.Expense.FindAsync(id);
+        if (expense != null)
+        {
+            Expense = expense;
+            _context.Expense.Remove(Expense);
+            await _context.SaveChangesAsync();
+        }
+
+        return RedirectToPage("./Index");
     }
 }

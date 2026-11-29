@@ -12,7 +12,6 @@ namespace BatteryPeykCustomers.Model
 
         public DateTime Date { get; set; } = DateTime.Now;
 
-        [Required(ErrorMessage = "این فیلد اجباری است")]
         public string? Description { get; set; }
 
     }

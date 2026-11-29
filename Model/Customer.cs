@@ -17,12 +17,12 @@ namespace BatteryPeykCustomers.Model
         public required string Phone { get; set; }
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
-        [MaxLength(50)]
         public required string Name { get; set; }
 
         public string? Address { get; set; }
 
         public ICollection<Order> Orders { get; set; } = new List<Order>();
+
         public OwnerType CustomerType { get; set; }
 
 

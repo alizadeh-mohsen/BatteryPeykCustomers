@@ -1,5 +1,4 @@
 ﻿using BatteryPeykCustomers.Helpers.Enums;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BatteryPeykCustomers.Model
 {
@@ -16,8 +15,7 @@ namespace BatteryPeykCustomers.Model
         public TransactionType TransactionType { get; set; }
 
         public Reason? Reason { get; set; }
-        [ForeignKey("BankAccountId")]
-        public required BankAccount BankAccount { get; set; }
+        public BankAccount? BankAccount { get; set; }
 
     }
 }

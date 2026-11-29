@@ -7,13 +7,13 @@ namespace BatteryPeykCustomers.Model
         [Key]
         public int Id { get; set; }
         public int BatteryId { get; set; }
-        public required Battery Battery { get; set; }
+        public Battery? Battery { get; set; }
 
-        public int? BranchId { get; set; }
+        public required int BranchId { get; set; }
         public Branch? Branch { get; set; }
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
-        public int Quantity { get; set; }
+        public required int Quantity { get; set; }
 
     }
 }

@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BatteryPeykCustomers.Model
 {
@@ -10,7 +9,6 @@ namespace BatteryPeykCustomers.Model
 
         public int BatteryId { get; set; }
 
-        [ForeignKey("BatteryId")]
         public Battery? Battery { get; set; }
 
         public long Amount { get; set; }
