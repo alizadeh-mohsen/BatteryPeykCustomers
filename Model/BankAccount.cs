@@ -14,6 +14,7 @@ namespace BatteryPeykCustomers.Model
         [Required(ErrorMessage = "این فیلد اجباری است")]
 
         public required string AccountNumber { get; set; }
+        public bool IsDefault { get; set; } = false;
 
     }
 }

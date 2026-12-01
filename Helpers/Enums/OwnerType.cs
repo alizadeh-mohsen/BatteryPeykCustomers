@@ -7,6 +7,6 @@ namespace BatteryPeykCustomers.Helpers.Enums
         [Display(Name = "شخصی")]
         Individual,
         [Display(Name = "شرکتی")]
-        Company
+        Brand
     }
 }

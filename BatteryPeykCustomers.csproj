@@ -47,10 +47,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Pages\Admin\Branches\NewBatteries\Discount.cshtml.cs" />
     <Compile Remove="Pages\Admin\Expenses\Index_old.cshtml.cs" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Remove="Pages\Admin\Branches\NewBatteries\Discount.cshtml" />
     <Content Remove="Pages\Admin\Expenses\Index_old.cshtml" />
   </ItemGroup>
 
@@ -70,6 +72,13 @@
     </PackageReference>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="QuestPDF" Version="2026.9.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+    <Folder Include="Pages\Admin\Branches\UsedBatteries\" />
+    <Folder Include="Pages\Admin\Branches\WarrantyBatteries\" />
+    <Folder Include="Pages\Admin\Branches\OldBatteries\" />
   </ItemGroup>
 
 </Project>

@@ -7,9 +7,13 @@ namespace BatteryPeykCustomers.Model
         [Key]
         public int Id { get; set; }
 
-        public int BatteryId { get; set; }
+        public int AmperId { get; set; }
 
-        public Battery? Battery { get; set; }
+        public int BrandId { get; set; }
+
+        public Amper Amper { get; set; } = null!;
+
+        public Brand? Brand { get; set; } = null!;
 
         public long Amount { get; set; }
 

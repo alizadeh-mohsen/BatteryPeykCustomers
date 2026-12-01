@@ -1,9 +1,10 @@
 @page
-@model BatteryPeykCustomers.Pages.Admin.Transactions.CreateModel
+@model BatteryPeykCustomers.Pages.Admin.TransactionPages.CreateModel
 
 @{
     ViewData["Title"] = "Create";
 }
+<link rel="stylesheet" href="~/css/persianDatepicker-default.css" />
 
 <h1>Create</h1>
 
@@ -13,35 +14,21 @@
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Transaction.Date" class="control-label"></label>
-                <input asp-for="Transaction.Date" class="form-control" />
-                <span asp-validation-for="Transaction.Date" class="text-danger"></span>
+            <div class="form-group mb-3">
+                تاریخ
+                <input type="text" id="input1" class="form-control" />
+                <input style="display:none" type="text" id="from" asp-for="Transaction.Date" />
             </div>
             <div class="form-group">
-                <label asp-for="Transaction.BranchId" class="control-label"></label>
-                <input asp-for="Transaction.BranchId" class="form-control" />
-                <span asp-validation-for="Transaction.BranchId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Transaction.CounterpartyId" class="control-label"></label>
-                <input asp-for="Transaction.CounterpartyId" class="form-control" />
-                <span asp-validation-for="Transaction.CounterpartyId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Transaction.BankAccountId" class="control-label"></label>
-                <input asp-for="Transaction.BankAccountId" class="form-control" />
-                <span asp-validation-for="Transaction.BankAccountId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Transaction.OrderId" class="control-label"></label>
-                <input asp-for="Transaction.OrderId" class="form-control" />
-                <span asp-validation-for="Transaction.OrderId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Transaction.ReasonId" class="control-label"></label>
-                <input asp-for="Transaction.ReasonId" class="form-control" />
-                <span asp-validation-for="Transaction.ReasonId" class="text-danger"></span>
+                <span class="text-danger">*</span>
+                <label asp-for="Transaction.TransactionType" class="control-label">نوع تراکنش</label>
+                <select asp-for="Transaction.TransactionType"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.TransactionType>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Transaction.TransactionType" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Transaction.Amount" class="control-label"></label>
@@ -49,38 +36,39 @@
                 <span asp-validation-for="Transaction.Amount" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Transaction.TransactionType" class="control-label"></label>
-                <input asp-for="Transaction.TransactionType" class="form-control" />
-                <span asp-validation-for="Transaction.TransactionType" class="text-danger"></span>
+                <label asp-for="Transaction.BranchId" class="control-label"></label>
+                <select asp-for="Transaction.BranchId" class="form-select" asp-items="ViewBag.BranchId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Transaction.BranchId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Transaction.CounterpartyId" class="control-label"></label>
+                <select asp-for="Transaction.CounterpartyId" class="form-select" asp-items="ViewBag.CounterpartyId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Transaction.CounterpartyId" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Transaction.Branch" class="control-label"></label>
-                <input asp-for="Transaction.Branch" class="form-control" />
-                <span asp-validation-for="Transaction.Branch" class="text-danger"></span>
+                <label asp-for="Transaction.BankAccountId" class="control-label"></label>
+                <select asp-for="Transaction.BankAccountId" class="form-select" asp-items="ViewBag.BankAccountId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Transaction.BankAccountId" class="text-danger"></span>
             </div>
+         
             <div class="form-group">
-                <label asp-for="Transaction.Counterparty" class="control-label"></label>
-                <input asp-for="Transaction.Counterparty" class="form-control" />
-                <span asp-validation-for="Transaction.Counterparty" class="text-danger"></span>
+                <label asp-for="Transaction.ReasonId" class="control-label"></label>
+                <select asp-for="Transaction.ReasonId" class="form-select" asp-items="ViewBag.ReasonId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Transaction.ReasonId" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Transaction.BankAccount" class="control-label"></label>
-                <input asp-for="Transaction.BankAccount" class="form-control" />
-                <span asp-validation-for="Transaction.BankAccount" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Transaction.Reason" class="control-label"></label>
-                <input asp-for="Transaction.Reason" class="form-control" />
-                <span asp-validation-for="Transaction.Reason" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Transaction.Order" class="control-label"></label>
-                <input asp-for="Transaction.Order" class="form-control" />
-                <span asp-validation-for="Transaction.Order" class="text-danger"></span>
-            </div>
+            
             <div class="form-group">
                 <label asp-for="Transaction.Description" class="control-label"></label>
-                <input asp-for="Transaction.Description" class="form-control" />
+                <textarea asp-for="Transaction.Description" class="form-control" /></textarea>
                 <span asp-validation-for="Transaction.Description" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -94,6 +82,26 @@
     <a asp-page="./Index">Back to List</a>
 </div>
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/persianDatepicker.js"></script>
+
+    <script>
+        $(function () {
+
+            $("#input1, #input2").persianDatepicker({
+                cellWidth: 30,
+                cellHeight: 30,
+                fontSize: 14,
+
+                onSelect: function () {
+                    let date = $("#input1").attr("data-gdate");
+                    $("#Date").val(date);
+                }
+            });
+
+        });
+    </script>
 }

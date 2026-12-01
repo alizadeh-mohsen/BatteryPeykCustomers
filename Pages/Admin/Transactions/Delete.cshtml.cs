@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
-namespace BatteryPeykCustomers.Pages.Admin.Transactions;
+namespace BatteryPeykCustomers.Pages.Admin.TransactionPages;
 
 public class DeleteModel : PageModel
 {

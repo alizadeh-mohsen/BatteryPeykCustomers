@@ -22,9 +22,9 @@ namespace BatteryPeykCustomers.Model
 
         public bool Settled { get; set; } = false;
 
-        public Reason? Reason { get; set; }
+        public Reason Reason { get; set; } = null!;
 
-        public Counterparty? Counterparty { get; set; }
+        public Counterparty Counterparty { get; set; } = null!;
 
         public string? Description { get; set; }
     }

@@ -1,5 +1,5 @@
 @page
-@model BatteryPeykCustomers.Pages.Admin.Transactions.DetailsModel
+@model BatteryPeykCustomers.Pages.Admin.TransactionPages.DetailsModel
 
 @{
     ViewData["Title"] = "Details";
@@ -16,6 +16,18 @@
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Transaction.Date)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Transaction.TransactionType)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Transaction.TransactionType)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Transaction.Amount)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Transaction.Amount)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Transaction.BranchId)
@@ -46,18 +58,6 @@
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Transaction.ReasonId)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Transaction.Amount)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Transaction.Amount)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Transaction.TransactionType)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Transaction.TransactionType)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Transaction.Branch)

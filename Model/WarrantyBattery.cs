@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using BatteryPeykCustomers.Helpers.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace BatteryPeykCustomers.Model
 {
@@ -6,11 +7,20 @@ namespace BatteryPeykCustomers.Model
     {
         [Key]
         public int Id { get; set; }
-        public int BatteryId { get; set; }
-        public Battery? Battery { get; set; }
+        public int AmperId { get; set; }
 
-        public required int BranchId { get; set; }
-        public Branch? Branch { get; set; }
+        public int BrandId { get; set; }
+
+        public BatteryType BatteryType { get; set; }
+
+        public string Title => $"{Brand?.Title} {Amper?.Title}";
+
+        public Amper Amper { get; set; } = null!;
+
+        public Brand? Brand { get; set; } = null!;
+
+        public int BranchId { get; set; }
+        public Branch Branch { get; set; } = null!;
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public int Quantity { get; set; }
