@@ -17,14 +17,10 @@
             </div>
             <div class="form-group mb-2">
                 باتری
-                <select asp-for="Battery.BrandId" class="form-select" asp-items="ViewBag.BrandId"><option value=""></option></select>
+                <select asp-for="Battery.BatteryId" class="form-select" asp-items="ViewBag.BatteryId"><option value=""></option></select>
             </div>
             <div class="form-group mb-2">
-                آمپر
-                <select asp-for="Battery.AmperId" class="form-select" asp-items="ViewBag.AmperId"><option value=""></option></select>
-            </div>
-            <div class="form-group mb-2">
-               تعداد ورود
+                تعداد ورود
                 <input asp-for="Battery.Quantity" class="form-control" />
                 <span asp-validation-for="Battery.Quantity" class="text-danger"></span>
             </div>

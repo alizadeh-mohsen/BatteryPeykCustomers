@@ -24,8 +24,8 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
                 return NotFound();
             }
 
-            var battery = await _context.NewBattery.Include(b => b.Brand).Include(b => b.Branch)
-                .Include(b => b.Amper).FirstOrDefaultAsync(m => m.Id == id);
+            var battery = await _context.NewBattery.Include(b => b.Battery).Include(b => b.Branch)
+                .FirstOrDefaultAsync(m => m.Id == id);
             if (battery == null)
             {
                 return NotFound();

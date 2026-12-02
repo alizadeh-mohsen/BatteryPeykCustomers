@@ -7,26 +7,17 @@ namespace BatteryPeykCustomers.Model
     {
         [Key]
         public int Id { get; set; }
-
-        public int AmperId { get; set; }
-
-        public int BrandId { get; set; }
+        public int BatteryId { get; set; }
+        public int BranchId { get; set; }
 
         public BatteryType BatteryType { get; set; }
-
-        public Amper? Amper { get; set; }
-
-        public Brand? Brand { get; set; }
-
-        public int BranchId { get; set; }
+        public Battery? Battery { get; set; }
         public Branch? Branch { get; set; }
-
-        [Required(ErrorMessage = "سود را وارد کنید")]
-        public int Profit { get; set; }
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public int Quantity { get; set; }
 
+        [Required(ErrorMessage = "این فیلد اجباری است")]
         public int AlertQuantity { get; set; }
 
     }

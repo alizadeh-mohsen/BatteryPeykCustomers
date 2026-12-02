@@ -27,10 +27,10 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
         {
             var batteries = await _context.NewBattery.ToListAsync();
 
-            foreach (var battery in batteries)
-            {
-                battery.Profit = Convert.ToInt32(battery.Profit / (1 - Discount / 100));
-            }
+            //foreach (var battery in batteries)
+            //{
+            //    battery.Profit = Convert.ToInt32(battery.Profit / (1 - Discount / 100));
+            //}
 
             await _context.SaveChangesAsync();
             TempData["success"] = "تخفیف اعمال شد";
@@ -43,10 +43,10 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
 
             var batteries = await _context.NewBattery.ToListAsync();
 
-            foreach (var battery in batteries)
-            {
-                battery.Profit = Convert.ToInt32(battery.Profit * (1 - Discount / 100));
-            }
+            //foreach (var battery in batteries)
+            //{
+            //    battery.Profit = Convert.ToInt32(battery.Profit * (1 - Discount / 100));
+            //}
 
             await _context.SaveChangesAsync();
             TempData["success"] = "تخفیف اعمال شد";

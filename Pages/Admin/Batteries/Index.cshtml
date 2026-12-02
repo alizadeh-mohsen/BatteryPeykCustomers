@@ -1,0 +1,64 @@
+@page
+@model BatteryPeykCustomers.Pages.Admin.Batteries.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            
+            <th>
+                باتری
+            </th>
+            
+            <th>
+                نوع باتری
+            </th>
+            <th>
+                سود
+            </th>
+            <th>
+                مدت گارانتی
+            </th>
+            <th>
+                عمر مفید
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Battery)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Title)
+                </td>
+            
+                <td>
+                    @Html.DisplayFor(model => item.BatteryType)
+                </td>
+                <td>
+                    @item.Profit.ToString("N0")
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Guaranty)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.LifeExpectancy)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

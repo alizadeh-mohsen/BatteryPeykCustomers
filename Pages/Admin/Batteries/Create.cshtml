@@ -1,0 +1,68 @@
+@page
+@model BatteryPeykCustomers.Pages.Admin.Batteries.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Battery</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-2">
+                باتری
+                <select asp-for="Battery.BrandId" class="form-select" asp-items="ViewBag.BrandId">
+                    <option value=""></option>
+                </select>
+            </div>
+            <div class="form-group mb-2">
+                آمپر
+                <select asp-for="Battery.AmperId" class="form-select" asp-items="ViewBag.AmperId">
+                    <option value=""></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Battery.BatteryType" class="control-label">نوع باتری</label>
+                <select asp-for="Battery.BatteryType"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryType>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Battery.BatteryType" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                سود
+                <input type="text" id="numberInput" asp-for="Battery.Profit" class="form-control" />
+                <lable id="amount"></lable>
+                <span asp-validation-for="Battery.Profit" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Battery.Guaranty" class="control-label"></label>
+                <input asp-for="Battery.Guaranty" class="form-control" />
+                <span asp-validation-for="Battery.Guaranty" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Battery.LifeExpectancy" class="control-label"></label>
+                <input asp-for="Battery.LifeExpectancy" class="form-control" />
+                <span asp-validation-for="Battery.LifeExpectancy" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

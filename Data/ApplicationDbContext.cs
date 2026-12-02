@@ -12,6 +12,7 @@ namespace BatteryPeykCustomers.Data
         }
         public DbSet<Amper> Amper { get; set; }
         public DbSet<BankAccount> BankAccount { get; set; }
+        public DbSet<Battery> Battery { get; set; }
         public DbSet<Brand> Brand { get; set; }
         public DbSet<Branch> Branch { get; set; }
         public DbSet<Counterparty> Counterparty { get; set; }
@@ -37,27 +38,25 @@ namespace BatteryPeykCustomers.Data
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
-            //builder.Entity<Battery>()
-            //        .HasIndex(x => new
-            //        {
-            //            x.AmperId,
-            //            x.BrandId
-            //        })
-            //        .IsUnique();
+            builder.Entity<Battery>()
+                    .HasIndex(x => new
+                    {
+                        x.AmperId,
+                        x.BrandId
+                    })
+                    .IsUnique();
             builder.Entity<NewBattery>()
                     .HasIndex(x => new
                     {
                         x.BranchId,
-                        x.AmperId,
-                        x.BrandId
+                        x.BatteryId
                     })
                     .IsUnique();
             builder.Entity<OldBattery>()
                     .HasIndex(x => new
                     {
                         x.BranchId,
-                        x.AmperId,
-                        x.BrandId
+                        x.BatteryId
                     })
                     .IsUnique();
 
@@ -65,8 +64,7 @@ namespace BatteryPeykCustomers.Data
                     .HasIndex(x => new
                     {
                         x.BranchId,
-                        x.AmperId,
-                        x.BrandId
+                        x.BatteryId
                     })
                     .IsUnique();
 
@@ -74,8 +72,7 @@ namespace BatteryPeykCustomers.Data
                     .HasIndex(x => new
                     {
                         x.BranchId,
-                        x.AmperId,
-                        x.BrandId
+                        x.BatteryId
                     })
                     .IsUnique();
 

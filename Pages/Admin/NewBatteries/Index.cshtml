@@ -45,14 +45,11 @@
             </div>
             <div class="form-group mb-2">
                 باتری
-                <select asp-for="SelectedBrand" class="form-select" asp-items="Model.BrandList">
+                <select asp-for="SelectedBattery" class="form-select" asp-items="Model.BatteryList">
                     <option value=""></option>
                 </select>
             </div>
-            <div class="form-group mb-2">
-                آمپر
-                <select asp-for="SelectedAmper" class="form-select" asp-items="Model.AmperList"><option value=""></option></select>
-            </div>
+           
          @*    <div class="form-check my-3 form-check-reverse">
                 <label for="ZeroQuantity">عدم نمایش موجودی صفر</label>
 
@@ -74,15 +71,11 @@
             <th>
                 باتری
             </th>
-            <th>
-                آمپر
-            </th>
+           
             <th class="text-center">
                 موجودی
             </th>
-            <th>
-                سود
-            </th>
+          
             <th class="text-center">
                 تعداد هشدار
             </th>
@@ -97,19 +90,15 @@
                     @Html.DisplayFor(modelItem => item.Branch.Name)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Brand.Title)
+                    @Html.DisplayFor(modelItem => item.Battery.Title)
                 </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Amper.Title)
-                </td>
+                
                 <td class="text-center">
                     <span class="@(item.Quantity <= item.AlertQuantity ? "text-danger" : "text-success")">
                         @Html.DisplayFor(modelItem => item.Quantity)
                     </span>
                 </td>
-                <td>
-                    @item.Profit.ToString("N0")
-                </td>
+              
                 <td class="text-center">
                     @Html.DisplayFor(modelItem => item.AlertQuantity)
                 </td>

@@ -19,13 +19,12 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
 
         public async Task<IActionResult> OnGetAsync()
         {
-            var amperQuery = _context.Amper.OrderBy(c => c.Amperage) as IQueryable<Amper>;
-            var titleQuery = _context.Brand.OrderBy(c => c.Title) as IQueryable<Brand>;
+
+            var titleQuery = _context.Battery.OrderBy(c => c.Title) as IQueryable<Battery>;
             var branchQuery = _context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
 
 
-            ViewData["AmperId"] = new SelectList(await amperQuery.ToListAsync(), "Id", "Title");
-            ViewData["BrandId"] = new SelectList(await titleQuery.ToListAsync(), "Id", "Title");
+            ViewData["BatteryId"] = new SelectList(await titleQuery.ToListAsync(), "Id", "Title");
             ViewData["BranchId"] = new SelectList(await branchQuery.ToListAsync(), "Id", "Name");
             return Page();
         }
@@ -41,12 +40,8 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
                 return Page();
             }
 
-            var dbBattery = _context.NewBattery.Include(b => b.Amper)
-                                                .Include(b => b.Brand)
-                                                .Include(b => b.Branch)
-                .FirstOrDefault(b => b.BranchId == Battery.BranchId &&
-                                b.AmperId == Battery.AmperId &&
-                                b.BrandId == Battery.BrandId);
+            var dbBattery = _context.NewBattery.FirstOrDefault(b => b.BranchId == Battery.BranchId &&
+                                b.BatteryId == Battery.BatteryId);
             if (dbBattery != null)
             {
                 TempData["error"] = "باتری قبلاً ثبت شده است.";

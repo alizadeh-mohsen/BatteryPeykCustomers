@@ -43,12 +43,12 @@ namespace BatteryPeykCustomers.Controllers
             {
                 carDtos.Add(new CarDto
                 {
-                    Battery = order.Battery?.Brand?.Title,
+                    Battery = order.Battery?.Battery?.Title,
                     Make = order.Vehicle.Name,
-                    Expire = setExpire(order.PurchaseDate, order.Battery.Brand.Warranty),
+                    Expire = setExpire(order.PurchaseDate, order.Battery.Battery.Guaranty),
                     PurchaseDate = order.PurchaseDate.ToShortDateString(),
-                    ReplacementDate = setReplacementDate(order.PurchaseDate, order.Battery.Brand.LifeExpectancy),
-                    Status = setStatus(order.PurchaseDate, order.Battery.Brand.Warranty),
+                    ReplacementDate = setReplacementDate(order.PurchaseDate, order.Battery.Battery.LifeExpectancy),
+                    Status = setStatus(order.PurchaseDate, order.Battery.Battery.Guaranty),
                     BatteryAge = DateTime.Now.Date == order.PurchaseDate.Date ? "0"
                     : DateTime.Today.Subtract(order.PurchaseDate).TotalDays.ToString(),
                     IsBrand = customer.CustomerType == OwnerType.Brand,

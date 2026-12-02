@@ -22,20 +22,17 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
         public async Task<IActionResult> OnGetAsync()
         {
             var batteriesQuery = _context.NewBattery
-                .Include(b => b.Brand)
-                .Include(b => b.Amper)
+                .Include(b => b.Battery)
                 .Include(b => b.Branch)
                 .Where(b => b.Quantity > 0)
                 .Select(g => new NewBattery
                 {
-                    Brand = g.Brand,
-                    Amper = g.Amper,
+                    Battery = g.Battery,
                     Branch = g.Branch,
                     Quantity = g.Quantity
                 })
                 .OrderBy(b => b.Branch!.Name)
-                .ThenBy(b => b.Brand!.Title)
-                .ThenBy(b => b.Amper.Title)
+                .ThenBy(b => b.Battery!.Title)
                  as IQueryable<NewBattery>;
             var batteries = await batteriesQuery.ToListAsync();
 
@@ -93,14 +90,12 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
                         columns.RelativeColumn(3);
                         columns.RelativeColumn(3);
                         columns.RelativeColumn(3);
-                        columns.RelativeColumn(3);
                     });
 
                     table.Header(header =>
                     {
                         header.Cell().Element(CellStyle).AlignLeft().Text("شعبه").Bold();
                         header.Cell().Element(CellStyle).AlignLeft().Text("موجودی").Bold();
-                        header.Cell().Element(CellStyle).AlignCenter().Text("آمپر").Bold();
                         header.Cell().Element(CellStyle).AlignRight().Text("باتری").Bold();
                     });
 
@@ -108,8 +103,7 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
                     {
                         table.Cell().Element(CellStyle).AlignLeft().Text(b.Branch?.Name ?? string.Empty);
                         table.Cell().Element(CellStyle).AlignLeft().Text(b.Quantity.ToString());
-                        table.Cell().Element(CellStyle).AlignCenter().Text(b.Amper?.Title ?? string.Empty);
-                        table.Cell().Element(CellStyle).AlignRight().Text(b.Brand?.Title ?? string.Empty);
+                        table.Cell().Element(CellStyle).AlignCenter().Text(b.Battery?.Title ?? string.Empty);
                     }
                 });
             }

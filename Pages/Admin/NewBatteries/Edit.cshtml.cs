@@ -33,8 +33,7 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
                 return NotFound();
             }
             Battery = battery;
-            ViewData["AmperId"] = new SelectList(_context.Amper.OrderBy(c => c.Amperage), "Id", "Title");
-            ViewData["BrandId"] = new SelectList(_context.Brand.OrderBy(c => c.Title), "Id", "Title");
+            ViewData["BatteryId"] = new SelectList(_context.Battery.OrderBy(c => c.Title), "Id", "Title");
             ViewData["BranchId"] = new SelectList(_context.Branch.OrderBy(c => c.Name), "Id", "Name");
             return Page();
         }

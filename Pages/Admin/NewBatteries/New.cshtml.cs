@@ -17,8 +17,7 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
 
         public async Task<IActionResult> OnGetAsync()
         {
-            ViewData["AmperId"] = new SelectList(_context.Amper.OrderBy(c => c.Amperage), "Id", "Title");
-            ViewData["BrandId"] = new SelectList(_context.Brand.OrderBy(c => c.Title), "Id", "Title");
+            ViewData["BatteryId"] = new SelectList(_context.Battery.OrderBy(c => c.Title), "Id", "Title");
             ViewData["BranchId"] = new SelectList(_context.Branch.OrderBy(c => c.Name), "Id", "Name");
             return Page();
         }
@@ -39,8 +38,7 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
 
                 var dbBattery = _context.NewBattery
                     .FirstOrDefault(b => b.BranchId == Battery.BranchId &&
-                                    b.AmperId == Battery.AmperId &&
-                                    b.BrandId == Battery.BrandId);
+                                    b.BatteryId == Battery.BatteryId);
                 if (dbBattery == null)
                 {
                     TempData["error"] = "باتری یافت نشد";

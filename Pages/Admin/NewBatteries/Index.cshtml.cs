@@ -19,15 +19,11 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
         public IList<NewBattery> Battery { get; set; } = default;
 
 
-        public SelectList BrandList { get; set; }
-        public SelectList AmperList { get; set; }
+        public SelectList BatteryList { get; set; }
         public SelectList BranchList { get; set; }
 
         [BindProperty(SupportsGet = true)]
-        public string SelectedBrand { get; set; }
-
-        [BindProperty(SupportsGet = true)]
-        public string SelectedAmper { get; set; }
+        public string SelectedBattery { get; set; }
 
         [BindProperty(SupportsGet = true)]
         public string SelectedBranch { get; set; }
@@ -41,27 +37,26 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
 
         public async Task OnGetAsync()
         {
-            var amperQuery = _context.Amper.OrderBy(c => c.Amperage) as IQueryable<Amper>;
-            var titleQuery = _context.Brand.OrderBy(c => c.Title) as IQueryable<Brand>;
+
+            var batteryQuery = _context.Battery
+                .OrderBy(b => b.Brand!.Title)
+                .ThenBy(b => b.Amper!.Title);
+
             var branchQuery = _context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
 
-            AmperList = new SelectList(await amperQuery.ToListAsync(), "Id", "Title");
-            BrandList = new SelectList(await titleQuery.ToListAsync(), "Id", "Title");
+            BatteryList = new SelectList(await batteryQuery.ToListAsync(), "Id", "Title");
             BranchList = new SelectList(await branchQuery.ToListAsync(), "Id", "Name");
 
             Total = (await _context.NewBattery.SumAsync(b => b.Quantity)).ToString();
 
             IQueryable<NewBattery> result = _context.NewBattery
-                            .Include(b => b.Amper)
-                            .Include(b => b.Brand)
+                            .Include(b => b.Battery)
                             .Include(b => b.Branch)
-                            .OrderBy(c => c.Quantity).ThenBy(c => c.Brand.Title);
+                            .OrderBy(c => c.Quantity)
+                            .ThenBy(c => c.Battery.Title);
 
-            if (!string.IsNullOrEmpty(SelectedBrand))
-                result = result.Where(t => t.BrandId == int.Parse(SelectedBrand));
-
-            if (!string.IsNullOrEmpty(SelectedAmper))
-                result = result.Where(t => t.AmperId == int.Parse(SelectedAmper));
+            if (!string.IsNullOrEmpty(SelectedBattery))
+                result = result.Where(t => t.BatteryId == int.Parse(SelectedBattery));
 
             if (!string.IsNullOrEmpty(SelectedBranch))
                 result = result.Where(t => t.BranchId == int.Parse(SelectedBranch));
