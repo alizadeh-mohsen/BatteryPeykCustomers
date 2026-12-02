@@ -34,6 +34,14 @@
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>
+                <label asp-for="Expense.BankAccountId" class="control-label">بانک</label>
+                <select asp-for="Expense.BankAccountId" class="form-select" asp-items="ViewBag.BankAccountId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Expense.BankAccountId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
                 <label asp-for="Expense.Amount" class="control-label"></label>
                 <input asp-for="Expense.Amount" class="form-control" aria-required="true" />
                 <span asp-validation-for="Expense.Amount" class="text-danger"></span>

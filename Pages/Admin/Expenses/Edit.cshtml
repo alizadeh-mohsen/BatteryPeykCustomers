@@ -41,6 +41,14 @@
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>
+                <label asp-for="Expense.BankAccountId" class="control-label">بانک</label>
+                <select asp-for="Expense.BankAccountId" class="form-select" asp-items="ViewBag.BankAccountId" aria-required="true">
+                    <option value="">انتخاب بانک</option>
+                </select>
+                <span asp-validation-for="Expense.BankAccountId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
                 <label asp-for="Expense.CounterpartyId" class="control-label">طرف حساب</label>
                 <select asp-for="Expense.CounterpartyId" class="form-select" asp-items="ViewBag.CounterpartyId" aria-required="true">
                     <option value="">انتخاب طرف حساب</option>

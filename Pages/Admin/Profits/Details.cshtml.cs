@@ -1,42 +1,40 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Model;
 
 namespace BatteryPeykCustomers.Pages.Admin.Profits
 {
     public class DetailsModel : PageModel
     {
         private readonly ApplicationDbContext _context;
-
-        public DetailsModel(BatteryPeykCustomers.Data.ApplicationDbContext context)
+        public DetailsModel(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        public Profit Profit { get; set; } = default!;
+        public Transaction Profit { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
-            if (id == null)
+            if (id is null)
             {
                 return NotFound();
             }
 
-            var profit = await _context.Profit.FirstOrDefaultAsync(m => m.Id == id);
-            if (profit == null)
+            var expense = await _context.Transaction
+                .Include(e => e.Branch)
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (expense is null)
             {
                 return NotFound();
             }
             else
             {
-                Profit = profit;
+                Profit = expense;
             }
+
             return Page();
         }
     }

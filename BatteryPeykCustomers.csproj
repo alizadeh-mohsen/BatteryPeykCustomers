@@ -13,7 +13,6 @@
     <Compile Remove="Pages\Admin\Customers\**" />
     <Compile Remove="Pages\Admin\Debts\**" />
     <Compile Remove="Pages\Admin\Guaranties\**" />
-    <Compile Remove="Pages\Admin\Profits\**" />
     <Compile Remove="Pages\Admin\Report\**" />
     <Compile Remove="Pages\Admin\Useds\**" />
     <Content Remove="Pages\Admin\Cars\**" />
@@ -21,7 +20,6 @@
     <Content Remove="Pages\Admin\Customers\**" />
     <Content Remove="Pages\Admin\Debts\**" />
     <Content Remove="Pages\Admin\Guaranties\**" />
-    <Content Remove="Pages\Admin\Profits\**" />
     <Content Remove="Pages\Admin\Report\**" />
     <Content Remove="Pages\Admin\Useds\**" />
     <EmbeddedResource Remove="Pages\Admin\Cars\**" />
@@ -29,7 +27,6 @@
     <EmbeddedResource Remove="Pages\Admin\Customers\**" />
     <EmbeddedResource Remove="Pages\Admin\Debts\**" />
     <EmbeddedResource Remove="Pages\Admin\Guaranties\**" />
-    <EmbeddedResource Remove="Pages\Admin\Profits\**" />
     <EmbeddedResource Remove="Pages\Admin\Report\**" />
     <EmbeddedResource Remove="Pages\Admin\Useds\**" />
     <None Remove="Pages\Admin\Cars\**" />
@@ -37,12 +34,13 @@
     <None Remove="Pages\Admin\Customers\**" />
     <None Remove="Pages\Admin\Debts\**" />
     <None Remove="Pages\Admin\Guaranties\**" />
-    <None Remove="Pages\Admin\Profits\**" />
     <None Remove="Pages\Admin\Report\**" />
     <None Remove="Pages\Admin\Useds\**" />
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Model\Expense.cs" />
+    <Compile Remove="Model\Profit.cs" />
     <Compile Remove="Pages\Admin\Expenses\Index_old.cshtml.cs" />
   </ItemGroup>
 

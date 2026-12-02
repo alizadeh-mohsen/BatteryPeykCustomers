@@ -26,48 +26,51 @@ public class CreateModel : PageModel
     }
 
     [BindProperty]
-    public Expense Expense { get; set; } = default!;
+    public Transaction Expense { get; set; } = default!;
 
     // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD.
     public async Task<IActionResult> OnPostAsync()
     {
+        //if (!ModelState.IsValid)
+        //{
+        //    await PopulateDropdownsAsync();
+        //    return Page();
+        //}
+
+        //var branch = await _context.Branch.FindAsync((object)Expense.BranchId);
+        //var counterparty = await _context.Counterparty.FindAsync((object)Expense.CounterpartyId);
+        //var reason = await _context.Reason.FindAsync((object)Expense.ReasonId);
+        //var bankAccount = await _context.BankAccount.FindAsync((object)Expense.BankAccountId);
+
+        //if (branch is null)
+        //{
+        //    ModelState.AddModelError(nameof(Expense.BranchId), "شعبه معتبر انتخاب کنید.");
+        //}
+
+        //if (counterparty is null)
+        //{
+        //    ModelState.AddModelError(nameof(Expense.CounterpartyId), "طرف حساب معتبر انتخاب کنید.");
+        //}
+
+        //if (reason is null)
+        //{
+        //    ModelState.AddModelError(nameof(Expense.ReasonId), "دلیل معتبر انتخاب کنید.");
+        //}
+
         if (!ModelState.IsValid)
         {
             await PopulateDropdownsAsync();
             return Page();
         }
 
-        var branch = await _context.Branch.FindAsync(Expense.BranchId);
-        var counterparty = await _context.Counterparty.FindAsync(Expense.CounterpartyId);
-        var reason = await _context.Reason.FindAsync(Expense.ReasonId);
+        //Expense.Date = Date ?? DateTime.Today;
+        //Expense.Branch = branch!;
+        //Expense.Counterparty = counterparty!;
+        //Expense.Reason = reason!;
+        Expense.TransactionType = Helpers.Enums.TransactionType.Withdrawal;
 
-        if (branch is null)
-        {
-            ModelState.AddModelError(nameof(Expense.BranchId), "شعبه معتبر انتخاب کنید.");
-        }
 
-        if (counterparty is null)
-        {
-            ModelState.AddModelError(nameof(Expense.CounterpartyId), "طرف حساب معتبر انتخاب کنید.");
-        }
-
-        if (reason is null)
-        {
-            ModelState.AddModelError(nameof(Expense.ReasonId), "دلیل معتبر انتخاب کنید.");
-        }
-
-        if (!ModelState.IsValid)
-        {
-            await PopulateDropdownsAsync();
-            return Page();
-        }
-
-        Expense.Date = Date ?? DateTime.Today;
-        Expense.Branch = branch!;
-        Expense.Counterparty = counterparty!;
-        Expense.Reason = reason!;
-
-        _context.Expense.Add(Expense);
+        _context.Transaction.Add(Expense);
         await _context.SaveChangesAsync();
 
         return RedirectToPage("./Index");
@@ -78,9 +81,11 @@ public class CreateModel : PageModel
         var branches = await _context.Branch.OrderBy(b => b.Name).ToListAsync();
         var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
         var reasons = await _context.Reason.OrderBy(r => r.Title).ToListAsync();
+        var bankAccounts = await _context.BankAccount.OrderBy(b => b.Name).ToListAsync();
 
         ViewData["BranchId"] = new SelectList(branches, "Id", "Name", Expense?.BranchId);
         ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Name", Expense?.CounterpartyId);
         ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title", Expense?.ReasonId);
+        ViewData["BankAccountId"] = new SelectList(bankAccounts, "Id", "Name", Expense?.BankAccountId);
     }
 }

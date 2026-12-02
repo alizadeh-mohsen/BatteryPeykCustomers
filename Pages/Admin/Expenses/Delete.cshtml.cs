@@ -16,7 +16,7 @@ public class DeleteModel : PageModel
     }
 
     [BindProperty]
-    public Expense Expense { get; set; } = default!;
+    public Transaction Expense { get; set; } = default!;
 
     public async Task<IActionResult> OnGetAsync(int? id)
     {
@@ -25,7 +25,7 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        var expense = await _context.Expense
+        var expense = await _context.Transaction
             .Include(e => e.Branch)
             .FirstOrDefaultAsync(m => m.Id == id);
         if (expense is null)
@@ -47,11 +47,11 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        var expense = await _context.Expense.FindAsync(id);
+        var expense = await _context.Transaction.FindAsync(id);
         if (expense != null)
         {
             Expense = expense;
-            _context.Expense.Remove(Expense);
+            _context.Transaction.Remove(Expense);
             await _context.SaveChangesAsync();
         }
 

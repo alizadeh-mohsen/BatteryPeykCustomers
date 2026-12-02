@@ -17,7 +17,7 @@ public class EditModel : PageModel
     }
 
     [BindProperty]
-    public Expense Expense { get; set; } = default!;
+    public Transaction Expense { get; set; } = default!;
 
     public async Task<IActionResult> OnGetAsync(int? id)
     {
@@ -26,7 +26,7 @@ public class EditModel : PageModel
             return NotFound();
         }
 
-        var expense = await _context.Expense
+        var expense = await _context.Transaction
              .Include(e => e.Counterparty).Include(e => e.Reason)
             .FirstOrDefaultAsync(m => m.Id == id);
         if (expense is null)
@@ -48,9 +48,9 @@ public class EditModel : PageModel
             return Page();
         }
 
-        var branch = await _context.Branch.FindAsync(Expense.BranchId);
-        var counterparty = await _context.Counterparty.FindAsync(Expense.CounterpartyId);
-        var reason = await _context.Reason.FindAsync(Expense.ReasonId);
+        var branch = await _context.Branch.FindAsync((object)Expense.BranchId);
+        var counterparty = await _context.Counterparty.FindAsync((object)Expense.CounterpartyId);
+        var reason = await _context.Reason.FindAsync((object)Expense.ReasonId);
 
         if (branch is null)
         {
@@ -76,6 +76,7 @@ public class EditModel : PageModel
         Expense.Branch = branch!;
         Expense.Counterparty = counterparty!;
         Expense.Reason = reason!;
+        Expense.TransactionType = Helpers.Enums.TransactionType.Withdrawal;
         _context.Attach(Expense).State = EntityState.Modified;
 
         try
@@ -110,6 +111,6 @@ public class EditModel : PageModel
 
     private bool ExpenseExists(int id)
     {
-        return _context.Expense.Any(e => e.Id == id);
+        return _context.Transaction.Any((System.Linq.Expressions.Expression<Func<Transaction, bool>>)(e => e.Id == id));
     }
 }

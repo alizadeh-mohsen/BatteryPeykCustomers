@@ -43,6 +43,8 @@ test
                 تاریخ
             </th>
             <th>شعبه</th>
+            <th>بانک</th>
+
             <th>
                 مبلغ
             </th>
@@ -64,6 +66,9 @@ test
         <tr>
                 <td>
                     @Html.DisplayFor(model => item.Branch.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.BankAccount.Name)
                 </td>
                 <td>
                     @item.Date.ToShortDateString()

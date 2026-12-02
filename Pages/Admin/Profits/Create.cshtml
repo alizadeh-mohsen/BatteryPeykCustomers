@@ -6,30 +6,101 @@
 }
 
 
+<link rel="stylesheet" href="~/css/persianDatepicker-default.css" />
+
+<h1>Create</h1>
+
+<h4>Profit</h4>
+<hr />
 <div class="row">
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            
+            @*  <div class="form-group">
+                <label asp-for="Expense.Date" class="control-label"></label>
+                <input asp-for="Expense.Date" class="form-control" />
+                <span asp-validation-for="Expense.Date" class="text-danger"></span>
+            </div> *@
+            <div class="form-group mb-3">
+                تاریخ
+                <input type="text" id="input1" class="form-control" />
+                <input style="display:none" type="text" id="from" asp-for="Date" />
+            </div>
             <div class="form-group">
-            مبلغ
-                <input asp-for="Profit.Amount" class="form-control" />
+                <span class="text-danger">*</span>
+                <label asp-for="Profit.BranchId" class="control-label">شعبه</label>
+                <select asp-for="Profit.BranchId" class="form-select" asp-items="ViewBag.BranchId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Profit.BranchId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Profit.BankAccountId" class="control-label">بانک</label>
+                <select asp-for="Profit.BankAccountId" class="form-select" asp-items="ViewBag.BankAccountId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Profit.BankAccountId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Profit.Amount" class="control-label"></label>
+                <input asp-for="Profit.Amount" class="form-control" aria-required="true" />
                 <span asp-validation-for="Profit.Amount" class="text-danger"></span>
             </div>
+        
             <div class="form-group">
-            توضیحات
-                <textarea asp-for="Profit.Description" class="form-control" ></textarea>
+                <span class="text-danger">*</span>
+                <label asp-for="Profit.CounterpartyId" class="control-label">طرف حساب</label>
+                <select asp-for="Profit.CounterpartyId" class="form-select" asp-items="ViewBag.CounterpartyId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Profit.CounterpartyId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Profit.ReasonId" class="control-label">بابت</label>
+                <select asp-for="Profit.ReasonId" class="form-select" asp-items="ViewBag.ReasonId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Profit.ReasonId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Profit.Description" class="control-label"></label>
+                <textarea asp-for="Profit.Description" class="form-control"></textarea>
                 <span asp-validation-for="Profit.Description" class="text-danger"></span>
             </div>
-            <div class="form-group mb-2">
-                <input type="submit" value="ذخیره" class="btn btn-primary mt-2" />
-                <a asp-page="./Index" class="btn btn-primary mt-2">بازگشت</a>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
 
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/persianDatepicker.js"></script>
+
+    <script>
+        $(function () {
+
+            $("#input1, #input2").persianDatepicker({
+                cellWidth: 30,
+                cellHeight: 30,
+                fontSize: 14,
+
+                onSelect: function () {
+                    let date = $("#input1").attr("data-gdate");
+                    $("#Date").val(date);
+                }
+            });
+
+        });
+    </script>
 }

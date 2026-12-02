@@ -21,22 +21,24 @@ public class IndexModel : PageModel
         _context = context;
     }
 
-    public IList<Expense> Expense { get; set; } = default!;
+    public IList<Transaction> Expense { get; set; } = default!;
 
     public async Task<IActionResult> OnGetAsync()
     {
         TimeSpan ts = new TimeSpan(11, 59, 59);
 
-        IQueryable<Expense> query = _context.Expense
+        IQueryable<Transaction> query = _context.Transaction
+            .Where(e => e.TransactionType == Helpers.Enums.TransactionType.Withdrawal)
              .Include(e => e.Branch)
              .Include(e => e.Counterparty)
              .Include(e => e.Reason)
+             .Include(e => e.BankAccount)
              .OrderByDescending(c => c.Id);
-        if (From != null && To != null)
-        {
-            To = To.Value.Date + ts;
-            query = query.Where(c => c.Date >= From && c.Date <= To);
-        }
+        //if (From != null && To != null)
+        //{
+        //    To = To.Value.Date + ts;
+        //    query = query.Where(c => c.Date >= From && c.Date <= To);
+        //}
 
 
         Expense = await query.ToListAsync();

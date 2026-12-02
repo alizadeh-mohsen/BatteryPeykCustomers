@@ -24,6 +24,12 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Expense.Amount)
         </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Expense.BankAccountId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Expense.BankAccountId)
+        </dd>
         <dt class="col-sm-2">شعبه</dt>
         <dd class="col-sm-10">@Model.Expense.Branch.Name</dd>
         <dt class = "col-sm-2">

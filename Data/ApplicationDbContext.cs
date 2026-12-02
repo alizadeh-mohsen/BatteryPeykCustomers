@@ -20,12 +20,12 @@ namespace BatteryPeykCustomers.Data
         public DbSet<Customer> Customer { get; set; }
         public DbSet<Debt> Debt { get; set; }
         public DbSet<Employee> Employee { get; set; }
-        public DbSet<Expense> Expense { get; set; }
+        //public DbSet<Transaction> Expense { get; set; }
         public DbSet<Warranty> Warranty { get; set; }
         public DbSet<WarrantyBattery> WarrantyBattery { get; set; }
         public DbSet<NewBattery> NewBattery { get; set; }
         public DbSet<OldBattery> OldBattery { get; set; }
-        public DbSet<Profit> Profit { get; set; }
+        //public DbSet<Transaction> Profit { get; set; }
         public DbSet<Reason> Reason { get; set; }
         public DbSet<Order> Sale { get; set; }
         public DbSet<Transaction> Transaction { get; set; }

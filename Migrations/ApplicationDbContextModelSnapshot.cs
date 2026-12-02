@@ -292,46 +292,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.ToTable("Employee");
                 });
 
-            modelBuilder.Entity("BatteryPeykCustomers.Model.Expense", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("Amount")
-                        .HasColumnType("int");
-
-                    b.Property<int>("BankAccountId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("BranchId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("CounterpartyId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("ReasonId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("BranchId");
-
-                    b.HasIndex("CounterpartyId");
-
-                    b.HasIndex("ReasonId");
-
-                    b.ToTable("Expense");
-                });
-
             modelBuilder.Entity("BatteryPeykCustomers.Model.Movement", b =>
                 {
                     b.Property<int>("Id")
@@ -481,38 +441,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.ToTable("Sale");
                 });
 
-            modelBuilder.Entity("BatteryPeykCustomers.Model.Profit", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<long>("Amount")
-                        .HasColumnType("bigint");
-
-                    b.Property<int>("CounterpartyId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("ReasonId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CounterpartyId");
-
-                    b.HasIndex("ReasonId");
-
-                    b.ToTable("Profit");
-                });
-
             modelBuilder.Entity("BatteryPeykCustomers.Model.Reason", b =>
                 {
                     b.Property<int>("Id")
@@ -541,13 +469,13 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<long>("Amount")
                         .HasColumnType("bigint");
 
-                    b.Property<int?>("BankAccountId")
+                    b.Property<int>("BankAccountId")
                         .HasColumnType("int");
 
                     b.Property<int>("BranchId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("CounterpartyId")
+                    b.Property<int>("CounterpartyId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Date")
@@ -559,7 +487,7 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int?>("OrderId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("ReasonId")
+                    b.Property<int>("ReasonId")
                         .HasColumnType("int");
 
                     b.Property<int>("TransactionType")
@@ -976,33 +904,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.Navigation("Reason");
                 });
 
-            modelBuilder.Entity("BatteryPeykCustomers.Model.Expense", b =>
-                {
-                    b.HasOne("BatteryPeykCustomers.Model.Branch", "Branch")
-                        .WithMany()
-                        .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("BatteryPeykCustomers.Model.Counterparty", "Counterparty")
-                        .WithMany()
-                        .HasForeignKey("CounterpartyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("BatteryPeykCustomers.Model.Reason", "Reason")
-                        .WithMany()
-                        .HasForeignKey("ReasonId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Branch");
-
-                    b.Navigation("Counterparty");
-
-                    b.Navigation("Reason");
-                });
-
             modelBuilder.Entity("BatteryPeykCustomers.Model.Movement", b =>
                 {
                     b.HasOne("BatteryPeykCustomers.Model.Branch", "Branch")
@@ -1079,30 +980,13 @@ namespace BatteryPeykCustomers.Migrations
                     b.Navigation("Vehicle");
                 });
 
-            modelBuilder.Entity("BatteryPeykCustomers.Model.Profit", b =>
-                {
-                    b.HasOne("BatteryPeykCustomers.Model.Counterparty", "Counterparty")
-                        .WithMany()
-                        .HasForeignKey("CounterpartyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("BatteryPeykCustomers.Model.Reason", "Reason")
-                        .WithMany()
-                        .HasForeignKey("ReasonId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Counterparty");
-
-                    b.Navigation("Reason");
-                });
-
             modelBuilder.Entity("BatteryPeykCustomers.Model.Transaction", b =>
                 {
                     b.HasOne("BatteryPeykCustomers.Model.BankAccount", "BankAccount")
                         .WithMany()
-                        .HasForeignKey("BankAccountId");
+                        .HasForeignKey("BankAccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("BatteryPeykCustomers.Model.Branch", "Branch")
                         .WithMany()
@@ -1112,7 +996,9 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasOne("BatteryPeykCustomers.Model.Counterparty", "Counterparty")
                         .WithMany()
-                        .HasForeignKey("CounterpartyId");
+                        .HasForeignKey("CounterpartyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("BatteryPeykCustomers.Model.Order", "Order")
                         .WithMany("Transactions")
@@ -1120,7 +1006,9 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasOne("BatteryPeykCustomers.Model.Reason", "Reason")
                         .WithMany()
-                        .HasForeignKey("ReasonId");
+                        .HasForeignKey("ReasonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("BankAccount");
 
