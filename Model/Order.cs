@@ -9,15 +9,15 @@ namespace BatteryPeykCustomers.Model
 
         [Required]
         public int CustomerId { get; set; }
-        public Customer Customer { get; set; } = null!;
+        public Customer Customer { get; set; } 
 
         [Required]
         public int VehicleId { get; set; }
-        public Vehicle? Vehicle { get; set; } = null!;
+        public Vehicle? Vehicle { get; set; } 
 
         [Required]
         public int BatteryId { get; set; }
-        public NewBattery? Battery { get; set; } = null!;
+        public NewBattery? Battery { get; set; } 
 
         public ICollection<Transaction>? Transactions { get; set; } = new List<Transaction>();
 

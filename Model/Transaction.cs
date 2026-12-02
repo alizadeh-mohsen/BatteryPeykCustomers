@@ -16,11 +16,11 @@ namespace BatteryPeykCustomers.Model
         public int? ReasonId { get; set; }
 
 
-        public Branch Branch { get; set; } = null!;
-        public Counterparty Counterparty { get; set; } = null!;
-        public BankAccount BankAccount { get; set; } = null!;
-        public Reason Reason { get; set; } = null!;
-        public Order Order { get; set; } = null!;
+        public Branch Branch { get; set; } 
+        public Counterparty Counterparty { get; set; } 
+        public BankAccount BankAccount { get; set; } 
+        public Reason Reason { get; set; } 
+        public Order Order { get; set; } 
         public string? Description { get; set; }
     }
 }

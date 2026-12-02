@@ -14,14 +14,12 @@ namespace BatteryPeykCustomers.Model
 
         public BatteryType BatteryType { get; set; }
 
-        public string Title => $"{Brand?.Title} {Amper?.Title}";
+        public Amper? Amper { get; set; }
 
-        public Amper Amper { get; set; } = null!;
-
-        public Brand? Brand { get; set; } = null!;
+        public Brand? Brand { get; set; }
 
         public int BranchId { get; set; }
-        public Branch Branch { get; set; } = null!;
+        public Branch? Branch { get; set; }
 
         [Required(ErrorMessage = "سود را وارد کنید")]
         public int Profit { get; set; }

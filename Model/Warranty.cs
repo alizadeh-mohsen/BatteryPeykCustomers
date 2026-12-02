@@ -11,9 +11,9 @@ namespace BatteryPeykCustomers.Model
 
         public int BrandId { get; set; }
 
-        public Amper Amper { get; set; } = null!;
+        public Amper Amper { get; set; } 
 
-        public Brand? Brand { get; set; } = null!;
+        public Brand? Brand { get; set; } 
 
         public long Amount { get; set; }
 

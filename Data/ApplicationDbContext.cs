@@ -32,6 +32,7 @@ namespace BatteryPeykCustomers.Data
         public DbSet<UsedBattery> UsedBattery { get; set; }
         public DbSet<UsedHistory> UsedHistory { get; set; }
         public DbSet<Vehicle> Vehicle { get; set; }
+        public DbSet<Movement> Movement { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

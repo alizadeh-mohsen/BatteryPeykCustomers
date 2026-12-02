@@ -11,16 +11,16 @@ namespace BatteryPeykCustomers.Model
 
         public int BrandId { get; set; }
 
-        public BatteryType BatteryType { get; set; }
+        public BatteryType? BatteryType { get; set; }
 
         public string Title => $"{Brand?.Title} {Amper?.Title}";
 
-        public Amper Amper { get; set; } = null!;
+        public Amper? Amper { get; set; }
 
-        public Brand? Brand { get; set; } = null!;
+        public Brand? Brand { get; set; }
 
         public int BranchId { get; set; }
-        public Branch Branch { get; set; } = null!;
+        public Branch? Branch { get; set; }
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public int Quantity { get; set; }

@@ -18,9 +18,9 @@ namespace BatteryPeykCustomers.Model
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public int ReasonId { get; set; }
 
-        public Reason Reason { get; set; } = null!;
+        public Reason Reason { get; set; } 
 
-        public Counterparty Counterparty { get; set; } = null!;
+        public Counterparty Counterparty { get; set; } 
 
         public string? Description { get; set; }
 

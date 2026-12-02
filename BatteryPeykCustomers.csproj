@@ -8,7 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Pages\Admin\Batteries\**" />
     <Compile Remove="Pages\Admin\Cars\**" />
     <Compile Remove="Pages\Admin\Credits\**" />
     <Compile Remove="Pages\Admin\Customers\**" />
@@ -17,7 +16,6 @@
     <Compile Remove="Pages\Admin\Profits\**" />
     <Compile Remove="Pages\Admin\Report\**" />
     <Compile Remove="Pages\Admin\Useds\**" />
-    <Content Remove="Pages\Admin\Batteries\**" />
     <Content Remove="Pages\Admin\Cars\**" />
     <Content Remove="Pages\Admin\Credits\**" />
     <Content Remove="Pages\Admin\Customers\**" />
@@ -26,7 +24,6 @@
     <Content Remove="Pages\Admin\Profits\**" />
     <Content Remove="Pages\Admin\Report\**" />
     <Content Remove="Pages\Admin\Useds\**" />
-    <EmbeddedResource Remove="Pages\Admin\Batteries\**" />
     <EmbeddedResource Remove="Pages\Admin\Cars\**" />
     <EmbeddedResource Remove="Pages\Admin\Credits\**" />
     <EmbeddedResource Remove="Pages\Admin\Customers\**" />
@@ -35,7 +32,6 @@
     <EmbeddedResource Remove="Pages\Admin\Profits\**" />
     <EmbeddedResource Remove="Pages\Admin\Report\**" />
     <EmbeddedResource Remove="Pages\Admin\Useds\**" />
-    <None Remove="Pages\Admin\Batteries\**" />
     <None Remove="Pages\Admin\Cars\**" />
     <None Remove="Pages\Admin\Credits\**" />
     <None Remove="Pages\Admin\Customers\**" />
@@ -47,12 +43,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="Pages\Admin\Branches\NewBatteries\Discount.cshtml.cs" />
     <Compile Remove="Pages\Admin\Expenses\Index_old.cshtml.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Remove="Pages\Admin\Branches\NewBatteries\Discount.cshtml" />
     <Content Remove="Pages\Admin\Expenses\Index_old.cshtml" />
   </ItemGroup>
 
@@ -76,9 +70,9 @@
 
   <ItemGroup>
     <Folder Include="Migrations\" />
-    <Folder Include="Pages\Admin\Branches\UsedBatteries\" />
-    <Folder Include="Pages\Admin\Branches\WarrantyBatteries\" />
-    <Folder Include="Pages\Admin\Branches\OldBatteries\" />
+    <Folder Include="Pages\Admin\UsedBatteries\" />
+    <Folder Include="Pages\Admin\WarrantyBatteries\" />
+    <Folder Include="Pages\Admin\OldBatteries\" />
   </ItemGroup>
 
 </Project>

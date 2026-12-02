@@ -7,7 +7,7 @@ namespace BatteryPeykCustomers.Model
         [Key]
         public int Id { get; set; }
         public int CustomerId { get; set; }
-        public Customer Customer { get; set; } = null!;
+        public Customer Customer { get; set; } 
         public int Amper { get; set; }
         public string Brand { get; set; }
         public DateTime Date { get; set; }
