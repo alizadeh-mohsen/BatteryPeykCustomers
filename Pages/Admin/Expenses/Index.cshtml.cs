@@ -34,11 +34,11 @@ public class IndexModel : PageModel
              .Include(e => e.Reason)
              .Include(e => e.BankAccount)
              .OrderByDescending(c => c.Id);
-        //if (From != null && To != null)
-        //{
-        //    To = To.Value.Date + ts;
-        //    query = query.Where(c => c.Date >= From && c.Date <= To);
-        //}
+        if (From != null && To != null)
+        {
+            To = To.Value.Date + ts;
+            query = query.Where(c => c.Date >= From && c.Date <= To);
+        }
 
 
         Expense = await query.ToListAsync();

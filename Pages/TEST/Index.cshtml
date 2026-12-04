@@ -1,0 +1,58 @@
+@page
+@model BatteryPeykCustomers.Pages.TEST.IndexModel
+@{
+    ViewData["Title"] = "Persian DateTime Picker";
+}
+
+
+
+<link href="/dist/mds.bs.datetimepicker.style.css" rel="stylesheet" />
+<script src="/dist/mds.bs.datetimepicker.js"></script>
+
+<div class="container mt-4" dir="rtl">
+    <form method="post">
+        <div class="mb-3">
+            <label for="dtpText" class="form-label">تاریخ و زمان</label>
+
+            <div class="input-group">
+                <!-- Shows the Persian date to the user -->
+                <input type="text" id="dtpText" class="form-control" readonly
+                       value="@Model.PersianText" />
+                <button type="button" id="dtpButton" class="btn btn-outline-secondary">📅</button>
+            </div>
+
+            <!-- Holds the Gregorian value that is posted to the code-behind -->
+            <input type="hidden" id="dtpDate" asp-for="SelectedDate" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">ارسال</button>
+    </form>
+
+    @if (Model.ParsedDate.HasValue)
+    {
+        <div class="alert alert-success mt-4">
+            <div>Gregorian: @Model.ParsedDate.Value.ToString("yyyy-MM-dd HH:mm:ss")</div>
+            <div>Persian: @Model.PersianText</div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/lib/md.bootstrappersiandatetimepicker/dist/mds.bs.datetimepicker.js"></script>
+    <script>
+        // Use the date coming from the server (today on first load, the posted value afterwards)
+        var serverValue = document.getElementById('dtpDate').value;
+        var initial = serverValue ? new Date(serverValue.replace(' ', 'T')) : new Date();
+
+        new mds.MdsPersianDateTimePicker(document.getElementById('dtpButton'), {
+            targetTextSelector: '#dtpText',   // Persian text shown to the user
+            targetDateSelector: '#dtpDate',   // Gregorian value sent to the server
+            englishNumber: false,
+            enableTimePicker: true,
+            dateFormat: 'yyyy-MM-dd HH:mm:ss', // format written into the hidden input
+            textFormat: 'yyyy/MM/dd HH:mm',    // format written into the text input
+            selectedDate: initial,
+            selectedDateToShow: initial
+        });
+    </script>
+}

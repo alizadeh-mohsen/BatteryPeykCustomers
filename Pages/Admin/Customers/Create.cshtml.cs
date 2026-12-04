@@ -1,7 +1,6 @@
 ﻿using BatteryPeykCustomers.Data;
 using BatteryPeykCustomers.Helpers;
 using BatteryPeykCustomers.Model;
-using BatteryPeykCustomers.Model.ViewModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;

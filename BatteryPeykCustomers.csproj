@@ -10,28 +10,24 @@
   <ItemGroup>
     <Compile Remove="Pages\Admin\Cars\**" />
     <Compile Remove="Pages\Admin\Credits\**" />
-    <Compile Remove="Pages\Admin\Customers\**" />
     <Compile Remove="Pages\Admin\Debts\**" />
     <Compile Remove="Pages\Admin\Guaranties\**" />
     <Compile Remove="Pages\Admin\Report\**" />
     <Compile Remove="Pages\Admin\Useds\**" />
     <Content Remove="Pages\Admin\Cars\**" />
     <Content Remove="Pages\Admin\Credits\**" />
-    <Content Remove="Pages\Admin\Customers\**" />
     <Content Remove="Pages\Admin\Debts\**" />
     <Content Remove="Pages\Admin\Guaranties\**" />
     <Content Remove="Pages\Admin\Report\**" />
     <Content Remove="Pages\Admin\Useds\**" />
     <EmbeddedResource Remove="Pages\Admin\Cars\**" />
     <EmbeddedResource Remove="Pages\Admin\Credits\**" />
-    <EmbeddedResource Remove="Pages\Admin\Customers\**" />
     <EmbeddedResource Remove="Pages\Admin\Debts\**" />
     <EmbeddedResource Remove="Pages\Admin\Guaranties\**" />
     <EmbeddedResource Remove="Pages\Admin\Report\**" />
     <EmbeddedResource Remove="Pages\Admin\Useds\**" />
     <None Remove="Pages\Admin\Cars\**" />
     <None Remove="Pages\Admin\Credits\**" />
-    <None Remove="Pages\Admin\Customers\**" />
     <None Remove="Pages\Admin\Debts\**" />
     <None Remove="Pages\Admin\Guaranties\**" />
     <None Remove="Pages\Admin\Report\**" />
@@ -49,6 +45,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="MD.PersianDateTime" Version="4.8.0" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.15" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
