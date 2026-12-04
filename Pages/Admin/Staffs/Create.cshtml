@@ -4,7 +4,7 @@
 @{
     ViewData["Title"] = "Create";
 }
-
+<script src="https://unpkg.com/htmx.org@2.0.4"></script>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -18,7 +18,7 @@
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>
-                <label asp-for="Employee.Stafftype" class="control-label">نوع پرسنل</label>
+                <label asp-for="Employee.Stafftype" class="control-label">نوع استخدام</label>
                 <select asp-for="Employee.Stafftype"
                         asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.StaffType>()"
                         class="form-select"
@@ -26,6 +26,17 @@
                     <option value=""></option>
                 </select>
                 <span asp-validation-for="Employee.Stafftype" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Employee.EmployeeType" class="control-label">نوع پرسنل</label>
+                <select asp-for="Employee.EmployeeType"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.EmployeeType>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Employee.EmployeeType" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>

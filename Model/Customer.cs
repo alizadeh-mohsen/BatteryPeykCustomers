@@ -1,16 +1,13 @@
 ﻿using BatteryPeykCustomers.Helpers.Enums;
-using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 
 namespace BatteryPeykCustomers.Model
 {
-    [Index(nameof(Phone))]
     public class Customer
     {
-        [Key]
         public int Id { get; set; }
 
-        public required string CustomerNumber { get; set; }
+        public required int CustomerNumber { get; set; }
 
         [MaxLength(20)]
         [Required(ErrorMessage = "این فیلد اجباری است")]
@@ -23,7 +20,7 @@ namespace BatteryPeykCustomers.Model
 
         public ICollection<Order> Orders { get; set; } = new List<Order>();
 
-        public OwnerType CustomerType { get; set; }
+        public CustomerType CustomerType { get; set; }
 
 
     }

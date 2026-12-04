@@ -7,19 +7,14 @@ namespace BatteryPeykCustomers.Model
         [Key]
         public int Id { get; set; }
 
-        [Required]
         public int CustomerId { get; set; }
-        public Customer Customer { get; set; } 
+        public Customer? Customer { get; set; }
 
-        [Required]
         public int VehicleId { get; set; }
-        public Vehicle? Vehicle { get; set; } 
+        public Vehicle? Vehicle { get; set; }
 
-        [Required]
         public int BatteryId { get; set; }
-        public NewBattery? Battery { get; set; } 
-
-        public ICollection<Transaction>? Transactions { get; set; } = new List<Transaction>();
+        public NewBattery? Battery { get; set; }
 
         public DateTime PurchaseDate { get; set; }
 
@@ -29,7 +24,7 @@ namespace BatteryPeykCustomers.Model
 
         public int Sms { get; set; }
 
-        public required string InvoiceNumber { get; set; }
+        //public required string InvoiceNumber { get; set; }
 
     }
 }

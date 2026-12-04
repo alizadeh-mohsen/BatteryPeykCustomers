@@ -37,15 +37,16 @@
   <ItemGroup>
     <Compile Remove="Model\Expense.cs" />
     <Compile Remove="Model\Profit.cs" />
+    <Compile Remove="Pages\Admin\Customers\Expire.cshtml.cs" />
     <Compile Remove="Pages\Admin\Expenses\Index_old.cshtml.cs" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Remove="Pages\Admin\Customers\Expire.cshtml" />
     <Content Remove="Pages\Admin\Expenses\Index_old.cshtml" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MD.PersianDateTime" Version="4.8.0" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.15" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />

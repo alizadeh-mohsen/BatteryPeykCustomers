@@ -27,7 +27,7 @@ namespace BatteryPeykCustomers.Data
         public DbSet<OldBattery> OldBattery { get; set; }
         //public DbSet<Transaction> Profit { get; set; }
         public DbSet<Reason> Reason { get; set; }
-        public DbSet<Order> Sale { get; set; }
+        public DbSet<Order> Order { get; set; }
         public DbSet<Transaction> Transaction { get; set; }
         public DbSet<Used> Used { get; set; }
         public DbSet<UsedBattery> UsedBattery { get; set; }

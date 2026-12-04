@@ -51,7 +51,7 @@ namespace BatteryPeykCustomers.Controllers
                     Status = setStatus(order.PurchaseDate, order.Battery.Battery.Guaranty),
                     BatteryAge = DateTime.Now.Date == order.PurchaseDate.Date ? "0"
                     : DateTime.Today.Subtract(order.PurchaseDate).TotalDays.ToString(),
-                    IsBrand = customer.CustomerType == OwnerType.Brand,
+                    IsBrand = customer.CustomerType == CustomerType.Company,
                     Comment = order.Comments
 
                 });

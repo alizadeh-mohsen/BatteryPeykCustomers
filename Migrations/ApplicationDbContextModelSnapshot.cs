@@ -198,9 +198,8 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<string>("Address")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("CustomerNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<int>("CustomerNumber")
+                        .HasColumnType("int");
 
                     b.Property<int>("CustomerType")
                         .HasColumnType("int");
@@ -270,6 +269,9 @@ namespace BatteryPeykCustomers.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("EmployeeType")
+                        .HasColumnType("int");
 
                     b.Property<int?>("FeePerdelivery")
                         .HasColumnType("int");
@@ -414,10 +416,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("CustomerId")
                         .HasColumnType("int");
 
-                    b.Property<string>("InvoiceNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("PurchaseDate")
                         .HasColumnType("datetime2");
 
@@ -438,7 +436,7 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasIndex("VehicleId");
 
-                    b.ToTable("Sale");
+                    b.ToTable("Order");
                 });
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.Reason", b =>
@@ -1001,7 +999,7 @@ namespace BatteryPeykCustomers.Migrations
                         .IsRequired();
 
                     b.HasOne("BatteryPeykCustomers.Model.Order", "Order")
-                        .WithMany("Transactions")
+                        .WithMany()
                         .HasForeignKey("OrderId");
 
                     b.HasOne("BatteryPeykCustomers.Model.Reason", "Reason")
@@ -1154,11 +1152,6 @@ namespace BatteryPeykCustomers.Migrations
             modelBuilder.Entity("BatteryPeykCustomers.Model.Customer", b =>
                 {
                     b.Navigation("Orders");
-                });
-
-            modelBuilder.Entity("BatteryPeykCustomers.Model.Order", b =>
-                {
-                    b.Navigation("Transactions");
                 });
 #pragma warning restore 612, 618
         }

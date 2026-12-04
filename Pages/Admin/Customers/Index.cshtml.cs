@@ -32,6 +32,9 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
         }
 
         [BindProperty(SupportsGet = true)]
+        public string? SearchCustomerNumberString { get; set; }
+
+        [BindProperty(SupportsGet = true)]
         public string? SearchNameString { get; set; }
 
         [BindProperty(SupportsGet = true)]
@@ -50,7 +53,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             if (!string.IsNullOrEmpty(SearchPhoneString))
                 query = query.Where(c => c.Phone.Contains(SearchPhoneString));
             if (!string.IsNullOrEmpty(SearchCommentString))
-                query = query.Include(c => c.Cars).Where(c => c.Cars.Any(c => c.Comments.Contains(SearchCommentString)));
+                query = query.Include(c => c.Orders).Where(c => c.Orders.Any(c => c.Comments.Contains(SearchCommentString)));
 
             Customers = await _customerService.GetPaginatedResult(query, CurrentPage, PageSize);
             Count = await _customerService.GetCount(query);

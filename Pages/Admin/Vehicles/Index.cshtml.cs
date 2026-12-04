@@ -32,7 +32,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Vehicles
                 query = query.Where(v => v.Name.Contains(SearchNameString));
 
             if (!string.IsNullOrWhiteSpace(SearchOwnerTypeString)
-                && Enum.TryParse<OwnerType>(SearchOwnerTypeString, true, out var ownerType))
+                && Enum.TryParse<CustomerType>(SearchOwnerTypeString, true, out var ownerType))
             {
                 query = query.Where(v => v.OwnerType == ownerType);
             }

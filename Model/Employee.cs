@@ -21,7 +21,8 @@ namespace BatteryPeykCustomers.Model
 
         public int? OvertimeFeePerDelivery { get; set; }
 
+        public EmployeeType EmployeeType { get; set; }
+
 
     }
-
 }

@@ -1,4 +1,5 @@
 using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Services;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -30,6 +31,12 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LogoutPath = "/Identity/Account/Logout";
     options.AccessDeniedPath = "/Identity/Account/AccessDenied";
 });
+
+builder.Services.AddScoped<CustomerNumberService>();
+
+
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

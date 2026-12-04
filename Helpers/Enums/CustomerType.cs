@@ -2,11 +2,11 @@
 
 namespace BatteryPeykCustomers.Helpers.Enums
 {
-    public enum OwnerType
+    public enum CustomerType
     {
-        [Display(Name = "شخصی")]
+        [Display(Name = "شخص")]
         Individual,
-        [Display(Name = "شرکتی")]
-        Brand
+        [Display(Name = "شرکت")]
+        Company
     }
 }

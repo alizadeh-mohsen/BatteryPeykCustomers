@@ -5,7 +5,7 @@ namespace BatteryPeykCustomers.Model
     public class Transaction
     {
         public int Id { get; set; }
-        public required DateTime Date { get; set; } = DateTime.Now;
+        public DateTime Date { get; set; } = DateTime.Now;
         public TransactionType TransactionType { get; set; }
         public long Amount { get; set; }
 

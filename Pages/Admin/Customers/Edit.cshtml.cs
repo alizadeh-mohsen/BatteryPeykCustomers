@@ -36,7 +36,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             Customer = customer;
 
 
-            var companiesQuery = _context.Company.OrderBy(c => c.Title) as IQueryable<BatteryBrand>;
+            var companiesQuery = _context.Brand.OrderBy(c => c.Title) as IQueryable<Brand>;
             var vehiclesQuery = _context.Vehicle.OrderBy(c => c.Name) as IQueryable<Vehicle>;
             var ampersQuery = _context.Amper.OrderBy(c => c.Amperage) as IQueryable<Amper>;
 
