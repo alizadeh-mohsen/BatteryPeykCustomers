@@ -46,7 +46,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 {
                     vm = new CustomerViewModel
                     {
-                        Address = customer.Address,
+                        //Address = customer.Address,
                         Phone = customer.Phone,
                         Name = customer.Name,
                         IsCompany = customer.CustomerType == CustomerType.Company,
@@ -55,15 +55,15 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 }
             }
 
-            await PopulateData(false);
+            await PopulateData(vm.IsCompany);
             return Page();
         }
 
         private async Task PopulateData(bool isCompany)
         {
-            var batteryBrandsQuery = _context.Brand.OrderBy(c => c.Title) as IQueryable<Brand>;
+            var batteryBrandsQuery = _context.Battery.OrderBy(c => c.Title) as IQueryable<Battery>;
             var vehiclesQuery = _context.Vehicle.Where(c => c.OwnerType == (isCompany ? CustomerType.Company : CustomerType.Individual)).OrderBy(c => c.Name) as IQueryable<Vehicle>;
-            var ampersQuery = _context.Amper.OrderBy(c => c.Amperage) as IQueryable<Amper>;
+            //var ampersQuery = _context.Amper.OrderBy(c => c.Amperage) as IQueryable<Amper>;
             var branchesQuery = _context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
             var staffQuery = _context.Employee.Where(c => c.EmployeeType == EmployeeType.Delivery).OrderBy(c => c.Name) as IQueryable<Employee>;
             var bankAccountsQuery = _context.BankAccount.OrderBy(c => c.Name) as IQueryable<BankAccount>;
@@ -71,15 +71,15 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
             var batteryBrands = await batteryBrandsQuery.ToListAsync();
             var vehicles = await vehiclesQuery.ToListAsync();
-            var ampers = await ampersQuery.ToListAsync();
+            //var ampers = await ampersQuery.ToListAsync();
             var branches = await branchesQuery.ToListAsync();
             var staff = await staffQuery.ToListAsync();
             var bankAccounts = await bankAccountsQuery.ToListAsync();
 
 
-            ViewData["Companies"] = new SelectList(batteryBrands, "Id", "Title");
+            ViewData["Batteries"] = new SelectList(batteryBrands, "Id", "Title");
             ViewData["Vehicles"] = new SelectList(vehicles, "Id", "Name");
-            ViewData["Ampers"] = new SelectList(ampers, "Id", "Title");
+            //ViewData["Ampers"] = new SelectList(ampers, "Id", "Title");
             ViewData["Branches"] = new SelectList(branches, "Id", "Name");
             ViewData["Staff"] = new SelectList(staff, "Id", "Name");
             ViewData["BankAccounts"] = new SelectList(bankAccounts, "Id", "Name");
@@ -95,27 +95,27 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     await PopulateData(vm.IsCompany); return Page();
                 }
 
-                if (!vm.Phone.StartsWith("0"))
-                {
-                    ModelState.AddModelError("vm.Phone", "شماره موبایل باید با 0 شروع شود");
-                    return await OnGetAsync(CustomerId);
-                }
-                if (vm.Phone.Length != 11)
-                {
-                    ModelState.AddModelError("vm.Phone", "تعداد اعداد شماره موبایل باید 11 تا باشد");
-                    return await OnGetAsync(CustomerId);
-                }
+                //if (!vm.Phone.StartsWith("0"))
+                //{
+                //    ModelState.AddModelError("vm.Phone", "شماره موبایل باید با 0 شروع شود");
+                //    return await OnGetAsync(CustomerId);
+                //}
+                //if (vm.Phone.Length != 11)
+                //{
+                //    ModelState.AddModelError("vm.Phone", "تعداد اعداد شماره موبایل باید 11 تا باشد");
+                //    return await OnGetAsync(CustomerId);
+                //}
 
-                var existingCustomer = await _context.Customer.FirstOrDefaultAsync(x => x.Phone == vm.Phone);
-                if (existingCustomer != null && CustomerId == null)
-                {
-                    ModelState.AddModelError("vm.Phone", "مشتری مورد نظر عضو باشگاه مشتریان است. بعد از جستجو و پیدا کردن مشتری از منوی ماشین ها اقدام کنید");
-                    return await OnGetAsync(CustomerId);
-                }
+                //var existingCustomer = await _context.Customer.FirstOrDefaultAsync(x => x.Phone == vm.Phone);
+                //if (existingCustomer != null && CustomerId == null)
+                //{
+                //    ModelState.AddModelError("vm.Phone", "مشتری مورد نظر عضو باشگاه مشتریان است. بعد از جستجو و پیدا کردن مشتری از منوی ماشین ها اقدام کنید");
+                //    return await OnGetAsync(CustomerId);
+                //}
 
-                var selectedBatteryBrand = await _context.Brand.FindAsync(vm.BrandId);
+                var selectedBatteryBrand = await _context.Battery.FindAsync(vm.BatteryId);
                 var selectedVehicle = await _context.Vehicle.FindAsync(vm.VehicleId);
-                var selectedAmper = await _context.Amper.FindAsync(vm.AmperId);
+                //var selectedAmper = await _context.Amper.FindAsync(vm.AmperId);
                 var selectedBranches = await _context.Branch.FindAsync(vm.BranchId);
                 var selectedStaff = await _context.Employee.FindAsync(vm.DeliveryStaffId);
                 var selectedBankAccount = await _context.BankAccount.FindAsync(vm.BankAccountId);
@@ -124,12 +124,13 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 //string stockEnabled = _configuration["StockEnabled"];
                 //if (!string.IsNullOrWhiteSpace(stockEnabled) && bool.Parse(stockEnabled) == true)
                 //{
-                var battery = await _context.NewBattery.FirstOrDefaultAsync(x => x.Battery.AmperId == vm.AmperId && x.Battery.BrandId == vm.BrandId);
+                var battery = await _context.NewBattery
+                    .FirstOrDefaultAsync(x => x.BatteryId == vm.BatteryId);
                 var used = await _context.Used.FirstOrDefaultAsync();
 
                 if (battery == null)
                 {
-                    ModelState.AddModelError("vm.BrandId", "باتری انتخاب شده در انبار ثبت نشده. ابتدا باتری مورد نظر را به انبار اضافه کنید");
+                    ModelState.AddModelError("vm.BatteryId", "باتری انتخاب شده در انبار ثبت نشده. ابتدا باتری مورد نظر را به انبار اضافه کنید");
                     return await OnGetAsync(CustomerId);
                 }
                 battery.Quantity -= 1;
@@ -140,14 +141,14 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 {
                     var guarranty = new Warranty
                     {
-                        AmperId = vm.AmperId.Value,
-                        BrandId = vm.BrandId.Value
+                        //AmperId = vm.AmperId.Value,
+                        BatteryId = vm.BatteryId.Value
                     };
                     _context.Warranty.Add(guarranty);
                 }
 
                 var message = $"موجودی انبار " +
-                       $"{battery.Battery.Brand.Title} {battery.Battery.Amper.Title} : {battery.Quantity}" +
+                       $"{battery.Battery.Title} {battery.Battery.Amper.Title} : {battery.Quantity}" +
                        $" عدد";
 
                 if (battery?.Quantity <= battery?.AlertQuantity)
@@ -155,7 +156,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 else
                     TempData["success"] = message;
 
-                var desc = selectedBatteryBrand?.Title + " " + selectedAmper?.Title;
+                var desc = selectedBatteryBrand?.Title + " " + selectedBatteryBrand?.Title;
 
                 Customer? customer = null;
                 var usedBattery = vm.HasUsed ? vm.UsedBatteryBrand + " " + vm.UsedBatteryAmper :
@@ -174,16 +175,16 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                 }
                     };
-                    customer = new()
-                    {
-                        CustomerNumber = vm.CustomerNumber,
-                        Address = vm.Address,
-                        Name = vm.Name,
-                        Phone = vm.Phone,
-                        //IsCompany = false,
-                        Orders = Orders,
-                    };
-                    _context.Customer.Add(customer);
+                    //customer = new()
+                    //{
+                    //    CustomerNumber = vm.CustomerNumber,
+                    //    Address = vm.Address,
+                    //    Name = vm.Name,
+                    //    Phone = vm.Phone,
+                    //    //IsCompany = false,
+                    //    Orders = Orders,
+                    //};
+                    //_context.Customer.Add(customer);
 
                 }
                 else //always add new car to keep the history
@@ -207,10 +208,10 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                     _context.Order.Add(car);
 
-                    customer = await _context.Customer.FindAsync(CustomerId);
-                    customer.Address = vm.Address;
-                    customer.Name = vm.Name;
-                    _context.Attach(customer).State = EntityState.Modified;
+                    //customer = await _context.Customer.FindAsync(CustomerId);
+                    //customer.Address = vm.Address;
+                    //customer.Name = vm.Name;
+                    //_context.Attach(customer).State = EntityState.Modified;
                 }
 
                 var profit = new Transaction
@@ -289,7 +290,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
         public async Task<JsonResult> OnGetCompanyAsync(int companyId)
         {
-            var battery = await _context.Brand.FirstOrDefaultAsync(c => c.Id == companyId);
+            var battery = await _context.Battery.FirstOrDefaultAsync(c => c.Id == companyId);
             return new JsonResult(battery);
         }
         public async Task<JsonResult> OnGetQuantityAsync(int companyId, int amperId)

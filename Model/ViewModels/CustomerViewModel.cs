@@ -5,10 +5,10 @@ namespace BatteryPeykCustomers.Model.ViewModel
 {
     public class CustomerViewModel
     {
-        [Required(ErrorMessage = "شماره موبایل را وارد کنید")]
+        //[Required(ErrorMessage = "شماره موبایل را وارد کنید")]
         public string? Phone { get; set; }
 
-        [Required(ErrorMessage = "نام را وارد کنید")]
+        //[Required(ErrorMessage = "نام را وارد کنید")]
         public string? Name { get; set; }
 
         public string? Address { get; set; }
@@ -29,8 +29,8 @@ namespace BatteryPeykCustomers.Model.ViewModel
 
         public DateTime? ReplaceDate { get; set; }
         public int? VehicleId { get; set; }
-        public int? BrandId { get; set; }
-        public int? AmperId { get; set; }
+        public int? BatteryId { get; set; }
+        //public int? AmperId { get; set; }
         public bool HasUsed { get; set; }
         public bool GuarrantyCustomer { get; set; }
         public int Profit { get; set; }
