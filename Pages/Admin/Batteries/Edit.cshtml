@@ -34,7 +34,7 @@
                 <span class="text-danger">*</span>
                 <label asp-for="Battery.BatteryType" class="control-label">نوع باتری</label>
                 <select asp-for="Battery.BatteryType"
-                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryType>()"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryCategory>()"
                         class="form-select"
                         aria-required="true">
                     <option value=""></option>

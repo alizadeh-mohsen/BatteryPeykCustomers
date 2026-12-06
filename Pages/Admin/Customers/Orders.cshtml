@@ -25,11 +25,11 @@
                     <div class="mb-2" role="radiogroup" aria-label="Option">
                         <div class="form-check form-check-inline">
                             <input class="form-check-input" type="radio" id="in" name="orderOption" value="0" checked>
-                            <label class="form-check-label" for="in"> حضوری</label>
+                            <label class="form-check-label" for="in"> سرویس در شعبه</label>
                         </div>
                         <div class="form-check form-check-inline">
                             <input class="form-check-input" type="radio" id="out" name="orderOption" value="1">
-                            <label class="form-check-label" for="out">ارسال </label>
+                            <label class="form-check-label" for="out">سرویس توسط پیک</label>
                         </div>
                     </div>
                     <div id="optionBPanel" class="border rounded p-3 mb-2" style="display:none;">
@@ -48,14 +48,15 @@
                         </div>
                     </div>
                     <div class="form-check mb-2">
-                        <input class="form-check-input" style="width:22px;height:22px;" id="used" type="checkbox" asp-for="vm.HasUsed" checked>
+                        <input class="form-check-input" style="width:22px;height:22px;" id="used"
+                               type="checkbox" asp-for="vm.HasUsed" checked>
                         داغی دارد
                     </div>
                     <div class="form-check mb-2">
                         <input class="form-check-input" style="width:22px;height:22px;" id="guarantyCustomer" type="checkbox" asp-for="vm.GuarrantyCustomer">
                         مشتری گارانتی
                     </div>
-                  @*   <div class="form-group mb-2">
+                    @*   <div class="form-group mb-2">
                         تلفن
                         <input asp-for="vm.Phone" class="form-control" id="phone" />
                         <span asp-validation-for="vm.Phone" class="text-danger"></span>
@@ -98,7 +99,7 @@
                         <span asp-validation-for="vm.VehicleId" class="text-danger"></span>
 
                     </div>
-                  @*   <div class="form-group mb-2">
+                    @*   <div class="form-group mb-2">
                         باتری
                         <select id="battery" asp-for="vm.BatteryId" class="form-select" asp-items="ViewBag.Companies">
                             <option value=""></option>
@@ -110,7 +111,7 @@
                         باتری
                         <div class="row">
                             <div class="col">
-                                <select asp-for="vm.BatteryId" id="amper" class="form-select" asp-items="ViewBag.batteries">
+                                <select asp-for="vm.NewBatteryId" id="amper" class="form-select" asp-items="ViewBag.batteries">
                                     <option value=""></option>
                                 </select>
                             </div>
@@ -120,7 +121,7 @@
 
                             </div>
                         </div>
-                        <span asp-validation-for="vm.BatteryId" class="text-danger"></span>
+                        <span asp-validation-for="vm.NewBatteryId" class="text-danger"></span>
 
                     </div>
                     <div class="form-group mb-2">
@@ -135,31 +136,34 @@
                     </div>
 
                     <div class="form-group mb-2">
-                        سود
+                        مبلغ
                         <input id=profit asp-for="vm.Profit" class="form-control" />
                         <span asp-validation-for="vm.Profit" class="text-danger"></span>
                     </div>
 
+                    <div id="usedPanel" class="border rounded p-3 mb-2">
 
-                    <div class="form-group mb-2">
-                        آمپر داغی
-                        <input id=usedBatteryAmper asp-for="vm.UsedBatteryAmper" class="form-control" />
-                    </div>
-                   @*  <div class="form-group mb-2">
+                        <div class="form-group mb-2">
+                            آمپر داغی
+                            <input id=usedBatteryAmper asp-for="vm.UsedBatteryAmper" class="form-control" />
+                        </div>
+                        @*  <div class="form-group mb-2">
                         برند داغی
                         <input id=usedBatteryBrand asp-for="vm.UsedBatteryBrand
                         " class="form-control" />
                     </div> *@
-                    <div class="form-group">
-                        <span class="text-danger">*</span>
-                        <label asp-for="vm.BatteryType" class="control-label">نوع داغی</label>
-                        <select asp-for="vm.BatteryType"
-                                asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryType>()"
-                                class="form-select"
-                                aria-required="true">
-                            <option value=""></option>
-                        </select>
-                        <span asp-validation-for="vm.BatteryType" class="text-danger"></span>
+                        <div class="form-group">
+                            <span class="text-danger">*</span>
+                            <label asp-for="vm.UsedBatteryCategory" class="control-label">نوع داغی</label>
+                            <select asp-for="vm.UsedBatteryCategory"
+                                    asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryCategory>()"
+                                    class="form-select"
+                                    aria-required="true">
+                                <option value=""></option>
+                            </select>
+                            <span asp-validation-for="vm.UsedBatteryCategory" class="text-danger"></span>
+                        </div>
+
                     </div>
                     <div class="form-group mb-2">
                         توضیحات
@@ -239,25 +243,24 @@
                         })
                     }
                 });
-                $('#guarantyCustomer').change(function () {
+                
+                $('#used').change(function () {
 
-                    if (this.checked)
-                        $('#used').attr('checked', false);
+                    // if (phoneNo) {
+                    //     $.getJSON('@Url.Page("Create", "phoneNo")', { phoneNo: phoneNo }, function (data) {
+                    //         if (data != null) {
+                    //             let customerId = data.id || data.Id;
+                    //             var carsUrl = '@Url.Page("/Admin/Cars/Index")';
+                    //             window.location.href = carsUrl + '?customerId=' + encodeURIComponent(customerId);
+                    //         }
+                    //     })
+                    // }
+                    var hasUsedChecked = $('#used').is(':checked');
+                    $('#usedPanel').toggle(hasUsedChecked);
+                    
+
                 });
-                $('#phone').change(function () {
 
-                    var phoneNo = $(this).val();
-
-                    if (phoneNo) {
-                        $.getJSON('@Url.Page("Create", "phoneNo")', { phoneNo: phoneNo }, function (data) {
-                            if (data != null) {
-                                let customerId = data.id || data.Id;
-                                var carsUrl = '@Url.Page("/Admin/Cars/Index")';
-                                window.location.href = carsUrl + '?customerId=' + encodeURIComponent(customerId);
-                            }
-                        })
-                    }
-                });
             }
             );
             $('#vehicleSelect').select2({

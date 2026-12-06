@@ -12,7 +12,7 @@ namespace BatteryPeykCustomers.Model
         public Amper? Amper { get; set; }
         public Brand? Brand { get; set; }
 
-        public BatteryType BatteryType { get; set; }
+        public BatteryCategory BatteryType { get; set; }
 
         public string? Title { get; set; }
 

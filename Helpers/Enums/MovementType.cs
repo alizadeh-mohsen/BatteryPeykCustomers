@@ -8,6 +8,13 @@ namespace BatteryPeykCustomers.Helpers.Enums
         [Display(Name = "ورود")]
         In = 1,
         [Display(Name = "خروج")]
-        Out = 2
+        Out = 2,
+        [Display(Name = "انتقال")]
+        Transfer = 3,
+        [Display(Name = "تصحیح")]
+        Correction = 4,
+
+
+
     }
 }

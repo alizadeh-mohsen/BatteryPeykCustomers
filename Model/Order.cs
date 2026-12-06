@@ -6,9 +6,12 @@ namespace BatteryPeykCustomers.Model
     {
         [Key]
         public int Id { get; set; }
-
+        public int InvoiceNumber { get; set; }
         public int CustomerId { get; set; }
         public Customer? Customer { get; set; }
+
+        public int? DeliveryStaffId { get; set; }
+        public Employee? DeliveryStaff { get; set; }
 
         public int VehicleId { get; set; }
         public Vehicle? Vehicle { get; set; }
@@ -22,7 +25,7 @@ namespace BatteryPeykCustomers.Model
 
         public string? Comments { get; set; }
 
-        public int Sms { get; set; }
+        public bool SmsSent { get; set; }
 
         //public required string InvoiceNumber { get; set; }
 

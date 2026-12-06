@@ -95,170 +95,89 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     await PopulateData(vm.IsCompany); return Page();
                 }
 
-                //if (!vm.Phone.StartsWith("0"))
-                //{
-                //    ModelState.AddModelError("vm.Phone", "شماره موبایل باید با 0 شروع شود");
-                //    return await OnGetAsync(CustomerId);
-                //}
-                //if (vm.Phone.Length != 11)
-                //{
-                //    ModelState.AddModelError("vm.Phone", "تعداد اعداد شماره موبایل باید 11 تا باشد");
-                //    return await OnGetAsync(CustomerId);
-                //}
+                #region NewBatterySold
 
-                //var existingCustomer = await _context.Customer.FirstOrDefaultAsync(x => x.Phone == vm.Phone);
-                //if (existingCustomer != null && CustomerId == null)
-                //{
-                //    ModelState.AddModelError("vm.Phone", "مشتری مورد نظر عضو باشگاه مشتریان است. بعد از جستجو و پیدا کردن مشتری از منوی ماشین ها اقدام کنید");
-                //    return await OnGetAsync(CustomerId);
-                //}
-
-                var selectedBatteryBrand = await _context.Battery.FindAsync(vm.BatteryId);
+                var selectedBatteryBrand = await _context.Battery.FindAsync(vm.NewBatteryId);
                 var selectedVehicle = await _context.Vehicle.FindAsync(vm.VehicleId);
                 //var selectedAmper = await _context.Amper.FindAsync(vm.AmperId);
                 var selectedBranches = await _context.Branch.FindAsync(vm.BranchId);
                 var selectedStaff = await _context.Employee.FindAsync(vm.DeliveryStaffId);
                 var selectedBankAccount = await _context.BankAccount.FindAsync(vm.BankAccountId);
 
+                //NewOrder
+                var lastOrder = await _context.Order.OrderByDescending(x => x.Id).FirstOrDefaultAsync();
 
-                //string stockEnabled = _configuration["StockEnabled"];
-                //if (!string.IsNullOrWhiteSpace(stockEnabled) && bool.Parse(stockEnabled) == true)
-                //{
-                var battery = await _context.NewBattery
-                    .FirstOrDefaultAsync(x => x.BatteryId == vm.BatteryId);
-                var used = await _context.Used.FirstOrDefaultAsync();
-
-                if (battery == null)
+                var order = new Order
                 {
-                    ModelState.AddModelError("vm.BatteryId", "باتری انتخاب شده در انبار ثبت نشده. ابتدا باتری مورد نظر را به انبار اضافه کنید");
-                    return await OnGetAsync(CustomerId);
-                }
-                battery.Quantity -= 1;
-
-
-
-                if (vm.GuarrantyCustomer)
-                {
-                    var guarranty = new Warranty
-                    {
-                        //AmperId = vm.AmperId.Value,
-                        BatteryId = vm.BatteryId.Value
-                    };
-                    _context.Warranty.Add(guarranty);
-                }
-
-                var message = $"موجودی انبار " +
-                       $"{battery.Battery.Title} {battery.Battery.Amper.Title} : {battery.Quantity}" +
-                       $" عدد";
-
-                if (battery?.Quantity <= battery?.AlertQuantity)
-                    TempData["error"] = message;
-                else
-                    TempData["success"] = message;
-
-                var desc = selectedBatteryBrand?.Title + " " + selectedBatteryBrand?.Title;
-
-                Customer? customer = null;
-                var usedBattery = vm.HasUsed ? vm.UsedBatteryBrand + " " + vm.UsedBatteryAmper :
-                    "بدون داغی";
-                if (CustomerId == null)
-                {
-                    var Orders = new List<Order> { new()
-                {
-                    Battery = null,
-                    BatteryId = vm.Warranty,
-                    PurchaseDate = DateTime.Today,
+                    BatteryId = vm.NewBatteryId.Value,
+                    VehicleId = vm.VehicleId.Value,
+                    PurchaseDate = DateTime.Now,
                     ReplaceDate = DateTime.Today.AddMonths(vm.LifeExpectancy),
                     Comments = vm.Comments,
-                    VehicleId = (int)vm.VehicleId,
-                    //UsedBattery = usedBattery
-
-                }
-                    };
-                    //customer = new()
-                    //{
-                    //    CustomerNumber = vm.CustomerNumber,
-                    //    Address = vm.Address,
-                    //    Name = vm.Name,
-                    //    Phone = vm.Phone,
-                    //    //IsCompany = false,
-                    //    Orders = Orders,
-                    //};
-                    //_context.Customer.Add(customer);
-
-                }
-                else //always add new car to keep the history
-                {
-                    var car = new Order()
-                    {
-
-
-                        Battery = null,
-                        //Guaranty = vm.Warranty,
-                        //Make = selectedVehicle?.Name,
-                        //LifeExpectancy = vm.LifeExpectancy,
-                        PurchaseDate = DateTime.Today,
-                        ReplaceDate = DateTime.Today.AddMonths(vm.LifeExpectancy),
-                        Comments = vm.Comments,
-                        CustomerId = (int)CustomerId,
-                        Sms = 0,
-                        //VehicleId = vm.VehicleId,
-                        //UsedBattery = usedBattery
-                    };
-
-                    _context.Order.Add(car);
-
-                    //customer = await _context.Customer.FindAsync(CustomerId);
-                    //customer.Address = vm.Address;
-                    //customer.Name = vm.Name;
-                    //_context.Attach(customer).State = EntityState.Modified;
-                }
-
-                var profit = new Transaction
-                {
-                    OrderId = customer.Orders.Last().Id,
-                    Amount = vm.Profit,
-                    TransactionType = TransactionType.Deposit,
-                    BankAccountId = vm.BankAccountId,
-                    //CounterpartyId = selectedStaff?.Id ?? 0,
-                    //ReasonId = 1, //سود فروش
-                    Description = desc
+                    CustomerId = CustomerId ?? 0,
+                    DeliveryStaffId = vm.DeliveryStaffId,
+                    InvoiceNumber = lastOrder?.InvoiceNumber + 1 ?? 1
                 };
 
-                _context.Transaction.Add(profit);
-
-
-                await _context.SaveChangesAsync();
-
-                if (vm.HasUsed)
+                var reason = await _context.Reason.FirstOrDefaultAsync(x => x.Code == "Battery_Sale");
+                var transaction = new Transaction
                 {
-                    if (used == null)
-                    {
-                        used = new Used
-                        {
-                            Quantity = 1,
-                            Amperage = vm.UsedBatteryAmper
-                        };
-                        _context.Used.Add(used);
-                    }
-                    else
-                    {
-                        used.Quantity += 1;
-                        used.Amperage += vm.UsedBatteryAmper;
-                    }
+                    Amount = vm.Profit,
+                    BankAccountId = vm.BankAccountId,
+                    TransactionType = TransactionType.Deposit,
+                    BranchId = vm.BranchId,
+                    Order = order,
+                    ReasonId = reason?.Id ?? 0,
+                    Description = "فروش باتری"
+                };
 
-                    var usedHistory = new UsedHistory
-                    {
-                        Amper = vm.UsedBatteryAmper,
-                        Brand = vm.UsedBatteryBrand,
-                        CustomerId = CustomerId != null ? CustomerId.Value : customer.Id,
-                        Date = DateTime.Now
-                    };
-                    _context.UsedHistory.Add(usedHistory);
-                }
+
+
+                var battery = await _context.NewBattery
+                    .FirstOrDefaultAsync(x => x.BatteryId == vm.NewBatteryId);
+
+                battery?.Quantity -= 1;
+
+                var usedbatteryDb = await _context.ReferbishedBattery
+                    .FirstOrDefaultAsync(x => x.BatteryType == vm.UsedBatteryCategory && x.BranchId == vm.BranchId);
+
+                var usedbattery = new UsedBattery
+                {
+                    BatteryType = vm.UsedBatteryCategory,
+                    BranchId = vm.BranchId,
+                    Quantity = 1 + (usedbatteryDb?.Quantity ?? 0),
+                };
+
+
+                var delivery = new Delivery
+                {
+                    Order = order,
+                    DeliveryStaffId = vm.DeliveryStaffId,
+                    DeliveryDate = DateTime.Now,
+                    Overtime = vm.Overtime
+                };
+
+
+                var movement = new WarehouseMovement
+                {
+                    BranchId = vm.BranchId,
+                    Quantity = 1,
+                    MovementType = MovementType.Out,
+                    BatteryCategory = vm.UsedBatteryCategory,
+                    Date = DateTime.Now,
+                    Description = "فروش باتری",
+                    MovementReason = MovementReason.Sale,
+                    Source = MovementSourceOrDestination.Branch,
+                    Destination = MovementSourceOrDestination.Customer
+                };
+
+
+
+
 
                 await _context.SaveChangesAsync();
-
+                await _context.SaveChangesAsync();
+                #endregion
 
                 //}
 

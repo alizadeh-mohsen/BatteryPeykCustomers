@@ -7,11 +7,8 @@ namespace BatteryPeykCustomers.Model
     {
         [Key]
         public int Id { get; set; }
-        public int BatteryId { get; set; }
 
-        public BatteryType BatteryType { get; set; }
-
-        public Battery? Battery { get; set; }
+        public BatteryCategory BatteryType { get; set; }
 
         public required int BranchId { get; set; }
         public Branch? Branch { get; set; }
