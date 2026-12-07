@@ -1,0 +1,56 @@
+@page
+@model BatteryPeykCustomers.Pages.Admin.OldBatteries.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>OldBattery</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="OldBattery.Id" />
+            <div class="form-group">
+                <label asp-for="OldBattery.BatteryType" class="control-label"></label>
+                <input asp-for="OldBattery.BatteryType" class="form-control" />
+                <span asp-validation-for="OldBattery.BatteryType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OldBattery.Amperage" class="control-label"></label>
+                <input asp-for="OldBattery.Amperage" class="form-control" />
+                <span asp-validation-for="OldBattery.Amperage" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OldBattery.BranchId" class="control-label"></label>
+                <input asp-for="OldBattery.BranchId" class="form-control" />
+                <span asp-validation-for="OldBattery.BranchId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OldBattery.Branch" class="control-label"></label>
+                <input asp-for="OldBattery.Branch" class="form-control" />
+                <span asp-validation-for="OldBattery.Branch" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="OldBattery.Quantity" class="control-label"></label>
+                <input asp-for="OldBattery.Quantity" class="form-control" aria-required="true"/>
+                <span asp-validation-for="OldBattery.Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

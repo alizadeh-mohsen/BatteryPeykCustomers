@@ -26,9 +26,9 @@ namespace BatteryPeykCustomers.Model.ViewModel
         public string? Comments { get; set; }
 
         [Required(ErrorMessage = "ماشین را وارد کنید")]
-        public int? VehicleId { get; set; }
+        public int VehicleId { get; set; }
         [Required(ErrorMessage = "باتری را وارد کنید")]
-        public int? NewBatteryId { get; set; }
+        public int NewBatteryId { get; set; }
 
         public bool HasUsed { get; set; } = true;
         public bool GuarrantyCustomer { get; set; }

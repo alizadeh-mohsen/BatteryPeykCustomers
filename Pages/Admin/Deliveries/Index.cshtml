@@ -1,0 +1,66 @@
+@page
+@model BatteryPeykCustomers.Pages.Admin.Deliveries.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Delivery[0].OrderId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Delivery[0].Order)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Delivery[0].DeliveryStaffId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Delivery[0].DeliveryPerson)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Delivery[0].Overtime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Delivery[0].DeliveryDate)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Delivery) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.OrderId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Order)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DeliveryStaffId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DeliveryPerson)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Overtime)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DeliveryDate)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

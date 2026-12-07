@@ -1,0 +1,7 @@
+@model BatteryPeykCustomers.Model.ViewModel.CustomerViewModel
+
+<span name="vm.BatteryQuantity"  >
+    @Model.BatteryQuantity
+</span>
+<input id="guaranty" name="vm.Warranty" type="number" value="@Model.Warranty" class="form-control" hx-swap-oob="true" />
+<input id="lifeTime" name="vm.LifeExpectancy" type="number" value="@Model.LifeExpectancy" class="form-control" hx-swap-oob="true" />

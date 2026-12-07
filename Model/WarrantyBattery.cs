@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using BatteryPeykCustomers.Helpers.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace BatteryPeykCustomers.Model
 {
@@ -14,6 +15,8 @@ namespace BatteryPeykCustomers.Model
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public int Quantity { get; set; }
+
+        public WarrantyType WarrantyType { get; set; }
 
     }
 }

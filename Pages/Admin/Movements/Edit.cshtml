@@ -1,0 +1,95 @@
+@page
+@model BatteryPeykCustomers.Pages.Admin.Movements.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>WarehouseMovement</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="WarehouseMovement.Id" />
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.OrderId" class="control-label"></label>
+                <input asp-for="WarehouseMovement.OrderId" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.OrderId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.Order" class="control-label"></label>
+                <input asp-for="WarehouseMovement.Order" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.Order" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.Date" class="control-label"></label>
+                <input asp-for="WarehouseMovement.Date" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.Date" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.BranchId" class="control-label"></label>
+                <input asp-for="WarehouseMovement.BranchId" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.BranchId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.Branch" class="control-label"></label>
+                <input asp-for="WarehouseMovement.Branch" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.Branch" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.BatteryCategory" class="control-label"></label>
+                <input asp-for="WarehouseMovement.BatteryCategory" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.BatteryCategory" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.Quantity" class="control-label"></label>
+                <input asp-for="WarehouseMovement.Quantity" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.MovementType" class="control-label"></label>
+                <input asp-for="WarehouseMovement.MovementType" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.MovementType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.Source" class="control-label"></label>
+                <input asp-for="WarehouseMovement.Source" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.Source" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.Destination" class="control-label"></label>
+                <input asp-for="WarehouseMovement.Destination" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.Destination" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.MovementReason" class="control-label"></label>
+                <input asp-for="WarehouseMovement.MovementReason" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.MovementReason" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.BatteryType" class="control-label"></label>
+                <input asp-for="WarehouseMovement.BatteryType" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.BatteryType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarehouseMovement.Description" class="control-label"></label>
+                <input asp-for="WarehouseMovement.Description" class="form-control" />
+                <span asp-validation-for="WarehouseMovement.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

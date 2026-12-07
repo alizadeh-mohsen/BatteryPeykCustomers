@@ -1,5 +1,4 @@
 ﻿using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Helpers;
 using BatteryPeykCustomers.Helpers.Enums;
 using BatteryPeykCustomers.Model;
 using BatteryPeykCustomers.Model.ViewModel;
@@ -98,6 +97,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
         {
             try
             {
+                #region Validation
                 if (!ModelState.IsValid)
                 {
                     await PopulateData(vm.IsCompany); return Page();
@@ -120,15 +120,17 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     await PopulateData(vm.IsCompany); return Page();
                 }
 
+                #endregion
+
+
+                #region Initialization
 
                 var selectedBatteryBrand = await context.Battery.FindAsync(vm.NewBatteryId);
                 var selectedVehicle = await context.Vehicle.FindAsync(vm.VehicleId);
-                //var selectedAmper = await context.Amper.FindAsync(vm.AmperId);
                 var selectedBranches = await context.Branch.FindAsync(vm.BranchId);
                 var selectedStaff = await context.Employee.FindAsync(vm.DeliveryStaffId);
                 var selectedBankAccount = await context.BankAccount.FindAsync(vm.BankAccountId);
 
-                //NewOrder
                 var lastOrder = await context.Order.OrderByDescending(x => x.Id).FirstOrDefaultAsync();
 
                 var reason =
@@ -136,11 +138,13 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     await context.Reason.FirstOrDefaultAsync(x => x.Code == "Battery_Warranty")
                 : await context.Reason.FirstOrDefaultAsync(x => x.Code == "Battery_Sale");
 
+                #endregion
 
+                #region AddOrder
                 var order = new Order
                 {
-                    BatteryId = vm.NewBatteryId.Value,
-                    VehicleId = vm.VehicleId.Value,
+                    BatteryId = vm.NewBatteryId,
+                    VehicleId = vm.VehicleId,
                     PurchaseDate = DateTime.Now,
                     ReplaceDate = DateTime.Today.AddMonths(vm.LifeExpectancy),
                     Comments = vm.Comments,
@@ -149,7 +153,11 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     InvoiceNumber = lastOrder?.InvoiceNumber + 1 ?? 1,
                     BatteryType = vm.IsWarrantyCustomer ? BatteryType.Warranty : BatteryType.New,
                 };
+                context.Order.Add(order);
 
+                #endregion
+
+                #region AddTransaction
                 var transaction = new Transaction
                 {
                     Amount = vm.Profit,
@@ -160,36 +168,17 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     ReasonId = reason?.Id ?? 0,
                     Description = vm.Comments
                 };
+                context.Transaction.Add(transaction);
 
+                #endregion
+
+                #region NewBatteryQuantityUpdate
 
                 var battery = await context.NewBattery
                     .FirstOrDefaultAsync(x => x.BatteryId == vm.NewBatteryId);
 
                 battery?.Quantity -= 1;
-
-                if (vm.HasUsed)
-                {
-                    var oldBattery = new OldBattery
-                    {
-                        BatteryType = vm.UsedBatteryCategory,
-                        BranchId = vm.BranchId,
-                        Quantity = 1,
-                        Amperage = vm.UsedBatteryAmper ?? 0
-                    };
-                    context.OldBattery.Add(oldBattery);
-
-                }
-                if (vm.HasDelivery)
-                {
-                    var delivery = new Delivery
-                    {
-                        Order = order,
-                        DeliveryStaffId = vm.DeliveryStaffId ?? 0,
-                        DeliveryDate = DateTime.Now,
-                        Overtime = vm.Overtime
-                    }; context.Delivery.Add(delivery);
-
-                }
+                #endregion
 
                 var MovementSale = new WarehouseMovement
                 {
@@ -206,9 +195,38 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     Order = order
                 };
 
+                context.WarehouseMovement.Add(MovementSale);
 
+
+                if (vm.HasUsed)
+                {
+                    var oldBattery = new OldBattery
+                    {
+                        BatteryType = vm.UsedBatteryCategory,
+                        BranchId = vm.BranchId,
+                        Quantity = 1,
+                        Amperage = vm.UsedBatteryAmper ?? 0
+                    };
+                    context.OldBattery.Add(oldBattery);
+
+                }
                 if (vm.IsWarrantyCustomer)
                 {
+                    var selectedBattery = await context.NewBattery
+                        .Include(b => b.Battery)
+                        .ThenInclude(b => b.Brand)
+                        .FirstAsync(b => b.BatteryId == vm.NewBatteryId);
+
+                    var warrantyBattery = new WarrantyBattery
+                    {
+                        BatteryId = vm.NewBatteryId,
+                        BranchId = vm.BranchId,
+                        Quantity = 1,
+                        WarrantyType = selectedBattery.Battery.Brand.WarrantyType
+                    };
+
+                    context.WarrantyBattery.Add(warrantyBattery);
+
                     var movementIn = new WarehouseMovement
                     {
                         BranchId = vm.BranchId,
@@ -223,9 +241,20 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         Destination = MovementSourceOrDestination.Branch,
                         Order = order
                     };
+
+                    context.WarehouseMovement.Add(movementIn);
                 }
-                if (vm.HasUsed)
+
+                if (vm.HasDelivery)
                 {
+                    var delivery = new Delivery
+                    {
+                        Order = order,
+                        DeliveryStaffId = vm.DeliveryStaffId ?? 0,
+                        DeliveryDate = DateTime.Now,
+                        Overtime = vm.Overtime
+                    }; context.Delivery.Add(delivery);
+
                     var movementIn = new WarehouseMovement
                     {
                         BranchId = vm.BranchId,
@@ -244,9 +273,6 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 }
 
 
-                context.Order.Add(order);
-                context.Transaction.Add(transaction);
-                context.WarehouseMovement.Add(MovementSale);
                 // and inside each if-block:
 
 
@@ -263,12 +289,12 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
 
 
-                SmsHelper smsHelper = new SmsHelper(vm.Name, vm.Phone, configuration);
-                var respone = await smsHelper.SendSms(MessageType.Welcome);
-                if (!respone.IsSuccess)
-                {
-                    TempData["error"] = respone.Message;
-                }
+                //SmsHelper smsHelper = new SmsHelper(vm.Name, vm.Phone, configuration);
+                //var respone = await smsHelper.SendSms(MessageType.Welcome);
+                //if (!respone.IsSuccess)
+                //{
+                //    TempData["error"] = respone.Message;
+                //}
 
                 TempData["success"] = "سفارش با موفقیت ثبت شد.";
 
@@ -305,7 +331,24 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             [FromQuery(Name = "vm.BranchId")] int branchId)
         {
             var quantity = await service.GetQuantityAsync(batteryId, branchId);
-            return Partial("_BatteryQuantity", quantity);
+            var battery = await context.Battery
+                .AsNoTracking()
+                .Where(b => b.Id == batteryId)
+                .Select(b => new
+                {
+                    Warranty = b.Brand == null ? 0 : b.Brand.Warranty,
+                    LifeExpectancy = b.Brand == null ? 0 : b.Brand.LifeExpectancy
+                })
+                .FirstOrDefaultAsync();
+
+            var details = new CustomerViewModel
+            {
+                BatteryQuantity = quantity,
+                Warranty = battery?.Warranty ?? 0,
+                LifeExpectancy = battery?.LifeExpectancy ?? 0
+            };
+
+            return Partial("_BatteryDetails", details);
         }
 
     }

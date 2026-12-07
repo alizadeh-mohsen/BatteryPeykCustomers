@@ -1,0 +1,59 @@
+@page
+@model BatteryPeykCustomers.Pages.Admin.Deliveries.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Delivery</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Delivery.OrderId" class="control-label"></label>
+                <input asp-for="Delivery.OrderId" class="form-control" />
+                <span asp-validation-for="Delivery.OrderId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Delivery.Order" class="control-label"></label>
+                <input asp-for="Delivery.Order" class="form-control" />
+                <span asp-validation-for="Delivery.Order" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Delivery.DeliveryStaffId" class="control-label"></label>
+                <input asp-for="Delivery.DeliveryStaffId" class="form-control" />
+                <span asp-validation-for="Delivery.DeliveryStaffId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Delivery.DeliveryPerson" class="control-label"></label>
+                <input asp-for="Delivery.DeliveryPerson" class="form-control" />
+                <span asp-validation-for="Delivery.DeliveryPerson" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Delivery.Overtime" class="control-label"></label>
+                <input asp-for="Delivery.Overtime" class="form-check-input" />
+                <span asp-validation-for="Delivery.Overtime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Delivery.DeliveryDate" class="control-label"></label>
+                <input asp-for="Delivery.DeliveryDate" class="form-control" />
+                <span asp-validation-for="Delivery.DeliveryDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

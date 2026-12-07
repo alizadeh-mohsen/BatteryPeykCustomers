@@ -470,7 +470,7 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("BranchId")
                         .HasColumnType("int");
 
-                    b.Property<int>("CounterpartyId")
+                    b.Property<int?>("CounterpartyId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Date")
@@ -656,6 +656,9 @@ namespace BatteryPeykCustomers.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WarrantyType")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -1004,9 +1007,7 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasOne("BatteryPeykCustomers.Model.Counterparty", "Counterparty")
                         .WithMany()
-                        .HasForeignKey("CounterpartyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("CounterpartyId");
 
                     b.HasOne("BatteryPeykCustomers.Model.Order", "Order")
                         .WithMany()

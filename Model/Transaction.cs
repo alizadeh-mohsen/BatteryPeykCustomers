@@ -10,7 +10,7 @@ namespace BatteryPeykCustomers.Model
         public long Amount { get; set; }
 
         public int BranchId { get; set; }
-        public int CounterpartyId { get; set; }
+        public int? CounterpartyId { get; set; }
         public int BankAccountId { get; set; }
         public int? OrderId { get; set; }
         public int ReasonId { get; set; }

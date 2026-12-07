@@ -44,6 +44,8 @@
                     نام
                 </th>
                 <th class="text-center">تلفن</th>
+                <th class="text-center">نوع مشتری</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -56,6 +58,9 @@
                     </td>
                     <td class="text-center">
                         @item.Phone
+                    </td>
+                    <td class="text-center">
+                        @item.CustomerType
                     </td>
                     <td class="text-center">
                         <a asp-page="./Orders" asp-route-customerId="@item.Id" asp-route-old="true" style="text-decoration:none" class="text-warning"><i class="bi bi-cart ms-2" style="font-size:1.5rem"></i>
