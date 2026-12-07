@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using BatteryPeykCustomers.Helpers.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace BatteryPeykCustomers.Model
 {
@@ -13,5 +14,6 @@ namespace BatteryPeykCustomers.Model
         public int Warranty { get; set; }
 
         public int LifeExpectancy { get; set; }
+        public WarrantyType WarrantyType { get; set; }
     }
 }

@@ -27,6 +27,16 @@
                 <span asp-validation-for="Brand.LifeExpectancy" class="text-danger"></span>
             </div>
             <div class="form-group mb-2">
+                نوع گارانتی
+                <select asp-for="Brand.WarrantyType"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.WarrantyType>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Brand.WarrantyType" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
                 <input type="submit" value="ذخیره" class="btn btn-primary mt-2" />
                 <a asp-page="./Index" class="btn btn-primary mt-2">بازگشت</a>
             </div>

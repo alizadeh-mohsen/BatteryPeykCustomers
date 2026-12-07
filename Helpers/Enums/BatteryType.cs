@@ -4,17 +4,17 @@ namespace BatteryPeykCustomers.Helpers.Enums
 {
     public enum BatteryType
     {
-        [Display(Name = "نو")]
+        [Display(Name = "باتری نو")]
         New,
         [Display(Name = "داغی")]
         Old,
-        [Display(Name = "گارانتی")]
+        [Display(Name = "باتری معیوب ")]
         Warranty,
         [Display(Name = "برق دار")]
         Refurbished,
         [Display(Name = "موتورسیکلت")]
         Motorcycle,
-        [Display(Name = "UPS")]
+        [Display(Name = "یو پی اس")]
         UPS
     }
 }

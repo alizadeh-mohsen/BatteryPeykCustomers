@@ -10,13 +10,13 @@ namespace BatteryPeykCustomers.Model
         public required DateTime Date { get; set; } = DateTime.Now;
         public required int BranchId { get; set; }
         public Branch? Branch { get; set; }
-        public BatteryCategory BatteryCategory { get; set; }
+        public BatteryCategory? BatteryCategory { get; set; }
         public int? Quantity { get; set; }
         public MovementType MovementType { get; set; }
         public MovementSourceOrDestination Source { get; set; }
         public MovementSourceOrDestination Destination { get; set; }
         public MovementReason MovementReason { get; set; }
-
+        public BatteryType? BatteryType { get; set; }
         public string? Description { get; set; }
     }
 }

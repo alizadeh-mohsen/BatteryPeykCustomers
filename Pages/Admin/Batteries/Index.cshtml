@@ -21,9 +21,9 @@
             <th>
                 نوع باتری
             </th>
-            <th>
+           @*  <th>
                 سود
-            </th>
+            </th> *@
             <th>
                 مدت گارانتی
             </th>
@@ -44,15 +44,15 @@
                 <td>
                     @Html.DisplayFor(model => item.BatteryType)
                 </td>
-                <td>
+               @*  <td>
                     @item.Profit.ToString("N0")
-                </td>
+                </td> 
                 <td>
                     @Html.DisplayFor(model => item.Guaranty)
                 </td>
                 <td>
                     @Html.DisplayFor(model => item.LifeExpectancy)
-                </td>
+                </td>*@
                 <td>
                     <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
                     <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |

@@ -19,6 +19,7 @@ namespace BatteryPeykCustomers.Data
         public DbSet<Credit> Credit { get; set; }
         public DbSet<Customer> Customer { get; set; }
         public DbSet<Debt> Debt { get; set; }
+        public DbSet<Delivery> Delivery { get; set; }
         public DbSet<Employee> Employee { get; set; }
         //public DbSet<Transaction> Expense { get; set; }
         public DbSet<Warranty> Warranty { get; set; }
@@ -30,9 +31,9 @@ namespace BatteryPeykCustomers.Data
         public DbSet<Order> Order { get; set; }
         public DbSet<Transaction> Transaction { get; set; }
         public DbSet<Used> Used { get; set; }
-        public DbSet<UsedBattery> ReferbishedBattery { get; set; }
+        public DbSet<UsedBattery> UsedBattery { get; set; }
         public DbSet<Vehicle> Vehicle { get; set; }
-        public DbSet<WarehouseMovement> Movement { get; set; }
+        public DbSet<WarehouseMovement> WarehouseMovement { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -55,7 +56,7 @@ namespace BatteryPeykCustomers.Data
                     .HasIndex(x => new
                     {
                         x.BranchId,
-                        x.BatteryId
+                        x.BatteryType
                     })
                     .IsUnique();
 
@@ -64,6 +65,14 @@ namespace BatteryPeykCustomers.Data
                     {
                         x.BranchId,
                         x.BatteryId
+                    })
+                    .IsUnique();
+
+            builder.Entity<UsedBattery>()
+                    .HasIndex(x => new
+                    {
+                        x.BranchId,
+                        x.Amperage
                     })
                     .IsUnique();
 

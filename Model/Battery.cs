@@ -1,5 +1,4 @@
 ﻿using BatteryPeykCustomers.Helpers.Enums;
-using System.ComponentModel.DataAnnotations;
 
 namespace BatteryPeykCustomers.Model
 {
@@ -16,10 +15,10 @@ namespace BatteryPeykCustomers.Model
 
         public string? Title { get; set; }
 
-        public int Guaranty { get; set; }
-        public int LifeExpectancy { get; set; }
+        //public int Guaranty { get; set; }
+        //public int LifeExpectancy { get; set; }
 
-        [Required(ErrorMessage = "سود را وارد کنید")]
-        public int Profit { get; set; }
+        //[Required(ErrorMessage = "سود را وارد کنید")]
+        //public int Profit { get; set; }
     }
 }

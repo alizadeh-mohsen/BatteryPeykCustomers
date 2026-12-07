@@ -30,19 +30,22 @@ namespace BatteryPeykCustomers.Model.ViewModel
         [Required(ErrorMessage = "باتری را وارد کنید")]
         public int? NewBatteryId { get; set; }
 
-        public bool HasUsed { get; set; }
+        public bool HasUsed { get; set; } = true;
         public bool GuarrantyCustomer { get; set; }
         public int Profit { get; set; }
         public bool IsCompany { get; set; }
-        public byte UsedBatteryAmper { get; set; }
+        public byte? UsedBatteryAmper { get; set; }
         public int BranchId { get; set; }
         public int CustomerNumber { get; set; }
 
-        public BatteryCategory UsedBatteryCategory { get; set; }
+        public BatteryCategory? UsedBatteryCategory { get; set; }
 
         public int BankAccountId { get; set; }
-        public int DeliveryStaffId { get; set; }
+        public bool HasDelivery { get; set; }
+        public bool IsWarrantyCustomer { get; set; }
+        public int? DeliveryStaffId { get; set; }
         public bool Overtime { get; set; } = false;
+        public int BatteryQuantity { get; set; }
 
 
     }

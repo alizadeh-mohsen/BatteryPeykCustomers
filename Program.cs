@@ -33,6 +33,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddScoped<CustomerNumberService>();
+builder.Services.AddScoped<BatteryQuantityService>();
 
 
 

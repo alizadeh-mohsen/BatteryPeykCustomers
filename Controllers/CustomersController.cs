@@ -45,10 +45,10 @@ namespace BatteryPeykCustomers.Controllers
                 {
                     Battery = order.Battery?.Battery?.Title,
                     Make = order.Vehicle.Name,
-                    Expire = setExpire(order.PurchaseDate, order.Battery.Battery.Guaranty),
+                    Expire = setExpire(order.ReplaceDate),
                     PurchaseDate = order.PurchaseDate.ToShortDateString(),
-                    ReplacementDate = setReplacementDate(order.PurchaseDate, order.Battery.Battery.LifeExpectancy),
-                    Status = setStatus(order.PurchaseDate, order.Battery.Battery.Guaranty),
+                    ReplacementDate = setReplacementDate(order.ReplaceDate),
+                    Status = setStatus(order.PurchaseDate),
                     BatteryAge = DateTime.Now.Date == order.PurchaseDate.Date ? "0"
                     : DateTime.Today.Subtract(order.PurchaseDate).TotalDays.ToString(),
                     IsBrand = customer.CustomerType == CustomerType.Company,
@@ -61,18 +61,18 @@ namespace BatteryPeykCustomers.Controllers
             return Json(new { data = customerDto });
         }
 
-        private string setExpire(DateTime purchaseDate, int guaranty)
+        private string setExpire(DateTime expire)
         {
-            var expire = purchaseDate.AddMonths(guaranty);
+            //var expire = purchaseDate.AddMonths(guaranty);
             var expireToDisplay = expire.ToShortDateString();
             return expire > DateTime.Today ?
                 "<span class='text-success'>" + expireToDisplay + "</span>" :
             "<span class='text-danger'>" + expireToDisplay + "</span>";
         }
 
-        private string setStatus(DateTime purchaseDate, int lifeExpectancy)
+        private string setStatus(DateTime replaceDate)
         {
-            var replaceDate = purchaseDate.AddMonths(lifeExpectancy);
+            //var replaceDate = purchaseDate.AddMonths(lifeExpectancy);
             var goodDate = replaceDate.AddDays(-30);
             if (DateTime.Today.Date <= goodDate.Date)
             {
@@ -88,9 +88,9 @@ namespace BatteryPeykCustomers.Controllers
             }
         }
 
-        private string setReplacementDate(DateTime purchaseDate, int lifeExpectancy)
+        private string setReplacementDate(DateTime replaceDate)
         {
-            var replaceDate = purchaseDate.AddMonths(lifeExpectancy);
+            //var replaceDate = purchaseDate.AddMonths(lifeExpectancy);
             var goodDate = replaceDate.AddDays(-30);
             var replaceDateDisplay = replaceDate.ToShortDateString();
 

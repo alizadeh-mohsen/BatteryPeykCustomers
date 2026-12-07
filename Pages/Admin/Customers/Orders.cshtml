@@ -10,86 +10,121 @@
     <div class="row">
         <div class="col">
             @Html.DisplayFor(model => model.vm.Name)
-            <hr />
+
         </div>
         <div class="col">
             شماره اشتراک : @Html.DisplayFor(model => model.vm.CustomerNumber)
-            <hr />
-        </div>
 
+        </div>
+        <hr />
 
         <div class="row">
             <div class="col-md-4">
                 <form method="post">
                    
-                    <div class="mb-2" role="radiogroup" aria-label="Option">
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="in" name="orderOption" value="0" checked>
-                            <label class="form-check-label" for="in"> سرویس در شعبه</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="out" name="orderOption" value="1">
-                            <label class="form-check-label" for="out">سرویس توسط پیک</label>
-                        </div>
-                    </div>
-                    <div id="optionBPanel" class="border rounded p-3 mb-2" style="display:none;">
-
-                        <div class="form-group mb-2" id="car">
-                            پیک
-                            <select asp-for="vm.DeliveryStaffId" class="form-select" asp-items="ViewBag.staff" id="staffSelect">
-                                <option value=""></option>
-                            </select>
-                            <span asp-validation-for="vm.DeliveryStaffId" class="text-danger"></span>
-
-                        </div>
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" style="width:22px;height:22px;" id="overtime" type="checkbox" asp-for="vm.Overtime">
-                            اضافه کاری
-                        </div>
-                    </div>
-                    <div class="form-check mb-2">
-                        <input class="form-check-input" style="width:22px;height:22px;" id="used"
-                               type="checkbox" asp-for="vm.HasUsed" checked>
-                        داغی دارد
-                    </div>
-                    <div class="form-check mb-2">
-                        <input class="form-check-input" style="width:22px;height:22px;" id="guarantyCustomer" type="checkbox" asp-for="vm.GuarrantyCustomer">
-                        مشتری گارانتی
-                    </div>
-                    @*   <div class="form-group mb-2">
-                        تلفن
-                        <input asp-for="vm.Phone" class="form-control" id="phone" />
-                        <span asp-validation-for="vm.Phone" class="text-danger"></span>
-                    </div>
-                    <div class="form-group mb-2">
-                        نام
-                        <input asp-for="vm.Name" class="form-control" id="name" />
-                        <span asp-validation-for="vm.Name" class="text-danger"></span>
-                    </div>
-                    <div class="form-group mb-2">
-                        آدرس
-                        <textarea asp-for="vm.Address" class="form-control" id="address"></textarea>
-                        <span asp-validation-for="vm.Address" class="text-danger"></span>
-                    </div> *@
-
+                   
                     <div class="form-group mb-2" id="car">
                         شعبه
-                        <select asp-for="vm.BranchId" class="form-select" asp-items="ViewBag.Branches" id="branchSelect">
+                        <select asp-for="vm.BranchId" class="form-select" 
+                        asp-items="ViewBag.Branches" id="branchSelect"
+                                hx-get="@Url.Page("Orders", "BatteryQuantity")"
+                                hx-include="#battery"
+                                hx-trigger="change"
+                                hx-target="#qty"
+                                hx-swap="innerHTML">
                             <option value=""></option>
                         </select>
                         <span asp-validation-for="vm.BranchId" class="text-danger"></span>
 
                     </div>
-                    <div class="form-group mb-2" id="car">
-                        واریز به حساب
-                        <select asp-for="vm.BankAccountId" class="form-select" asp-items="ViewBag.bankAccounts" id="accountSelect">
-                            <option value=""></option>
-                        </select>
-                        <span asp-validation-for="vm.BankAccountId" class="text-danger"></span>
+                    @* <div class="mb-2" role="radiogroup" aria-label="Option">
+
+                        <div class="d-flex align-items-center gap-1 mb-2">
+                            <input class="form-check-input m-0"
+                                   type="radio"
+                                   id="newWithUsed"
+                                   name="orderOption"
+                                   checked
+                                   asp-for="vm.HasUsed">
+
+                            <label for="vm.hasUsed" class="mb-0">
+                                داغی دارد
+                            </label>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-1">
+                            <input class="form-check-input m-0"
+                                   type="radio"
+                                   id="warranty"
+                                   name="orderOption"
+                                   asp-for="vm.IsWarrantyCustomer">
+
+                            <label for="vm.IsWarrantyCustomer" class="mb-0">
+                                مشتری گارانتی
+                            </label>
+                        </div>
 
                     </div>
-                  
+                   *@
+                    
+                    <div class="form-check mb-2 d-flex align-items-center gap-1">
+                        <input class="form-check-input m-0"
+                               style="width:22px;height:22px;"
+                               id="hasUsed"
+                               
+                               type="checkbox"
+                               asp-for="vm.HasUsed" />
 
+
+                        <label class="mb-0">
+                            داغی دارد
+                        </label>
+                    </div>
+                    <div class="form-check mb-2 d-flex align-items-center gap-1">
+                        <input class="form-check-input m-0"
+                               style="width:22px;height:22px;"
+                               id="warranty"
+                               type="checkbox"
+                               asp-for="vm.IsWarrantyCustomer" />
+
+                        <label  class="mb-0">
+                            مشتری گارانتی
+                        </label>
+                    </div>
+
+
+
+                    <div class="form-check mb-2 d-flex align-items-center gap-1">
+                        <input class="form-check-input m-0"
+                               style="width:22px;height:22px;"
+                               id="peyk"
+                               type="checkbox"
+                               asp-for="vm.HasDelivery" />
+
+                        <label class="mb-0">
+                            ارسال توسط پیک
+                        </label>
+                    </div>
+                    
+
+                    <div class="form-group mb-2 peykstaff d-none" id="delivery">
+                        پیک
+                        <select asp-for="vm.DeliveryStaffId" class="form-select" asp-items="ViewBag.staff" id="staffSelect">
+                            <option value=""></option>
+                        </select>
+                        <span asp-validation-for="vm.DeliveryStaffId" class="text-danger"></span>
+
+                    </div>
+                    <div class="peykstaff d-none">
+                        <div class="form-check mb-2 d-flex align-items-center gap-1">
+                            <input class="form-check-input m-0"
+                                   style="width:22px;height:22px;"
+                                   id="overtime"
+                                   type="checkbox"
+                                   asp-for="vm.Overtime">
+                            <label for="overtime" class="mb-0">اضافه کاری</label>
+                        </div>
+                    </div>
 
                     <div class="form-group mb-2" id="car">
                         ماشین
@@ -107,22 +142,39 @@
                         <span asp-validation-for="vm.BatteryId" class="text-danger"></span>
 
                     </div> *@
+
+               
+
                     <div class="form-group mb-2">
-                        باتری
-                        <div class="row">
-                            <div class="col">
-                                <select asp-for="vm.NewBatteryId" id="amper" class="form-select" asp-items="ViewBag.batteries">
+                        <label class="form-label">باتری</label>
+
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <select asp-for="vm.NewBatteryId"
+                                        id="battery"
+                                        class="form-select"
+                                        asp-items="ViewBag.batteries"
+                                        hx-get="@Url.Page("Orders", "BatteryQuantity")"
+                                        hx-include="#branchSelect"
+                                        hx-trigger="change"
+                                        hx-target="#qty"
+                                        hx-swap="innerHTML">
                                     <option value=""></option>
                                 </select>
                             </div>
-                            <div class="col">
-                                موجودی انبار:
-                                <span id="qty"></span>
 
+                            <div class="col-4">
+                                <div class="d-flex align-items-center h-100">
+                                    <span class="me-2">موجودی:</span>
+                                    <span id="qty">
+                                        <partial name="_BatteryQuantity"
+                                                 model="Model.vm.BatteryQuantity" />
+                                    </span>
+                                </div>
                             </div>
                         </div>
-                        <span asp-validation-for="vm.NewBatteryId" class="text-danger"></span>
 
+                        <span asp-validation-for="vm.NewBatteryId" class="text-danger"></span>
                     </div>
                     <div class="form-group mb-2">
                         گارانتی
@@ -136,35 +188,43 @@
                     </div>
 
                     <div class="form-group mb-2">
-                        مبلغ
+                        مبلغ دریافتی
                         <input id=profit asp-for="vm.Profit" class="form-control" />
                         <span asp-validation-for="vm.Profit" class="text-danger"></span>
                     </div>
+                    <div class="form-group mb-2" id="car">
+                        واریز به حساب
+                        <select asp-for="vm.BankAccountId" class="form-select" asp-items="ViewBag.bankAccounts" id="accountSelect">
+                            <option value=""></option>
+                        </select>
+                        <span asp-validation-for="vm.BankAccountId" class="text-danger"></span>
 
-                    <div id="usedPanel" class="border rounded p-3 mb-2">
+                    </div>
+                  
+                    
 
-                        <div class="form-group mb-2">
-                            آمپر داغی
-                            <input id=usedBatteryAmper asp-for="vm.UsedBatteryAmper" class="form-control" />
-                        </div>
-                        @*  <div class="form-group mb-2">
+                    <div class="form-group mb-2 daghi">
+                        آمپر داغی
+                        <input id=usedBatteryAmper asp-for="vm.UsedBatteryAmper" class="form-control" />
+                    </div>
+                    @*  <div class="form-group mb-2">
                         برند داغی
                         <input id=usedBatteryBrand asp-for="vm.UsedBatteryBrand
                         " class="form-control" />
                     </div> *@
-                        <div class="form-group">
-                            <span class="text-danger">*</span>
-                            <label asp-for="vm.UsedBatteryCategory" class="control-label">نوع داغی</label>
-                            <select asp-for="vm.UsedBatteryCategory"
-                                    asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryCategory>()"
-                                    class="form-select"
-                                    aria-required="true">
-                                <option value=""></option>
-                            </select>
-                            <span asp-validation-for="vm.UsedBatteryCategory" class="text-danger"></span>
-                        </div>
-
+                    <div class="form-group mb-2 daghi">
+                        <span class="text-danger">*</span>
+                        <label asp-for="vm.UsedBatteryCategory" class="control-label">نوع داغی</label>
+                        <select asp-for="vm.UsedBatteryCategory"
+                                asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryCategory>()"
+                                class="form-select"
+                                aria-required="true">
+                            <option value=""></option>
+                        </select>
+                        <span asp-validation-for="vm.UsedBatteryCategory" class="text-danger"></span>
                     </div>
+
+                    
                     <div class="form-group mb-2">
                         توضیحات
                         <textarea asp-for="vm.Comments" class="form-control"></textarea>
@@ -187,100 +247,25 @@
         <script>
             $(document).ready(function () {
 
-                $('input[name="orderOption"]').change(function () {
-                    $('#optionBPanel').toggle(this.value === '1');
-                });
-                $('#optionBPanel').toggle($('input[name="orderOption"]:checked').val() === '1');
 
-                var companyId;
-                $('#company').change(function () {
+                function toggleDaghi() {
+                    $('.daghi').toggleClass('d-none', !$('#hasUsed').is(':checked'));
+                }
 
-                    companyId = $(this).val();
-                    var guarantyInput = $('#guaranty');
-                    var lifeTimeInput = $('#lifeTime');
-
-                    if (companyId) {
-                        $.getJSON('@Url.Page("Create", "Company")', { companyId: companyId }, function (data) {
-                            guarantyInput.val(data.guarranty);
-                            lifeTimeInput.val(data.lifeTime);
-                        });
-                    } else {
-                        guarantyInput.val("");
-                        lifeTimeInput.val("");
-                    }
-                });
-                $('#amper').change(function () {
-
-                    var amperId = $(this).val();
-                    var isChecked = $('#used').is(':checked');
-
-                    if (isChecked) {
-                        var selectedText = $('#amper option:selected').text();
-                        if (selectedText === '6 ولت 4/5')
-                            $('#usedBatteryAmper').val('7');
-                        else if (selectedText === '6068' || selectedText === '6069')
-                            $('#usedBatteryAmper').val('60');
-                        else if (selectedText === '7024' || selectedText === '7029')
-                            $('#usedBatteryAmper').val('70');
-                        else if (selectedText === '90L' || selectedText === '90R')
-                            $('#usedBatteryAmper').val('90');
-                        else {
-                            var subStr = selectedText.substring(0, selectedText.indexOf(' '));
-                            $('#usedBatteryAmper').val(subStr);
-                        }
-                    }
-
-                    if (amperId) {
-                        $.getJSON('@Url.Page("Create", "Quantity")', { companyId: companyId, amperId: amperId }, function (data) {
-                            if (data == null) {
-                                $('#qty').text('-');
-                                $('#profit').val("");
-                            }
-                            else {
-                                $('#qty').text(data.quantity);
-                                $('#profit').val(data.profit);
-                            }
-                        })
-                    }
-                });
+                toggleDaghi();
+                $('#hasUsed').change(toggleDaghi);
                 
-                $('#used').change(function () {
+                $('.peykstaff').toggleClass('d-none', !$('#peyk').is(':checked'));
 
-                    // if (phoneNo) {
-                    //     $.getJSON('@Url.Page("Create", "phoneNo")', { phoneNo: phoneNo }, function (data) {
-                    //         if (data != null) {
-                    //             let customerId = data.id || data.Id;
-                    //             var carsUrl = '@Url.Page("/Admin/Cars/Index")';
-                    //             window.location.href = carsUrl + '?customerId=' + encodeURIComponent(customerId);
-                    //         }
-                    //     })
-                    // }
-                    var hasUsedChecked = $('#used').is(':checked');
-                    $('#usedPanel').toggle(hasUsedChecked);
-                    
-
+                $('#peyk').change(function () {
+                    $('.peykstaff').toggleClass('d-none', !this.checked);
                 });
+             
 
             }
             );
-            $('#vehicleSelect').select2({
-                placeholder: "",
-                allowClear: true,
-                width: '100%'
-            });
 
 
-            $('#used').change(function () {
-
-                if ($(this).is(':checked')) {
-                    $('#usedBatteryAmper').val('');
-                    $('#usedBatteryBrand').val('');
-                }
-                else {
-                    $('#usedBatteryAmper').val('0');
-                    $('#usedBatteryBrand').val('ندارد');
-                }
-            });
         </script>
     }
 }
