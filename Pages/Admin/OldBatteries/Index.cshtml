@@ -25,9 +25,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.OldBattery[0].Branch)
             </th>
-            <th>
+            @* <th>
                 @Html.DisplayNameFor(model => model.OldBattery[0].Quantity)
-            </th>
+            </th> *@
             <th></th>
         </tr>
     </thead>
@@ -46,9 +46,9 @@
             <td>
                 @Html.DisplayFor(model => item.Branch)
             </td>
-            <td>
+            @* <td>
                 @Html.DisplayFor(model => item.Quantity)
-            </td>
+            </td> *@
             <td>
                 <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
                 <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |

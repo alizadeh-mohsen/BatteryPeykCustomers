@@ -41,7 +41,11 @@
                 </select>
                 <span asp-validation-for="Battery.BatteryType" class="text-danger"></span>
             </div>
-                
+            <div class="form-group">
+                <label asp-for="Battery.Price" class="control-label"></label>
+                <input asp-for="Battery.Price" class="form-control" />
+                <span asp-validation-for="Battery.Price" class="text-danger"></span>
+            </div>
             @* <div class="form-group mb-2">
                 سود
                 <input type="text" id="numberInput" asp-for="Battery.Profit" class="form-control" />
@@ -57,10 +61,10 @@
                 <label asp-for="Battery.LifeExpectancy" class="control-label"></label>
                 <input asp-for="Battery.LifeExpectancy" class="form-control" />
                 <span asp-validation-for="Battery.LifeExpectancy" class="text-danger"></span>
-            </div>
+            </div>*@
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
-            </div>*@
+            </div>
         </form>
     </div>
 </div>

@@ -86,6 +86,9 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("BrandId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("Price")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .HasColumnType("nvarchar(max)");
 
@@ -279,6 +282,9 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<bool>("Overtime")
                         .HasColumnType("bit");
 
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DeliveryPersonId");
@@ -370,9 +376,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("BranchId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("BranchId", "BatteryType")
@@ -410,6 +413,9 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.Property<DateTime>("PurchaseDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("ReplaceDate")
                         .HasColumnType("datetime2");

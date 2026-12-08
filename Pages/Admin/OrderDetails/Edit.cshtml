@@ -1,0 +1,105 @@
+@page
+@model BatteryPeykCustomers.Pages.Admin.OrderDetails.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Order</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Order.Id" />
+            <div class="form-group">
+                <label asp-for="Order.InvoiceNumber" class="control-label"></label>
+                <input asp-for="Order.InvoiceNumber" class="form-control" />
+                <span asp-validation-for="Order.InvoiceNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.CustomerId" class="control-label"></label>
+                <input asp-for="Order.CustomerId" class="form-control" />
+                <span asp-validation-for="Order.CustomerId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Customer" class="control-label"></label>
+                <input asp-for="Order.Customer" class="form-control" />
+                <span asp-validation-for="Order.Customer" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.DeliveryStaffId" class="control-label"></label>
+                <input asp-for="Order.DeliveryStaffId" class="form-control" />
+                <span asp-validation-for="Order.DeliveryStaffId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.DeliveryStaff" class="control-label"></label>
+                <input asp-for="Order.DeliveryStaff" class="form-control" />
+                <span asp-validation-for="Order.DeliveryStaff" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.VehicleId" class="control-label"></label>
+                <input asp-for="Order.VehicleId" class="form-control" />
+                <span asp-validation-for="Order.VehicleId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Vehicle" class="control-label"></label>
+                <input asp-for="Order.Vehicle" class="form-control" />
+                <span asp-validation-for="Order.Vehicle" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.BatteryId" class="control-label"></label>
+                <input asp-for="Order.BatteryId" class="form-control" />
+                <span asp-validation-for="Order.BatteryId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Battery" class="control-label"></label>
+                <input asp-for="Order.Battery" class="form-control" />
+                <span asp-validation-for="Order.Battery" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.BatteryType" class="control-label"></label>
+                <input asp-for="Order.BatteryType" class="form-control" />
+                <span asp-validation-for="Order.BatteryType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.PurchaseDate" class="control-label"></label>
+                <input asp-for="Order.PurchaseDate" class="form-control" />
+                <span asp-validation-for="Order.PurchaseDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.ReplaceDate" class="control-label"></label>
+                <input asp-for="Order.ReplaceDate" class="form-control" />
+                <span asp-validation-for="Order.ReplaceDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Comments" class="control-label"></label>
+                <input asp-for="Order.Comments" class="form-control" />
+                <span asp-validation-for="Order.Comments" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.SmsSent" class="control-label"></label>
+                <input asp-for="Order.SmsSent" class="form-check-input" />
+                <span asp-validation-for="Order.SmsSent" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Quantity" class="control-label"></label>
+                <input asp-for="Order.Quantity" class="form-control" />
+                <span asp-validation-for="Order.Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

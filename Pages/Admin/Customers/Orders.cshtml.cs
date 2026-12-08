@@ -152,6 +152,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     DeliveryStaffId = vm.HasDelivery ? vm.DeliveryStaffId : null,
                     InvoiceNumber = lastOrder?.InvoiceNumber + 1 ?? 1,
                     BatteryType = vm.IsWarrantyCustomer ? BatteryType.Warranty : BatteryType.New,
+                    Quantity = vm.OrderQuantity
                 };
                 context.Order.Add(order);
 
@@ -160,7 +161,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 #region AddTransaction
                 var transaction = new Transaction
                 {
-                    Amount = vm.Profit,
+                    Amount = vm.Amount,
                     BankAccountId = vm.BankAccountId,
                     TransactionType = TransactionType.Deposit,
                     BranchId = vm.BranchId,
@@ -177,13 +178,13 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 var battery = await context.NewBattery
                     .FirstOrDefaultAsync(x => x.BatteryId == vm.NewBatteryId);
 
-                battery?.Quantity -= 1;
+                battery?.Quantity -= vm.OrderQuantity;
                 #endregion
 
                 var MovementSale = new WarehouseMovement
                 {
                     BranchId = vm.BranchId,
-                    Quantity = 1,
+                    Quantity = vm.OrderQuantity,
                     MovementType = MovementType.Out,
                     //BatteryCategory = vm.UsedBatteryCategory,
                     Date = DateTime.Now,
@@ -204,7 +205,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     {
                         BatteryType = vm.UsedBatteryCategory,
                         BranchId = vm.BranchId,
-                        Quantity = 1,
+                        //Quantity = vm.OrderQuantity,
                         Amperage = vm.UsedBatteryAmper ?? 0
                     };
                     context.OldBattery.Add(oldBattery);
@@ -221,7 +222,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     {
                         BatteryId = vm.NewBatteryId,
                         BranchId = vm.BranchId,
-                        Quantity = 1,
+                        Quantity = vm.OrderQuantity,
                         WarrantyType = selectedBattery.Battery.Brand.WarrantyType
                     };
 
@@ -230,16 +231,17 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     var movementIn = new WarehouseMovement
                     {
                         BranchId = vm.BranchId,
-                        Quantity = 1,
+                        Quantity = vm.OrderQuantity,
                         MovementType = MovementType.In,
-                        //BatteryCategory = vm.UsedBatteryCategory,
+                        BatteryCategory = vm.UsedBatteryCategory,
                         Date = DateTime.Now,
                         BatteryType = BatteryType.Warranty,
                         Description = "باتری گارانتی",
                         MovementReason = MovementReason.Sale,
                         Source = MovementSourceOrDestination.Customer,
                         Destination = MovementSourceOrDestination.Branch,
-                        Order = order
+                        Order = order,
+
                     };
 
                     context.WarehouseMovement.Add(movementIn);
@@ -252,13 +254,14 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         Order = order,
                         DeliveryStaffId = vm.DeliveryStaffId ?? 0,
                         DeliveryDate = DateTime.Now,
-                        Overtime = vm.Overtime
+                        Overtime = vm.Overtime,
+                        Quantity = vm.OrderQuantity
                     }; context.Delivery.Add(delivery);
 
                     var movementIn = new WarehouseMovement
                     {
                         BranchId = vm.BranchId,
-                        Quantity = 1,
+                        Quantity = vm.OrderQuantity,
                         MovementType = MovementType.In,
                         BatteryCategory = vm.UsedBatteryCategory,
                         Date = DateTime.Now,
@@ -337,7 +340,9 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 .Select(b => new
                 {
                     Warranty = b.Brand == null ? 0 : b.Brand.Warranty,
-                    LifeExpectancy = b.Brand == null ? 0 : b.Brand.LifeExpectancy
+                    LifeExpectancy = b.Brand == null ? 0 : b.Brand.LifeExpectancy,
+                    Price = b.Price
+
                 })
                 .FirstOrDefaultAsync();
 
@@ -345,7 +350,8 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             {
                 BatteryQuantity = quantity,
                 Warranty = battery?.Warranty ?? 0,
-                LifeExpectancy = battery?.LifeExpectancy ?? 0
+                LifeExpectancy = battery?.LifeExpectancy ?? 0,
+                Amount = battery?.Price ?? 0
             };
 
             return Partial("_BatteryDetails", details);

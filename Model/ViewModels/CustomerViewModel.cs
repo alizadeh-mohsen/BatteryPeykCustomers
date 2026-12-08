@@ -32,7 +32,7 @@ namespace BatteryPeykCustomers.Model.ViewModel
 
         public bool HasUsed { get; set; } = true;
         public bool GuarrantyCustomer { get; set; }
-        public int Profit { get; set; }
+        public int Amount { get; set; }
         public bool IsCompany { get; set; }
         public byte? UsedBatteryAmper { get; set; }
         public int BranchId { get; set; }
@@ -46,6 +46,7 @@ namespace BatteryPeykCustomers.Model.ViewModel
         public int? DeliveryStaffId { get; set; }
         public bool Overtime { get; set; } = false;
         public int BatteryQuantity { get; set; }
+        public int OrderQuantity { get; set; } = 1;
 
 
     }

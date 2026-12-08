@@ -1,5 +1,4 @@
-﻿using System;
-using System.Globalization;
+﻿using System.Globalization;
 using System.Reflection;
 
 namespace System
@@ -46,7 +45,9 @@ namespace System
             return _Culture;
         }
 
-        public static string ToPersianDateString(this DateTime date, string format = "yyyy/MM/dd")
+        public static string
+
+            ToPersianDateString(this DateTime date, string format = "yyyy/MM/dd")
         {
             return date.ToString(format, GetPersianCulture());
         }

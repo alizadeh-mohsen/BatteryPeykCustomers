@@ -20,15 +20,9 @@
             
             <th>
                 نوع باتری
-            </th>
-           @*  <th>
-                سود
-            </th> *@
+           
             <th>
-                مدت گارانتی
-            </th>
-            <th>
-                عمر مفید
+                قیمت
             </th>
             <th></th>
         </tr>
@@ -43,6 +37,10 @@
             
                 <td>
                     @Html.DisplayFor(model => item.BatteryType)
+                </td>
+              
+                <td>
+                    @Html.DisplayFor(model => item.Price)
                 </td>
                @*  <td>
                     @item.Profit.ToString("N0")

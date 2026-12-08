@@ -29,6 +29,8 @@ namespace BatteryPeykCustomers.Model
 
         public bool SmsSent { get; set; }
 
+        public int Quantity { get; set; } = 1;
+
         //public required string InvoiceNumber { get; set; }
 
     }

@@ -23,17 +23,7 @@
                     hx-swap="innerHTML"></select>
         </div>
 
-        <div class="form-group">
-            <span class="text-danger">*</span>
-            <label asp-for="Customer.CustomerType" class="control-label">نوع استخدام</label>
-            <select asp-for="Customer.CustomerType"
-                    asp-items="Html.GetEnumSelectList<CustomerType>()"
-                    class="form-select"
-                    aria-required="true">
-                <option value=""></option>
-            </select>
-            <span asp-validation-for="Customer.CustomerType" class="text-danger"></span>
-        </div>
+      
         <div class="mb-3">
             <label asp-for="Customer.CustomerNumber" class="form-label"></label>
             <div id="customer-number">

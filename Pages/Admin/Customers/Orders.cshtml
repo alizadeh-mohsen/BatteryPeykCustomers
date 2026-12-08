@@ -186,11 +186,15 @@
                         <input id=lifeTime asp-for="vm.LifeExpectancy" class="form-control" />
                         <span asp-validation-for="vm.LifeExpectancy" class="text-danger"></span>
                     </div>
-
+                    <div class="form-group mb-2">
+                         تعداد باتری
+                        <input id=orderQuantity asp-for="vm.OrderQuantity" class="form-control" />
+                        <span asp-validation-for="vm.OrderQuantity" class="text-danger"></span>
+                    </div>
                     <div class="form-group mb-2">
                         مبلغ دریافتی
-                        <input id=profit asp-for="vm.Profit" class="form-control" />
-                        <span asp-validation-for="vm.Profit" class="text-danger"></span>
+                        <input id=price asp-for="vm.Amount" class="form-control" />
+                        <span asp-validation-for="vm.Amount" class="text-danger"></span>
                     </div>
                     <div class="form-group mb-2" id="car">
                         واریز به حساب
