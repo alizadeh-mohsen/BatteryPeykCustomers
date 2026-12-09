@@ -8,10 +8,8 @@ using Microsoft.EntityFrameworkCore;
 namespace BatteryPeykCustomers.Pages.Admin.Customers
 {
     [Authorize]
-    public class IndexModel : PageModel
+    public class IndexModel(ApplicationDbContext context, IPaginationService<Customer> customerService) : PageModel
     {
-        private readonly ApplicationDbContext _context;
-        private readonly ICustomerService _customerService;
 
         [BindProperty(SupportsGet = true)]
         public int CurrentPage { get; set; } = 1;
@@ -24,12 +22,6 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
         public bool ShowNext => CurrentPage < TotalPages;
         public bool ShowFirst => CurrentPage != 1;
         public bool ShowLast => CurrentPage != TotalPages;
-
-        public IndexModel(ApplicationDbContext context, ICustomerService customerService)
-        {
-            _context = context;
-            _customerService = customerService;
-        }
 
         [BindProperty(SupportsGet = true)]
         public string? SearchCustomerNumberString { get; set; }
@@ -47,7 +39,8 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
         public async Task OnGetAsync()
         {
-            var query = _context.Customer.OrderByDescending(c => c.Id).AsQueryable();
+            var query = context.Customer.OrderByDescending(c => c.Id).AsQueryable().AsNoTracking();
+
             if (!string.IsNullOrEmpty(SearchNameString))
                 query = query.Where(c => c.Name.Contains(SearchNameString));
             if (!string.IsNullOrEmpty(SearchPhoneString))
@@ -55,8 +48,8 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             if (!string.IsNullOrEmpty(SearchCommentString))
                 query = query.Include(c => c.Orders).Where(c => c.Orders.Any(c => c.Comments.Contains(SearchCommentString)));
 
-            Customers = await _customerService.GetPaginatedResult(query, CurrentPage, PageSize);
-            Count = await _customerService.GetCount(query);
+            Customers = await customerService.GetPaginatedResult(query, CurrentPage, PageSize);
+            Count = await customerService.GetCount(query);
         }
 
     }

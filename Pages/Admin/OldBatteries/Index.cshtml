@@ -6,25 +6,79 @@
 }
 
 <h1>Index</h1>
-
 <p>
     <a asp-page="Create">Create New</a>
 </p>
+
+@* <div class="row"> *@
+    <div class="col-sm-6">
+        <form>
+
+            <div class="form-group">
+                <label asp-for="SearchBranchId" class="control-label">شعبه</label>
+                <select asp-for="SearchBranchId" asp-items="Model.BranchOptions" class="form-select">
+                    <option value="">همه شعبه‌ها</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SearchBatteryType" class="control-label">نوع باتری</label>
+                <select asp-for="SearchBatteryType"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryCategory>()"
+                        class="form-select">
+                    <option value="">همه انواع</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary mt-2"><i class="bi bi-search ms-2"></i>جستجو</button>
+            <button type="reset" class="btn btn-primary mt-2"><i class="bi bi-eraser ms-2"></i>ریست</button>
+        </form>
+    </div>
+    @* <div class="col-sm-6">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        شعبه
+                    </th>
+                    <th>
+                        مجموع آمپراژ
+                    </th>
+           
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Summary)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(model => item.Key)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => item.Value)
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div> *@
+@* </div> *@
+
+
+
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.OldBattery[0].BatteryType)
+                شعبه
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.OldBattery[0].Amperage)
+                نوع باتری
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.OldBattery[0].BranchId)
+                آمپراژ
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.OldBattery[0].Branch)
-            </th>
+           
+            
             @* <th>
                 @Html.DisplayNameFor(model => model.OldBattery[0].Quantity)
             </th> *@
@@ -32,29 +86,30 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.OldBattery) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.BatteryType)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Amperage)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.BranchId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Branch)
-            </td>
-            @* <td>
+        @foreach (var item in Model.OldBattery)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Branch.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.BatteryType)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Amperage)
+                </td>
+            
+          
+                @* <td>
                 @Html.DisplayFor(model => item.Quantity)
             </td> *@
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                    
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

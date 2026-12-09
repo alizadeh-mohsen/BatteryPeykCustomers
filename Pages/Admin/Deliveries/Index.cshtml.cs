@@ -18,6 +18,10 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        Delivery = await _context.Delivery.ToListAsync();
+        var query = _context.Delivery.AsNoTracking()
+            .Include(d => d.DeliveryStaff)
+            .OrderByDescending(d => d.DeliveryDate)
+            .AsQueryable();
+        Delivery = await query.ToListAsync();
     }
 }

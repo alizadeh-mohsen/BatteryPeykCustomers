@@ -1,5 +1,4 @@
-﻿using BatteryPeykCustomers.Helpers.Enums;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace BatteryPeykCustomers.Model
 {
@@ -10,7 +9,7 @@ namespace BatteryPeykCustomers.Model
         public int BatteryId { get; set; }
         public int BranchId { get; set; }
 
-        public BatteryCategory BatteryType { get; set; }
+        //public BatteryCategory BatteryType { get; set; }
         public Battery? Battery { get; set; }
         public Branch? Branch { get; set; }
 

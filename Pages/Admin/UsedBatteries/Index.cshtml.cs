@@ -1,8 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
+using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using BatteryPeykCustomers.Model;
-using BatteryPeykCustomers.Data;
 
 namespace BatteryPeykCustomers.Pages.Admin.UsedBatteries;
 
@@ -19,6 +18,7 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        UsedBattery = await _context.UsedBattery.ToListAsync();
+        var query = _context.UsedBattery.AsNoTracking();
+        UsedBattery = await query.ToListAsync();
     }
 }

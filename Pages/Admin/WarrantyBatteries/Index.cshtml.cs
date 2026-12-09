@@ -18,6 +18,10 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        WarrantyBattery = await _context.WarrantyBattery.ToListAsync();
+        var query = _context.WarrantyBattery.AsNoTracking()
+            .Include(w => w.Branch)
+            .Include(w => w.Battery)
+            .AsQueryable();
+        WarrantyBattery = await query.ToListAsync();
     }
 }

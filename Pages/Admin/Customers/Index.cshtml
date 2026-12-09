@@ -64,15 +64,16 @@
                     </td>
                     <td class="text-center">
                       
+                        <a asp-page="./Orders" asp-route-customerId="@item.Id" asp-route-old="true" 
+                        style="text-decoration:none" class="text-warning">
+                            <i class="bi bi-cart ms-2" style="font-size:1.5rem"></i>
+                        </a>
                         <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a>
                         <a asp-page="./Delete" asp-route-id="@item.Id" style="text-decoration:none" class="text-danger"><i class="bi bi-trash-fill ms-2" style="font-size:1.5rem"></i> </a>
                         <a asp-page="/Admin/OrderDetails/Index" asp-route-customerId="@item.Id" 
                             style="text-decoration:none" class="text-info">
-                            <i class="bi bi-car-front-fill" style="font-size:1.5rem"></i> </a> 
-                        <a asp-page="./Orders" asp-route-customerId="@item.Id" asp-route-old="true" 
-                        style="text-decoration:none" class="text-sucess">
-                            <i class="bi bi-bag-check-fill me-2" style="font-size:1.5rem"></i>
-                        </a>
+                            <i class="bi bi-car-front-fill ms-2" style="font-size:1.5rem"></i> </a> 
+                       
 
 
                     </td>

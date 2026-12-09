@@ -13,54 +13,45 @@
 <table class="table">
     <thead>
         <tr>
+            
             <th>
-                @Html.DisplayNameFor(model => model.WarrantyBattery[0].BatteryId)
+                شعبه
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.WarrantyBattery[0].Battery)
+                باتری
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.WarrantyBattery[0].BranchId)
+                تعداد
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.WarrantyBattery[0].Branch)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.WarrantyBattery[0].Quantity)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.WarrantyBattery[0].WarrantyType)
+                نوع گارانتی
             </th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.WarrantyBattery) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.BatteryId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Battery)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.BranchId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Branch)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Quantity)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.WarrantyType)
-            </td>
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model.WarrantyBattery)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Branch.Name)
+                </td>
+               
+                <td>
+                    @Html.DisplayFor(model => item.Battery.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Quantity)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.WarrantyType)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

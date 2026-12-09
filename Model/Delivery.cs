@@ -7,7 +7,7 @@
         public int OrderId { get; set; }
         public Order? Order { get; set; }
         public int DeliveryStaffId { get; set; }
-        public Employee? DeliveryPerson { get; set; }
+        public Employee? DeliveryStaff { get; set; }
         public bool Overtime { get; set; }
         public DateTime DeliveryDate { get; set; } = DateTime.Now;
 

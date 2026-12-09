@@ -1,8 +1,9 @@
+using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using BatteryPeykCustomers.Model;
-using BatteryPeykCustomers.Data;
 
 namespace BatteryPeykCustomers.Pages.Admin.UsedBatteries;
 
@@ -15,8 +16,9 @@ public class CreateModel : PageModel
         _context = context;
     }
 
-    public IActionResult OnGet()
+    public async Task<IActionResult> OnGet()
     {
+        await PopulateDropdownsAsync();
         return Page();
     }
 
@@ -35,5 +37,11 @@ public class CreateModel : PageModel
         await _context.SaveChangesAsync();
 
         return RedirectToPage("./Index");
+    }
+    private async Task PopulateDropdownsAsync()
+    {
+        var branches = await _context.Branch.OrderBy(b => b.Name).ToListAsync();
+
+        ViewData["BranchId"] = new SelectList(branches, "Id", "Name", UsedBattery?.BranchId);
     }
 }

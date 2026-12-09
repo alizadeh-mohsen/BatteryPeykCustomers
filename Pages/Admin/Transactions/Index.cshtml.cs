@@ -18,6 +18,14 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        Transaction = await _context.Transaction.ToListAsync();
+        var query = _context.Transaction.AsNoTracking()
+            .Include(t => t.Branch)
+            .Include(t => t.BankAccount)
+            .Include(t => t.Order)
+            .Include(t => t.Counterparty)
+            .Include(t => t.Reason)
+            .OrderByDescending(t => t.Date)
+            .AsQueryable();
+        Transaction = await query.ToListAsync();
     }
 }

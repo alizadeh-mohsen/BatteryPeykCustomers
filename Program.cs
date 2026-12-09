@@ -24,6 +24,11 @@ builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlSer
     sqlServerOptions => sqlServerOptions.EnableRetryOnFailure()));
 builder.Services.AddScoped<IDbInitializer, DbInitializer>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped(typeof(IPaginationService<>), typeof(PaginationService<>));
+builder.Services.AddScoped<CustomerNumberService>();
+builder.Services.AddScoped<BatteryQuantityService>();
+
+
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -32,8 +37,6 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Identity/Account/AccessDenied";
 });
 
-builder.Services.AddScoped<CustomerNumberService>();
-builder.Services.AddScoped<BatteryQuantityService>();
 
 
 

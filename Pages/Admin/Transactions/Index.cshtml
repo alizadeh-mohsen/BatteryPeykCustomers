@@ -14,47 +14,32 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].Date)
+                تاریخ
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].TransactionType)
+                نوع تراکنش
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].Amount)
+                مبلغ
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].BranchId)
+                شعبه
+            </th>
+            
+           
+            <th>
+                طرف حساب
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].CounterpartyId)
+                حساب بانکی
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].BankAccountId)
+                بابت
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].OrderId)
+                شمار فاکتور
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].ReasonId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].Branch)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].Counterparty)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].BankAccount)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].Reason)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].Order)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Transaction[0].Description)
-            </th>
+            
             <th></th>
         </tr>
     </thead>
@@ -62,7 +47,7 @@
 @foreach (var item in Model.Transaction) {
         <tr>
             <td>
-                @Html.DisplayFor(model => item.Date)
+                    @item.Date.ToPersianDateString()
             </td>
             <td>
                 @Html.DisplayFor(model => item.TransactionType)
@@ -71,38 +56,21 @@
                 @Html.DisplayFor(model => item.Amount)
             </td>
             <td>
-                @Html.DisplayFor(model => item.BranchId)
+                @Html.DisplayFor(model => item.Branch.Name)
             </td>
             <td>
-                @Html.DisplayFor(model => item.CounterpartyId)
+                @(item.Counterparty?.Name ?? "")
             </td>
             <td>
-                @Html.DisplayFor(model => item.BankAccountId)
+                @Html.DisplayFor(model => item.BankAccount.Name)
             </td>
             <td>
-                @Html.DisplayFor(model => item.OrderId)
+                @Html.DisplayFor(model => item.Reason.Title)
             </td>
             <td>
-                @Html.DisplayFor(model => item.ReasonId)
+                    @(item.Order?.InvoiceNumber.ToString() ?? "")
             </td>
-            <td>
-                @Html.DisplayFor(model => item.Branch)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Counterparty)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.BankAccount)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Reason)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Order)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Description)
-            </td>
+           
             <td>
                 <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
                 <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |

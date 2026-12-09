@@ -13,96 +13,82 @@
 <table class="table">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].OrderId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].Order)
-            </th>
+            
             <th>
                 @Html.DisplayNameFor(model => model.WarehouseMovement[0].Date)
             </th>
+            
             <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].BranchId)
+                شعبه
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].Branch)
+                نوع جابجایی
+            </th>
+            
+            <th>
+                از
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].BatteryCategory)
+                به
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].Quantity)
+                بابت
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].MovementType)
+                تعداد
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].Source)
+                گروه باتری
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].Destination)
+                نوع باتری
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].MovementReason)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].BatteryType)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.WarehouseMovement[0].Description)
-            </th>
+            
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.WarehouseMovement) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.OrderId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Order)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Date)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.BranchId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Branch)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.BatteryCategory)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Quantity)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.MovementType)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Source)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Destination)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.MovementReason)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.BatteryType)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Description)
-            </td>
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model.WarehouseMovement)
+        {
+            <tr>
+          
+                <td>
+                    @item.Date.ToPersianDateString()
+                </td>
+          
+                <td>
+                    @Html.DisplayFor(model => item.Branch.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.MovementType)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Source)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Destination)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.MovementReason)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Quantity)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.BatteryCategory)
+                </td>
+               
+               
+                <td>
+                    @Html.DisplayFor(model => item.BatteryType)
+                </td>
+               
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

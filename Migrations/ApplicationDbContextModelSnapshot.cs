@@ -270,9 +270,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<DateTime>("DeliveryDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("DeliveryPersonId")
-                        .HasColumnType("int");
-
                     b.Property<int>("DeliveryStaffId")
                         .HasColumnType("int");
 
@@ -287,7 +284,7 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("DeliveryPersonId");
+                    b.HasIndex("DeliveryStaffId");
 
                     b.HasIndex("OrderId");
 
@@ -340,9 +337,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("BatteryId")
                         .HasColumnType("int");
 
-                    b.Property<int>("BatteryType")
-                        .HasColumnType("int");
-
                     b.Property<int>("BranchId")
                         .HasColumnType("int");
 
@@ -378,9 +372,7 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BranchId", "BatteryType")
-                        .IsUnique()
-                        .HasFilter("[BatteryType] IS NOT NULL");
+                    b.HasIndex("BranchId");
 
                     b.ToTable("OldBattery");
                 });
@@ -547,8 +539,7 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BranchId", "Amperage")
-                        .IsUnique();
+                    b.HasIndex("BranchId");
 
                     b.ToTable("UsedBattery");
                 });
@@ -919,9 +910,11 @@ namespace BatteryPeykCustomers.Migrations
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.Delivery", b =>
                 {
-                    b.HasOne("BatteryPeykCustomers.Model.Employee", "DeliveryPerson")
+                    b.HasOne("BatteryPeykCustomers.Model.Employee", "DeliveryStaff")
                         .WithMany()
-                        .HasForeignKey("DeliveryPersonId");
+                        .HasForeignKey("DeliveryStaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("BatteryPeykCustomers.Model.Order", "Order")
                         .WithMany()
@@ -929,7 +922,7 @@ namespace BatteryPeykCustomers.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("DeliveryPerson");
+                    b.Navigation("DeliveryStaff");
 
                     b.Navigation("Order");
                 });

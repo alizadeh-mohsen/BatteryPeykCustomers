@@ -1,8 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
+using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using BatteryPeykCustomers.Model;
-using BatteryPeykCustomers.Data;
 
 namespace BatteryPeykCustomers.Pages.Admin.Movements;
 
@@ -19,6 +18,10 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        WarehouseMovement = await _context.WarehouseMovement.ToListAsync();
+        var query = _context.WarehouseMovement.AsNoTracking()
+            .Include(w => w.Branch)
+            .OrderByDescending(w => w.Date)
+            .AsQueryable();
+        WarehouseMovement = await query.ToListAsync();
     }
 }

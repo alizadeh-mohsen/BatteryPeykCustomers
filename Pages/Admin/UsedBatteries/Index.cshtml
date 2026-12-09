@@ -14,41 +14,36 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.UsedBattery[0].Amperage)
+                شعبه
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.UsedBattery[0].BranchId)
+                آمپراژ
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.UsedBattery[0].Branch)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.UsedBattery[0].Quantity)
+                تعداد
             </th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.UsedBattery) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.Amperage)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.BranchId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Branch)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Quantity)
-            </td>
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model.UsedBattery)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Branch.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Amperage)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Quantity)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

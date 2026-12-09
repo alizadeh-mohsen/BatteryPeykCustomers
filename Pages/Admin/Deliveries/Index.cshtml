@@ -13,24 +13,20 @@
 <table class="table">
     <thead>
         <tr>
+            
             <th>
-                @Html.DisplayNameFor(model => model.Delivery[0].OrderId)
+                تاریخ
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Delivery[0].Order)
+            نام
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Delivery[0].DeliveryStaffId)
+                تعداد باتری
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Delivery[0].DeliveryPerson)
+            اضافه کاری
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Delivery[0].Overtime)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Delivery[0].DeliveryDate)
-            </th>
+            
             <th></th>
         </tr>
     </thead>
@@ -38,27 +34,26 @@
 @foreach (var item in Model.Delivery) {
         <tr>
             <td>
-                @Html.DisplayFor(model => item.OrderId)
+                    @item.DeliveryDate.ToPersianDateString()
+            </td>
+          
+            <td>
+                @Html.DisplayFor(model => item.DeliveryStaff.Name)
             </td>
             <td>
-                @Html.DisplayFor(model => item.Order)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.DeliveryStaffId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.DeliveryPerson)
+                @Html.DisplayFor(model => item.Quantity)
             </td>
             <td>
                 @Html.DisplayFor(model => item.Overtime)
             </td>
             <td>
-                @Html.DisplayFor(model => item.DeliveryDate)
+               
             </td>
             <td>
                 <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
                 <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a> |
+                <a asp-page="/Admin/OrderDetails/Details" asp-route-id="@item.OrderId">Order Details</a>
             </td>
         </tr>
 }

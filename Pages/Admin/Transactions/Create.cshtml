@@ -17,7 +17,7 @@
             <div class="form-group mb-3">
                 تاریخ
                 <input type="text" id="input1" class="form-control" />
-                <input style="display:none" type="text" id="from" asp-for="Transaction.Date" />
+                <input style="display:none" type="text" id="date" asp-for="Transaction.Date" />
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>
@@ -31,12 +31,12 @@
                 <span asp-validation-for="Transaction.TransactionType" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Transaction.Amount" class="control-label"></label>
+                <label asp-for="Transaction.Amount" class="control-label">مبلغ</label>
                 <input asp-for="Transaction.Amount" class="form-control" />
                 <span asp-validation-for="Transaction.Amount" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Transaction.BranchId" class="control-label"></label>
+                <label asp-for="Transaction.BranchId" class="control-label">شعبه</label>
                 <select asp-for="Transaction.BranchId" class="form-select" asp-items="ViewBag.BranchId" aria-required="true">
                     <option value=""></option>
                 </select>
@@ -44,14 +44,14 @@
             </div>
 
             <div class="form-group">
-                <label asp-for="Transaction.CounterpartyId" class="control-label"></label>
+                <label asp-for="Transaction.CounterpartyId" class="control-label">طرف حساب</label>
                 <select asp-for="Transaction.CounterpartyId" class="form-select" asp-items="ViewBag.CounterpartyId" aria-required="true">
                     <option value=""></option>
                 </select>
                 <span asp-validation-for="Transaction.CounterpartyId" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Transaction.BankAccountId" class="control-label"></label>
+                <label asp-for="Transaction.BankAccountId" class="control-label">حساب بانکی</label>
                 <select asp-for="Transaction.BankAccountId" class="form-select" asp-items="ViewBag.BankAccountId" aria-required="true">
                     <option value=""></option>
                 </select>
@@ -59,7 +59,7 @@
             </div>
          
             <div class="form-group">
-                <label asp-for="Transaction.ReasonId" class="control-label"></label>
+                <label asp-for="Transaction.ReasonId" class="control-label">بابت</label>
                 <select asp-for="Transaction.ReasonId" class="form-select" asp-items="ViewBag.ReasonId" aria-required="true">
                     <option value=""></option>
                 </select>
@@ -67,7 +67,7 @@
             </div>
             
             <div class="form-group">
-                <label asp-for="Transaction.Description" class="control-label"></label>
+                <label asp-for="Transaction.Description" class="control-label">توضیحات</label>
                 <textarea asp-for="Transaction.Description" class="form-control" /></textarea>
                 <span asp-validation-for="Transaction.Description" class="text-danger"></span>
             </div>
@@ -91,14 +91,14 @@
     <script>
         $(function () {
 
-            $("#input1, #input2").persianDatepicker({
+            $("#input1").persianDatepicker({
                 cellWidth: 30,
                 cellHeight: 30,
                 fontSize: 14,
 
                 onSelect: function () {
                     let date = $("#input1").attr("data-gdate");
-                    $("#Date").val(date);
+                    $("#date").val(date);
                 }
             });
 

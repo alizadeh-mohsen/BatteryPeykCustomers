@@ -52,13 +52,13 @@ namespace BatteryPeykCustomers.Data
                         x.BatteryId
                     })
                     .IsUnique();
-            builder.Entity<OldBattery>()
-                    .HasIndex(x => new
-                    {
-                        x.BranchId,
-                        x.BatteryType
-                    })
-                    .IsUnique();
+            //builder.Entity<OldBattery>()
+            //        .HasIndex(x => new
+            //        {
+            //            x.BranchId,
+            //            x.BatteryType
+            //        })
+            //        .IsUnique();
 
             builder.Entity<WarrantyBattery>()
                     .HasIndex(x => new
@@ -68,13 +68,13 @@ namespace BatteryPeykCustomers.Data
                     })
                     .IsUnique();
 
-            builder.Entity<UsedBattery>()
-                    .HasIndex(x => new
-                    {
-                        x.BranchId,
-                        x.Amperage
-                    })
-                    .IsUnique();
+            //builder.Entity<UsedBattery>()
+            //        .HasIndex(x => new
+            //        {
+            //            x.BranchId,
+            //            x.Amperage
+            //        })
+            //        .IsUnique();
 
             builder.Entity<BankAccount>()
                     .HasIndex(x => x.AccountNumber)
