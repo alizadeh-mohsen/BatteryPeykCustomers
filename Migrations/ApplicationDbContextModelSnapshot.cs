@@ -17,7 +17,7 @@ namespace BatteryPeykCustomers.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -572,13 +572,13 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Battery")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("BatteryCategory")
                         .HasColumnType("int");
 
                     b.Property<int?>("BatteryType")
-                        .HasColumnType("int");
-
-                    b.Property<int>("BranchId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Date")
@@ -590,6 +590,9 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("Destination")
                         .HasColumnType("int");
 
+                    b.Property<int?>("DestinationBranchId")
+                        .HasColumnType("int");
+
                     b.Property<int>("MovementReason")
                         .HasColumnType("int");
 
@@ -599,17 +602,22 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int?>("OrderId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("Quantity")
+                    b.Property<int>("Quantity")
                         .HasColumnType("int");
 
                     b.Property<int>("Source")
                         .HasColumnType("int");
 
+                    b.Property<int?>("SourceBranchId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("BranchId");
+                    b.HasIndex("DestinationBranchId");
 
                     b.HasIndex("OrderId");
+
+                    b.HasIndex("SourceBranchId");
 
                     b.ToTable("WarehouseMovement");
                 });
@@ -1042,19 +1050,23 @@ namespace BatteryPeykCustomers.Migrations
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.WarehouseMovement", b =>
                 {
-                    b.HasOne("BatteryPeykCustomers.Model.Branch", "Branch")
+                    b.HasOne("BatteryPeykCustomers.Model.Branch", "DestinationBranch")
                         .WithMany()
-                        .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("DestinationBranchId");
 
                     b.HasOne("BatteryPeykCustomers.Model.Order", "Order")
                         .WithMany()
                         .HasForeignKey("OrderId");
 
-                    b.Navigation("Branch");
+                    b.HasOne("BatteryPeykCustomers.Model.Branch", "SourceBranch")
+                        .WithMany()
+                        .HasForeignKey("SourceBranchId");
+
+                    b.Navigation("DestinationBranch");
 
                     b.Navigation("Order");
+
+                    b.Navigation("SourceBranch");
                 });
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.Warranty", b =>

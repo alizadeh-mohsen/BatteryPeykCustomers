@@ -109,12 +109,12 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     await PopulateData(vm.IsCompany); return Page();
                 }
 
-                if (vm.HasUsed && vm.UsedBatteryCategory == null)
+                if (vm.HasOld && vm.UsedBatteryCategory == null)
                 {
                     ModelState.AddModelError("vm.UsedBatteryCategory", "لطفا نوع باتری داغی را انتخاب کنید");
                     await PopulateData(vm.IsCompany); return Page();
                 }
-                if (vm.HasUsed && vm.UsedBatteryAmper == null)
+                if (vm.HasOld && vm.UsedBatteryAmper == null)
                 {
                     ModelState.AddModelError("vm.UsedBatteryAmper", "لطفا آمپر باتری داغی را انتخاب کنید");
                     await PopulateData(vm.IsCompany); return Page();
@@ -193,13 +193,14 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     MovementReason = MovementReason.Sale,
                     Source = MovementSourceOrDestination.Branch,
                     Destination = MovementSourceOrDestination.Customer,
-                    Order = order
+                    Order = order,
+                    Battery = selectedBatteryBrand?.Title
                 };
 
                 context.WarehouseMovement.Add(MovementSale);
 
 
-                if (vm.HasUsed)
+                if (vm.HasOld)
                 {
                     var oldBattery = new OldBattery
                     {
@@ -209,6 +210,24 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         Amperage = vm.UsedBatteryAmper ?? 0
                     };
                     context.OldBattery.Add(oldBattery);
+
+                    var movementIn = new WarehouseMovement
+                    {
+                        SourceBranchId = vm.BranchId,
+                        Quantity = vm.OrderQuantity,
+                        MovementType = MovementType.In,
+                        BatteryCategory = vm.UsedBatteryCategory,
+                        Date = DateTime.Now,
+                        BatteryType = BatteryType.Old,
+                        Description = "باتری داغی",
+                        MovementReason = MovementReason.Sale,
+                        Source = MovementSourceOrDestination.Customer,
+                        Destination = MovementSourceOrDestination.Branch,
+                        Order = order,
+                        Battery = vm.UsedBatteryAmper + " آمپر "
+
+                    };
+                    context.WarehouseMovement.Add(movementIn);
 
                 }
                 if (vm.IsWarrantyCustomer)
@@ -241,6 +260,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         Source = MovementSourceOrDestination.Customer,
                         Destination = MovementSourceOrDestination.Branch,
                         Order = order,
+                        Battery = selectedBatteryBrand?.Title
 
                     };
 
@@ -258,21 +278,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         Quantity = vm.OrderQuantity
                     }; context.Delivery.Add(delivery);
 
-                    var movementIn = new WarehouseMovement
-                    {
-                        SourceBranchId = vm.BranchId,
-                        Quantity = vm.OrderQuantity,
-                        MovementType = MovementType.In,
-                        BatteryCategory = vm.UsedBatteryCategory,
-                        Date = DateTime.Now,
-                        BatteryType = BatteryType.Old,
-                        Description = "باتری داغی",
-                        MovementReason = MovementReason.Sale,
-                        Source = MovementSourceOrDestination.Customer,
-                        Destination = MovementSourceOrDestination.Branch,
-                        Order = order
-                    };
-                    context.WarehouseMovement.Add(movementIn);
+
                 }
 
 

@@ -8,17 +8,18 @@ namespace BatteryPeykCustomers.Model
         public int? OrderId { get; set; }
         public Order? Order { get; set; }
         public required DateTime Date { get; set; } = DateTime.Now;
-        public required int SourceBranchId { get; set; }
+        public int? SourceBranchId { get; set; }
         public Branch? SourceBranch { get; set; }
-        public required int DestinationBranchId { get; set; }
+        public int? DestinationBranchId { get; set; }
         public Branch? DestinationBranch { get; set; }
         public BatteryCategory? BatteryCategory { get; set; }
-        public int? Quantity { get; set; }
+        public int Quantity { get; set; }
         public MovementType MovementType { get; set; }
         public MovementSourceOrDestination Source { get; set; }
         public MovementSourceOrDestination Destination { get; set; }
         public MovementReason MovementReason { get; set; }
         public BatteryType? BatteryType { get; set; }
+        public string? Battery { get; set; }
         public string? Description { get; set; }
     }
 }
