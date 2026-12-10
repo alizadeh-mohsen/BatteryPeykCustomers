@@ -25,7 +25,10 @@ namespace BatteryPeykCustomers.Pages.Admin.Debts
 
         public async Task OnGetAsync(string sortOrder = "date_asc")
         {
-            var query = _context.Debt.AsQueryable();
+            var query = _context.Debt
+                .Include(d => d.Counterparty)
+                .Include(d => d.Reason).Where(d => d.Settled == false)
+                .AsNoTracking().AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(SearchCommentString))
                 query = query.Where(c => c.Description.Contains(SearchCommentString));
@@ -55,7 +58,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Debts
 
             Debts = await query.ToListAsync();
 
-            TotalDebit = Debts.Sum(x => x.Amount);
+            TotalDebit = Debts.Sum(x => x.Amount ?? 0);
         }
     }
 }

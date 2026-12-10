@@ -19,7 +19,7 @@ public class IndexModel : PageModel
     public async Task OnGetAsync()
     {
         var query = _context.WarehouseMovement.AsNoTracking()
-            .Include(w => w.Branch)
+            .Include(w => w.SourceBranch)
             .OrderByDescending(w => w.Date)
             .AsQueryable();
         WarehouseMovement = await query.ToListAsync();

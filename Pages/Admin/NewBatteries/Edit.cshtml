@@ -13,34 +13,63 @@
             
             <div class="form-group mb-2">
                 شعبه
-            <select asp-for="Battery.BranchId" class="form-select" asp-items="ViewBag.BranchId"></select>
-            <span asp-validation-for="Battery.BranchId" class="text-danger"></span>
-        </div>
+                <select asp-for="Battery.BranchId" class="form-select" asp-items="ViewBag.BranchId"></select>
+                <span asp-validation-for="Battery.BranchId" class="text-danger"></span>
+            </div>
             <div class="form-group mb-2">
-            باتری
-            <select asp-for="Battery.BatteryId" class="form-select" asp-items="ViewBag.BatteryId"></select>
-            <span asp-validation-for="Battery.BatteryId" class="text-danger"></span>
-        </div>
+                باتری
+                <select asp-for="Battery.BatteryId" class="form-select" asp-items="ViewBag.BatteryId"></select>
+                <span asp-validation-for="Battery.BatteryId" class="text-danger"></span>
+            </div>
     
-    <div class="form-group mb-2">
-        موجودی
-        <input asp-for="Battery.Quantity" class="form-control" />
-        <span asp-validation-for="Battery.Quantity" class="text-danger"></span>
-    </div>
-    <div class="form-group mb-2">
-        حد نصاب هشدار موجودی
-        <input asp-for="Battery.AlertQuantity" class="form-control" />
-        <span asp-validation-for="Battery.AlertQuantity" class="text-danger"></span>
-    </div>
+            <div class="form-group mb-2">
+                موجودی
+                <input asp-for="Battery.Quantity" class="form-control" />
+                <span asp-validation-for="Battery.Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                حد نصاب هشدار موجودی
+                <input asp-for="Battery.AlertQuantity" class="form-control" />
+                <span asp-validation-for="Battery.AlertQuantity" class="text-danger"></span>
+            </div>
            
            
-    <div class="form-group mb-2">
-        <input type="submit" value="ذخیره" class="btn btn-primary mt-2" />
-        <a asp-page="./Index" class="btn btn-primary mt-2">بازگشت</a>
+            <div class="form-group mb-2">
+                <input type="submit" value="ذخیره" class="btn btn-primary mt-2" />
+                <a asp-page="./Index" class="btn btn-primary mt-2">بازگشت</a>
 
+            </div>
+        </form>
     </div>
-</form>
-</div>
+
+    <div class="col-md-4">
+        <form method="post" action="move">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group mb-2">
+                شعبه مقصد
+                <select asp-for="Movement.DestinationBranchId" class="form-select" asp-items="ViewBag.BranchId"></select>
+                <span asp-validation-for="Movement.DestinationBranchId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                موجودی
+                <input asp-for="Movement.Quantity" class="form-control" />
+                <span asp-validation-for="Movement.Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Movement.MovementReason" class="control-label"></label>
+                <input asp-for="Movement.MovementReason" class="form-control" />
+                <span asp-validation-for="Movement.MovementReason" class="text-danger"></span>
+            </div>
+           
+           
+            <div class="form-group mb-2">
+                <input type="submit" value="ذخیره" class="btn btn-primary mt-2" />
+                <a asp-page="./Index" class="btn btn-primary mt-2">بازگشت</a>
+
+            </div>
+        </form>
+    </div>
 </div>
 
 

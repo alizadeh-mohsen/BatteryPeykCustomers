@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 </head>
+
 <body>
     <header>
         <nav dir="rtl" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-primary border-bottom box-shadow mb-3">
@@ -41,21 +42,23 @@
                                 <ul class="dropdown-menu bg-primary" aria-labelledby="navbarDropdown">
 
                                     <li class="nav-item">
-                                        <a class="nav-link text-light" asp-page="/Admin/NewBatteries/Index">باتری نو</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link text-light" asp-page="/Admin/UsedBatteries/Index">باتری برق دار</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link text-light" asp-page="/Admin/oldbatteries/Index"> باتری داغی</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link text-light" asp-page="/Admin/WarrantyBatteries/Index">باتری گارانتی</a>
-                                    </li>
-                                  
-                                    <li class="nav-item">
                                         <a class="nav-link text-light" asp-page="/Admin/Movements/Index">مدیریت انبار</a>
                                     </li>
+                                   
+                                    <li class="nav-item">
+                                        <a class="nav-link text-light" asp-page="/Admin/NewBatteries/Index">باتری های نو</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-light" asp-page="/Admin/UsedBatteries/Index">باتری های برق دار</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-light" asp-page="/Admin/oldbatteries/Index"> باتری های داغی</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-light" asp-page="/Admin/WarrantyBatteries/Index">باتری های گارانتی</a>
+                                    </li>
+                                  
+                                   
                                 </ul>
                             </li>
                           @*   <li class="nav-item">
@@ -64,18 +67,31 @@
                             <li class="nav-item">
                                 <a class="nav-link text-light" asp-page="/Admin/Expenses/Index">هزینه ها</a>
                             </li> *@
-                            <li class="nav-item">
-                                <a class="nav-link text-light" asp-page="/Admin/Transactions/Index">تراکنش های مالی</a>
-                            </li>
+
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-light" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    حسابداری
+                                </a>
+                                <ul class="dropdown-menu bg-primary" aria-labelledby="navbarDropdown">
+
+                                    <li class="nav-item">
+                                        <a class="nav-link text-light" asp-page="/Admin/Transactions/Index">تراکنش های مالی</a>
+                                    </li>
                            
-                            <li class="nav-item">
-                                <a class="nav-link text-light" asp-page="/Admin/Debts/Index">بدهکاران</a>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-light" asp-page="/Admin/Debts/Index">بدهکاران</a>
+                                    </li>
+                                </ul>
                             </li>
-                            <li class="nav-item">
+
+                         
+                         
+                           @*  <li class="nav-item">
                                 <a class="nav-link text-light" asp-page="/Admin/Credits/Index">اعتبار خرید</a>
-                            </li>
+                            </li> *@
                             <li class="nav-item">
-                                <a class="nav-link text-light" asp-page="/Admin/Deliveries/Index">مدیریت پیک ها</a>
+                                <a class="nav-link text-light" asp-page="/Admin/Deliveries/Index">پیک ها</a>
                             </li>
 
 

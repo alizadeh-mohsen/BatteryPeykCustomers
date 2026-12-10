@@ -10,7 +10,6 @@
   <ItemGroup>
     <Compile Remove="Pages\Admin\Cars\**" />
     <Compile Remove="Pages\Admin\Credits\**" />
-    <Compile Remove="Pages\Admin\Debts\**" />
     <Compile Remove="Pages\Admin\Expenses\**" />
     <Compile Remove="Pages\Admin\Guaranties\**" />
     <Compile Remove="Pages\Admin\Profits\**" />
@@ -18,7 +17,6 @@
     <Compile Remove="Pages\Admin\Useds\**" />
     <Content Remove="Pages\Admin\Cars\**" />
     <Content Remove="Pages\Admin\Credits\**" />
-    <Content Remove="Pages\Admin\Debts\**" />
     <Content Remove="Pages\Admin\Expenses\**" />
     <Content Remove="Pages\Admin\Guaranties\**" />
     <Content Remove="Pages\Admin\Profits\**" />
@@ -26,7 +24,6 @@
     <Content Remove="Pages\Admin\Useds\**" />
     <EmbeddedResource Remove="Pages\Admin\Cars\**" />
     <EmbeddedResource Remove="Pages\Admin\Credits\**" />
-    <EmbeddedResource Remove="Pages\Admin\Debts\**" />
     <EmbeddedResource Remove="Pages\Admin\Expenses\**" />
     <EmbeddedResource Remove="Pages\Admin\Guaranties\**" />
     <EmbeddedResource Remove="Pages\Admin\Profits\**" />
@@ -34,7 +31,6 @@
     <EmbeddedResource Remove="Pages\Admin\Useds\**" />
     <None Remove="Pages\Admin\Cars\**" />
     <None Remove="Pages\Admin\Credits\**" />
-    <None Remove="Pages\Admin\Debts\**" />
     <None Remove="Pages\Admin\Expenses\**" />
     <None Remove="Pages\Admin\Guaranties\**" />
     <None Remove="Pages\Admin\Profits\**" />

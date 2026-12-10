@@ -229,8 +229,11 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<long>("Amount")
+                    b.Property<long?>("Amount")
                         .HasColumnType("bigint");
+
+                    b.Property<string>("Battery")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("CounterpartyId")
                         .HasColumnType("int");
@@ -240,9 +243,6 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("DueDate")
-                        .HasColumnType("datetime2");
 
                     b.Property<int>("ReasonId")
                         .HasColumnType("int");

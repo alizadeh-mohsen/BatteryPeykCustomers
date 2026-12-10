@@ -19,6 +19,9 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
         [BindProperty]
         public NewBattery Battery { get; set; } = default!;
 
+        [BindProperty]
+        public WarehouseMovement Movement { get; set; } = default!;
+
         public async Task<IActionResult> OnGetAsync(int? id)
         {
             if (id == null)

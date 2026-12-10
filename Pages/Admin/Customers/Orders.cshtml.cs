@@ -183,7 +183,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                 var MovementSale = new WarehouseMovement
                 {
-                    BranchId = vm.BranchId,
+                    SourceBranchId = vm.BranchId,
                     Quantity = vm.OrderQuantity,
                     MovementType = MovementType.Out,
                     //BatteryCategory = vm.UsedBatteryCategory,
@@ -230,7 +230,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                     var movementIn = new WarehouseMovement
                     {
-                        BranchId = vm.BranchId,
+                        SourceBranchId = vm.BranchId,
                         Quantity = vm.OrderQuantity,
                         MovementType = MovementType.In,
                         BatteryCategory = vm.UsedBatteryCategory,
@@ -260,7 +260,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                     var movementIn = new WarehouseMovement
                     {
-                        BranchId = vm.BranchId,
+                        SourceBranchId = vm.BranchId,
                         Quantity = vm.OrderQuantity,
                         MovementType = MovementType.In,
                         BatteryCategory = vm.UsedBatteryCategory,
