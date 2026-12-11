@@ -100,7 +100,8 @@ namespace BatteryPeykCustomers.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Warranty = table.Column<int>(type: "int", nullable: false),
-                    LifeExpectancy = table.Column<int>(type: "int", nullable: false)
+                    LifeExpectancy = table.Column<int>(type: "int", nullable: false),
+                    WarrantyType = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -141,7 +142,7 @@ namespace BatteryPeykCustomers.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    CustomerNumber = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    CustomerNumber = table.Column<int>(type: "int", nullable: false),
                     Phone = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -162,7 +163,8 @@ namespace BatteryPeykCustomers.Migrations
                     Stafftype = table.Column<int>(type: "int", nullable: false),
                     FixedSalary = table.Column<int>(type: "int", nullable: true),
                     FeePerdelivery = table.Column<int>(type: "int", nullable: true),
-                    OvertimeFeePerDelivery = table.Column<int>(type: "int", nullable: true)
+                    OvertimeFeePerDelivery = table.Column<int>(type: "int", nullable: true),
+                    EmployeeType = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -175,7 +177,8 @@ namespace BatteryPeykCustomers.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Title = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Code = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -317,73 +320,22 @@ namespace BatteryPeykCustomers.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "NewBattery",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    AmperId = table.Column<int>(type: "int", nullable: false),
-                    BrandId = table.Column<int>(type: "int", nullable: false),
-                    BatteryType = table.Column<int>(type: "int", nullable: false),
-                    BranchId = table.Column<int>(type: "int", nullable: false),
-                    Profit = table.Column<int>(type: "int", nullable: false),
-                    Quantity = table.Column<int>(type: "int", nullable: false),
-                    AlertQuantity = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_NewBattery", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_NewBattery_Amper_AmperId",
-                        column: x => x.AmperId,
-                        principalTable: "Amper",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_NewBattery_Branch_BranchId",
-                        column: x => x.BranchId,
-                        principalTable: "Branch",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_NewBattery_Brand_BrandId",
-                        column: x => x.BrandId,
-                        principalTable: "Brand",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "OldBattery",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    AmperId = table.Column<int>(type: "int", nullable: false),
-                    BrandId = table.Column<int>(type: "int", nullable: false),
-                    BatteryType = table.Column<int>(type: "int", nullable: false),
-                    BranchId = table.Column<int>(type: "int", nullable: false),
-                    Quantity = table.Column<int>(type: "int", nullable: false)
+                    BatteryCategory = table.Column<int>(type: "int", nullable: false),
+                    Amperage = table.Column<int>(type: "int", nullable: false),
+                    BranchId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_OldBattery", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_OldBattery_Amper_AmperId",
-                        column: x => x.AmperId,
-                        principalTable: "Amper",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
                         name: "FK_OldBattery_Branch_BranchId",
                         column: x => x.BranchId,
                         principalTable: "Branch",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_OldBattery_Brand_BrandId",
-                        column: x => x.BrandId,
-                        principalTable: "Brand",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -394,9 +346,7 @@ namespace BatteryPeykCustomers.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    AmperId = table.Column<int>(type: "int", nullable: false),
-                    BrandId = table.Column<int>(type: "int", nullable: false),
-                    BatteryType = table.Column<int>(type: "int", nullable: false),
+                    Amperage = table.Column<int>(type: "int", nullable: false),
                     BranchId = table.Column<int>(type: "int", nullable: false),
                     Quantity = table.Column<int>(type: "int", nullable: false)
                 },
@@ -404,55 +354,15 @@ namespace BatteryPeykCustomers.Migrations
                 {
                     table.PrimaryKey("PK_UsedBattery", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_UsedBattery_Amper_AmperId",
-                        column: x => x.AmperId,
-                        principalTable: "Amper",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
                         name: "FK_UsedBattery_Branch_BranchId",
                         column: x => x.BranchId,
                         principalTable: "Branch",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_UsedBattery_Brand_BrandId",
-                        column: x => x.BrandId,
-                        principalTable: "Brand",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Warranty",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    AmperId = table.Column<int>(type: "int", nullable: false),
-                    BrandId = table.Column<int>(type: "int", nullable: false),
-                    Amount = table.Column<long>(type: "bigint", nullable: false),
-                    Date = table.Column<DateTime>(type: "datetime2", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Warranty", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Warranty_Amper_AmperId",
-                        column: x => x.AmperId,
-                        principalTable: "Amper",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Warranty_Brand_BrandId",
-                        column: x => x.BrandId,
-                        principalTable: "Brand",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "WarrantyBattery",
+                name: "Battery",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -460,50 +370,22 @@ namespace BatteryPeykCustomers.Migrations
                     AmperId = table.Column<int>(type: "int", nullable: false),
                     BrandId = table.Column<int>(type: "int", nullable: false),
                     BatteryType = table.Column<int>(type: "int", nullable: false),
-                    BranchId = table.Column<int>(type: "int", nullable: false),
-                    Quantity = table.Column<int>(type: "int", nullable: false)
+                    Title = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Price = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_WarrantyBattery", x => x.Id);
+                    table.PrimaryKey("PK_Battery", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_WarrantyBattery_Amper_AmperId",
+                        name: "FK_Battery_Amper_AmperId",
                         column: x => x.AmperId,
                         principalTable: "Amper",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_WarrantyBattery_Branch_BranchId",
-                        column: x => x.BranchId,
-                        principalTable: "Branch",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_WarrantyBattery_Brand_BrandId",
+                        name: "FK_Battery_Brand_BrandId",
                         column: x => x.BrandId,
                         principalTable: "Brand",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "UsedHistory",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    CustomerId = table.Column<int>(type: "int", nullable: false),
-                    Amper = table.Column<int>(type: "int", nullable: false),
-                    Brand = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Date = table.Column<DateTime>(type: "datetime2", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_UsedHistory", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_UsedHistory_Customer_CustomerId",
-                        column: x => x.CustomerId,
-                        principalTable: "Customer",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -515,11 +397,11 @@ namespace BatteryPeykCustomers.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Amount = table.Column<long>(type: "bigint", nullable: false),
+                    Amount = table.Column<long>(type: "bigint", nullable: true),
                     CounterpartyId = table.Column<int>(type: "int", nullable: false),
                     ReasonId = table.Column<int>(type: "int", nullable: false),
-                    DueDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     Settled = table.Column<bool>(type: "bit", nullable: false),
+                    Battery = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
@@ -540,105 +422,153 @@ namespace BatteryPeykCustomers.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Expense",
+                name: "NewBattery",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    BatteryId = table.Column<int>(type: "int", nullable: false),
                     BranchId = table.Column<int>(type: "int", nullable: false),
-                    CounterpartyId = table.Column<int>(type: "int", nullable: false),
-                    ReasonId = table.Column<int>(type: "int", nullable: false),
-                    BankAccountId = table.Column<int>(type: "int", nullable: false),
-                    Amount = table.Column<int>(type: "int", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Quantity = table.Column<int>(type: "int", nullable: false),
+                    AlertQuantity = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Expense", x => x.Id);
+                    table.PrimaryKey("PK_NewBattery", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Expense_Branch_BranchId",
+                        name: "FK_NewBattery_Battery_BatteryId",
+                        column: x => x.BatteryId,
+                        principalTable: "Battery",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_NewBattery_Branch_BranchId",
                         column: x => x.BranchId,
                         principalTable: "Branch",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Expense_Counterparty_CounterpartyId",
-                        column: x => x.CounterpartyId,
-                        principalTable: "Counterparty",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Expense_Reason_ReasonId",
-                        column: x => x.ReasonId,
-                        principalTable: "Reason",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Profit",
+                name: "Warranty",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    BatteryId = table.Column<int>(type: "int", nullable: false),
                     Amount = table.Column<long>(type: "bigint", nullable: false),
-                    CounterpartyId = table.Column<int>(type: "int", nullable: false),
-                    ReasonId = table.Column<int>(type: "int", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Date = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Profit", x => x.Id);
+                    table.PrimaryKey("PK_Warranty", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Profit_Counterparty_CounterpartyId",
-                        column: x => x.CounterpartyId,
-                        principalTable: "Counterparty",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Profit_Reason_ReasonId",
-                        column: x => x.ReasonId,
-                        principalTable: "Reason",
+                        name: "FK_Warranty_Battery_BatteryId",
+                        column: x => x.BatteryId,
+                        principalTable: "Battery",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Sale",
+                name: "WarrantyBattery",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
+                    BatteryId = table.Column<int>(type: "int", nullable: false),
+                    BranchId = table.Column<int>(type: "int", nullable: false),
+                    Quantity = table.Column<int>(type: "int", nullable: false),
+                    WarrantyType = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_WarrantyBattery", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_WarrantyBattery_Battery_BatteryId",
+                        column: x => x.BatteryId,
+                        principalTable: "Battery",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_WarrantyBattery_Branch_BranchId",
+                        column: x => x.BranchId,
+                        principalTable: "Branch",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Order",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    InvoiceNumber = table.Column<int>(type: "int", nullable: false),
                     CustomerId = table.Column<int>(type: "int", nullable: false),
+                    DeliveryStaffId = table.Column<int>(type: "int", nullable: true),
                     VehicleId = table.Column<int>(type: "int", nullable: false),
                     BatteryId = table.Column<int>(type: "int", nullable: false),
+                    BatteryType = table.Column<int>(type: "int", nullable: false),
                     PurchaseDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ReplaceDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Comments = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Sms = table.Column<int>(type: "int", nullable: false),
-                    InvoiceNumber = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    SmsSent = table.Column<bool>(type: "bit", nullable: false),
+                    Quantity = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Sale", x => x.Id);
+                    table.PrimaryKey("PK_Order", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Sale_Customer_CustomerId",
+                        name: "FK_Order_Customer_CustomerId",
                         column: x => x.CustomerId,
                         principalTable: "Customer",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Sale_NewBattery_BatteryId",
+                        name: "FK_Order_Employee_DeliveryStaffId",
+                        column: x => x.DeliveryStaffId,
+                        principalTable: "Employee",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Order_NewBattery_BatteryId",
                         column: x => x.BatteryId,
                         principalTable: "NewBattery",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Sale_Vehicle_VehicleId",
+                        name: "FK_Order_Vehicle_VehicleId",
                         column: x => x.VehicleId,
                         principalTable: "Vehicle",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Delivery",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    OrderId = table.Column<int>(type: "int", nullable: false),
+                    DeliveryStaffId = table.Column<int>(type: "int", nullable: false),
+                    Overtime = table.Column<bool>(type: "bit", nullable: false),
+                    DeliveryDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Quantity = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Delivery", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Delivery_Employee_DeliveryStaffId",
+                        column: x => x.DeliveryStaffId,
+                        principalTable: "Employee",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Delivery_Order_OrderId",
+                        column: x => x.OrderId,
+                        principalTable: "Order",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -654,9 +584,9 @@ namespace BatteryPeykCustomers.Migrations
                     Amount = table.Column<long>(type: "bigint", nullable: false),
                     BranchId = table.Column<int>(type: "int", nullable: false),
                     CounterpartyId = table.Column<int>(type: "int", nullable: true),
-                    BankAccountId = table.Column<int>(type: "int", nullable: true),
+                    BankAccountId = table.Column<int>(type: "int", nullable: false),
                     OrderId = table.Column<int>(type: "int", nullable: true),
-                    ReasonId = table.Column<int>(type: "int", nullable: true),
+                    ReasonId = table.Column<int>(type: "int", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
@@ -666,7 +596,8 @@ namespace BatteryPeykCustomers.Migrations
                         name: "FK_Transaction_BankAccount_BankAccountId",
                         column: x => x.BankAccountId,
                         principalTable: "BankAccount",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Transaction_Branch_BranchId",
                         column: x => x.BranchId,
@@ -679,14 +610,56 @@ namespace BatteryPeykCustomers.Migrations
                         principalTable: "Counterparty",
                         principalColumn: "Id");
                     table.ForeignKey(
+                        name: "FK_Transaction_Order_OrderId",
+                        column: x => x.OrderId,
+                        principalTable: "Order",
+                        principalColumn: "Id");
+                    table.ForeignKey(
                         name: "FK_Transaction_Reason_ReasonId",
                         column: x => x.ReasonId,
                         principalTable: "Reason",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "WarehouseMovement",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    OrderId = table.Column<int>(type: "int", nullable: true),
+                    Date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    SourceBranchId = table.Column<int>(type: "int", nullable: true),
+                    DestinationBranchId = table.Column<int>(type: "int", nullable: true),
+                    BatteryCategory = table.Column<int>(type: "int", nullable: true),
+                    Quantity = table.Column<int>(type: "int", nullable: true),
+                    Amperage = table.Column<int>(type: "int", nullable: true),
+                    MovementType = table.Column<int>(type: "int", nullable: false),
+                    Source = table.Column<int>(type: "int", nullable: false),
+                    Destination = table.Column<int>(type: "int", nullable: false),
+                    MovementReason = table.Column<int>(type: "int", nullable: false),
+                    BatteryType = table.Column<int>(type: "int", nullable: true),
+                    Battery = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_WarehouseMovement", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_WarehouseMovement_Branch_DestinationBranchId",
+                        column: x => x.DestinationBranchId,
+                        principalTable: "Branch",
                         principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_Transaction_Sale_OrderId",
+                        name: "FK_WarehouseMovement_Branch_SourceBranchId",
+                        column: x => x.SourceBranchId,
+                        principalTable: "Branch",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_WarehouseMovement_Order_OrderId",
                         column: x => x.OrderId,
-                        principalTable: "Sale",
+                        principalTable: "Order",
                         principalColumn: "Id");
                 });
 
@@ -736,6 +709,17 @@ namespace BatteryPeykCustomers.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_Battery_AmperId_BrandId",
+                table: "Battery",
+                columns: new[] { "AmperId", "BrandId" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Battery_BrandId",
+                table: "Battery",
+                column: "BrandId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Customer_CustomerNumber",
                 table: "Customer",
                 column: "CustomerNumber",
@@ -758,75 +742,50 @@ namespace BatteryPeykCustomers.Migrations
                 column: "ReasonId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Expense_BranchId",
-                table: "Expense",
-                column: "BranchId");
+                name: "IX_Delivery_DeliveryStaffId",
+                table: "Delivery",
+                column: "DeliveryStaffId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Expense_CounterpartyId",
-                table: "Expense",
-                column: "CounterpartyId");
+                name: "IX_Delivery_OrderId",
+                table: "Delivery",
+                column: "OrderId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Expense_ReasonId",
-                table: "Expense",
-                column: "ReasonId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_NewBattery_AmperId",
+                name: "IX_NewBattery_BatteryId",
                 table: "NewBattery",
-                column: "AmperId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_NewBattery_BranchId_AmperId_BrandId",
-                table: "NewBattery",
-                columns: new[] { "BranchId", "AmperId", "BrandId" },
-                unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_NewBattery_BrandId",
-                table: "NewBattery",
-                column: "BrandId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_OldBattery_AmperId",
-                table: "OldBattery",
-                column: "AmperId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_OldBattery_BranchId_AmperId_BrandId",
-                table: "OldBattery",
-                columns: new[] { "BranchId", "AmperId", "BrandId" },
-                unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_OldBattery_BrandId",
-                table: "OldBattery",
-                column: "BrandId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Profit_CounterpartyId",
-                table: "Profit",
-                column: "CounterpartyId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Profit_ReasonId",
-                table: "Profit",
-                column: "ReasonId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Sale_BatteryId",
-                table: "Sale",
                 column: "BatteryId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Sale_CustomerId",
-                table: "Sale",
+                name: "IX_NewBattery_BranchId_BatteryId",
+                table: "NewBattery",
+                columns: new[] { "BranchId", "BatteryId" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_OldBattery_BranchId_BatteryCategory",
+                table: "OldBattery",
+                columns: new[] { "BranchId", "BatteryCategory" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Order_BatteryId",
+                table: "Order",
+                column: "BatteryId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Order_CustomerId",
+                table: "Order",
                 column: "CustomerId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Sale_VehicleId",
-                table: "Sale",
+                name: "IX_Order_DeliveryStaffId",
+                table: "Order",
+                column: "DeliveryStaffId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Order_VehicleId",
+                table: "Order",
                 column: "VehicleId");
 
             migrationBuilder.CreateIndex(
@@ -855,51 +814,41 @@ namespace BatteryPeykCustomers.Migrations
                 column: "ReasonId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UsedBattery_AmperId",
+                name: "IX_UsedBattery_BranchId_Amperage",
                 table: "UsedBattery",
-                column: "AmperId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_UsedBattery_BranchId_AmperId_BrandId",
-                table: "UsedBattery",
-                columns: new[] { "BranchId", "AmperId", "BrandId" },
+                columns: new[] { "BranchId", "Amperage" },
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_UsedBattery_BrandId",
-                table: "UsedBattery",
-                column: "BrandId");
+                name: "IX_WarehouseMovement_DestinationBranchId",
+                table: "WarehouseMovement",
+                column: "DestinationBranchId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UsedHistory_CustomerId",
-                table: "UsedHistory",
-                column: "CustomerId");
+                name: "IX_WarehouseMovement_OrderId",
+                table: "WarehouseMovement",
+                column: "OrderId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Warranty_AmperId",
+                name: "IX_WarehouseMovement_SourceBranchId",
+                table: "WarehouseMovement",
+                column: "SourceBranchId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Warranty_BatteryId",
                 table: "Warranty",
-                column: "AmperId");
+                column: "BatteryId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Warranty_BrandId",
-                table: "Warranty",
-                column: "BrandId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_WarrantyBattery_AmperId",
+                name: "IX_WarrantyBattery_BatteryId",
                 table: "WarrantyBattery",
-                column: "AmperId");
+                column: "BatteryId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_WarrantyBattery_BranchId_AmperId_BrandId",
+                name: "IX_WarrantyBattery_BranchId_BatteryId",
                 table: "WarrantyBattery",
-                columns: new[] { "BranchId", "AmperId", "BrandId" },
+                columns: new[] { "BranchId", "BatteryId" },
                 unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_WarrantyBattery_BrandId",
-                table: "WarrantyBattery",
-                column: "BrandId");
         }
 
         /// <inheritdoc />
@@ -927,16 +876,10 @@ namespace BatteryPeykCustomers.Migrations
                 name: "Debt");
 
             migrationBuilder.DropTable(
-                name: "Employee");
-
-            migrationBuilder.DropTable(
-                name: "Expense");
+                name: "Delivery");
 
             migrationBuilder.DropTable(
                 name: "OldBattery");
-
-            migrationBuilder.DropTable(
-                name: "Profit");
 
             migrationBuilder.DropTable(
                 name: "Transaction");
@@ -948,7 +891,7 @@ namespace BatteryPeykCustomers.Migrations
                 name: "UsedBattery");
 
             migrationBuilder.DropTable(
-                name: "UsedHistory");
+                name: "WarehouseMovement");
 
             migrationBuilder.DropTable(
                 name: "Warranty");
@@ -972,10 +915,13 @@ namespace BatteryPeykCustomers.Migrations
                 name: "Reason");
 
             migrationBuilder.DropTable(
-                name: "Sale");
+                name: "Order");
 
             migrationBuilder.DropTable(
                 name: "Customer");
+
+            migrationBuilder.DropTable(
+                name: "Employee");
 
             migrationBuilder.DropTable(
                 name: "NewBattery");
@@ -984,10 +930,13 @@ namespace BatteryPeykCustomers.Migrations
                 name: "Vehicle");
 
             migrationBuilder.DropTable(
-                name: "Amper");
+                name: "Battery");
 
             migrationBuilder.DropTable(
                 name: "Branch");
+
+            migrationBuilder.DropTable(
+                name: "Amper");
 
             migrationBuilder.DropTable(
                 name: "Brand");

@@ -37,7 +37,7 @@
                 بابت
             </th>
             <th>
-                شمار فاکتور
+                شماره فاکتور
             </th>
             
             <th></th>
@@ -67,8 +67,11 @@
             <td>
                 @Html.DisplayFor(model => item.Reason.Title)
             </td>
-            <td>
+                <td>
+                    <a asp-page="/Admin/OrderDetails/Details" asp-route-id="@item.Order?.Id">
+
                     @(item.Order?.InvoiceNumber.ToString() ?? "")
+                    </a> 
             </td>
            
             <td>

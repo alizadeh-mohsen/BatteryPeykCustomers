@@ -14,34 +14,35 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
-                <label asp-for="WarrantyBattery.BatteryId" class="control-label"></label>
-                <input asp-for="WarrantyBattery.BatteryId" class="form-control" />
-                <span asp-validation-for="WarrantyBattery.BatteryId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="WarrantyBattery.Battery" class="control-label"></label>
-                <input asp-for="WarrantyBattery.Battery" class="form-control" />
-                <span asp-validation-for="WarrantyBattery.Battery" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="WarrantyBattery.BranchId" class="control-label"></label>
-                <input asp-for="WarrantyBattery.BranchId" class="form-control" />
+                <label asp-for="WarrantyBattery.BranchId" class="control-label">شعبه</label>
+                <select asp-for="WarrantyBattery.BranchId" class="form-select" asp-items="ViewBag.BranchId" aria-required="true">
+                    <option value=""></option>
+                </select>
                 <span asp-validation-for="WarrantyBattery.BranchId" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="WarrantyBattery.Branch" class="control-label"></label>
-                <input asp-for="WarrantyBattery.Branch" class="form-control" />
-                <span asp-validation-for="WarrantyBattery.Branch" class="text-danger"></span>
+                <label asp-for="WarrantyBattery.BatteryId" class="control-label">باتری</label>
+                <select asp-for="WarrantyBattery.BatteryId" class="form-select" asp-items="ViewBag.BatteryId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="WarrantyBattery.BatteryId" class="text-danger"></span>
             </div>
+           
             <div class="form-group">
                 <span class="text-danger">*</span>
-                <label asp-for="WarrantyBattery.Quantity" class="control-label"></label>
+                <label asp-for="WarrantyBattery.Quantity" class="control-label">تعداد</label>
                 <input asp-for="WarrantyBattery.Quantity" class="form-control" aria-required="true"/>
                 <span asp-validation-for="WarrantyBattery.Quantity" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="WarrantyBattery.WarrantyType" class="control-label"></label>
-                <input asp-for="WarrantyBattery.WarrantyType" class="form-control" />
+                <span class="text-danger">*</span>
+                <label asp-for="WarrantyBattery.WarrantyType" class="control-label">نوع گارانتی</label>
+                <select asp-for="WarrantyBattery.WarrantyType"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.WarrantyType>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
                 <span asp-validation-for="WarrantyBattery.WarrantyType" class="text-danger"></span>
             </div>
             <div class="form-group">

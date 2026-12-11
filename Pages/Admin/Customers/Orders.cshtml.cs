@@ -167,7 +167,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     BranchId = vm.BranchId,
                     Order = order,
                     ReasonId = reason?.Id ?? 0,
-                    Description = vm.Comments
+                    Description = vm.Comments,
                 };
                 context.Transaction.Add(transaction);
 
@@ -176,6 +176,8 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 #region NewBatteryQuantityUpdate
 
                 var battery = await context.NewBattery
+                    .Include(b => b.Battery).
+                    ThenInclude(b => b.Amper)
                     .FirstOrDefaultAsync(x => x.BatteryId == vm.NewBatteryId);
 
                 battery?.Quantity -= vm.OrderQuantity;
@@ -186,6 +188,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     SourceBranchId = vm.BranchId,
                     Quantity = vm.OrderQuantity,
                     MovementType = MovementType.Out,
+                    Amperage = battery.Battery.Amper.Amperage,
                     //BatteryCategory = vm.UsedBatteryCategory,
                     Date = DateTime.Now,
                     BatteryType = BatteryType.New,
@@ -202,14 +205,25 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                 if (vm.HasOld)
                 {
-                    var oldBattery = new OldBattery
+                    var oldBatteryQuery = context.OldBattery
+                        .Where(b => b.BranchId == vm.BranchId && b.BatteryCategory == vm.UsedBatteryCategory)
+                        .AsSingleQuery();
+
+                    var oldBattery = await oldBatteryQuery.FirstOrDefaultAsync();
+
+                    if (oldBattery == null)
                     {
-                        BatteryType = vm.UsedBatteryCategory,
-                        BranchId = vm.BranchId,
-                        //Quantity = vm.OrderQuantity,
-                        Amperage = vm.UsedBatteryAmper ?? 0
-                    };
-                    context.OldBattery.Add(oldBattery);
+
+                        oldBattery = new OldBattery
+                        {
+                            Amperage = vm.UsedBatteryAmper,
+                            BatteryCategory = vm.UsedBatteryCategory ?? BatteryCategory.Unknown,
+                            BranchId = vm.BranchId
+                        };
+                        context.OldBattery.Add(oldBattery);
+                    }
+                    else
+                        oldBattery.Amperage += vm.UsedBatteryAmper;
 
                     var movementIn = new WarehouseMovement
                     {
@@ -220,6 +234,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         Date = DateTime.Now,
                         BatteryType = BatteryType.Old,
                         Description = "باتری داغی",
+                        Amperage = vm.UsedBatteryAmper,
                         MovementReason = MovementReason.Sale,
                         Source = MovementSourceOrDestination.Customer,
                         Destination = MovementSourceOrDestination.Branch,
@@ -276,14 +291,9 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         DeliveryDate = DateTime.Now,
                         Overtime = vm.Overtime,
                         Quantity = vm.OrderQuantity
-                    }; context.Delivery.Add(delivery);
-
-
+                    };
+                    context.Delivery.Add(delivery);
                 }
-
-
-                // and inside each if-block:
-
 
                 await context.SaveChangesAsync();
 

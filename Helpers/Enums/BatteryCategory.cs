@@ -13,6 +13,8 @@ namespace BatteryPeykCustomers.Helpers.Enums
         [Display(Name = "موتورسیکلت")]
         Motorcycle,
         [Display(Name = "UPS")]
-        UPS
+        UPS,
+        [Display(Name = "Unknown")]
+        Unknown
     }
 }

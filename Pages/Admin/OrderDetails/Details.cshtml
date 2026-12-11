@@ -18,52 +18,36 @@
             @Html.DisplayFor(model => model.Order.InvoiceNumber)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Order.CustomerId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.CustomerId)
-        </dd>
-        <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Order.Customer)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.Customer)
+            @Html.DisplayFor(model => model.Order.Customer.Name)
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Order.DeliveryStaffId)
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Order.Quantity)
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.DeliveryStaffId)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Order.Quantity)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Order.DeliveryStaff)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.DeliveryStaff)
+            @Html.DisplayFor(model => model.Order.DeliveryStaff.Name)
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Order.VehicleId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.VehicleId)
-        </dd>
+       
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Order.Vehicle)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.Vehicle)
+            @Html.DisplayFor(model => model.Order.Vehicle.Name)
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Order.BatteryId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.BatteryId)
-        </dd>
+       
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Order.Battery)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.Battery)
+            @Html.DisplayFor(model => model.Order.Battery.Battery.Title)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Order.BatteryType)
@@ -75,13 +59,13 @@
             @Html.DisplayNameFor(model => model.Order.PurchaseDate)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.PurchaseDate)
+            @Model.Order.PurchaseDate.ToPersianDateString()
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Order.ReplaceDate)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.ReplaceDate)
+            @Model.Order.ReplaceDate.ToPersianDateString()
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Order.Comments)
@@ -95,12 +79,7 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Order.SmsSent)
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Order.Quantity)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.Quantity)
-        </dd>
+       
     </dl>
 </div>
 <div>

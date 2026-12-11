@@ -13,7 +13,8 @@ namespace BatteryPeykCustomers.Model
         public int? DestinationBranchId { get; set; }
         public Branch? DestinationBranch { get; set; }
         public BatteryCategory? BatteryCategory { get; set; }
-        public int Quantity { get; set; }
+        public int? Quantity { get; set; }
+        public int? Amperage { get; set; }
         public MovementType MovementType { get; set; }
         public MovementSourceOrDestination Source { get; set; }
         public MovementSourceOrDestination Destination { get; set; }

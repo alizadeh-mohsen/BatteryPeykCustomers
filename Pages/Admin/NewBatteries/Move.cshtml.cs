@@ -54,13 +54,16 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
             {
                 return Page();
             }
-            ;
-
+            if (Battery.Quantity < Movement.Quantity)
+            {
+                ModelState.AddModelError("", "موجودی باتری کافی نیست.");
+                return Page();
+            }
             var fromBranch = await _context.NewBattery
                 .Include(b => b.Battery)
               .FirstOrDefaultAsync(m => m.Id == Battery.Id);
 
-            fromBranch.Quantity -= Movement.Quantity;
+            fromBranch.Quantity -= Movement.Quantity ?? 0;
             _context.Attach(fromBranch).State = EntityState.Modified;
 
 
@@ -73,13 +76,13 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
                 {
                     BranchId = Movement.DestinationBranchId ?? 1,
                     BatteryId = fromBranch.BatteryId,
-                    Quantity = Movement.Quantity
+                    Quantity = Movement.Quantity ?? 0
                 };
                 _context.NewBattery.Add(toBranch);
             }
             else
             {
-                toBranch.Quantity += Movement.Quantity;
+                toBranch.Quantity += Movement.Quantity ?? 0;
                 _context.Attach(toBranch).State = EntityState.Modified;
             }
 

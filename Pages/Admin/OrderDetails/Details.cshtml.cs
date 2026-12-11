@@ -23,7 +23,13 @@ public class DetailsModel : PageModel
             return NotFound();
         }
 
-        var order = await _context.Order.FirstOrDefaultAsync(m => m.Id == id);
+        var orderQuery = _context.Order.AsQueryable().AsNoTracking()
+            .Include(o => o.Customer)
+            .Include(o => o.Battery).ThenInclude(o => o.Battery)
+            .Include(o => o.Vehicle)
+            .Include(o => o.DeliveryStaff);
+
+        var order = await orderQuery.FirstOrDefaultAsync(m => m.Id == id);
         if (order is null)
         {
             return NotFound();

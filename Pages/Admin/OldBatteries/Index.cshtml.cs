@@ -46,7 +46,7 @@ public class IndexModel : PageModel
         }
         if (SearchBatteryType.HasValue)
         {
-            query = query.Where(o => o.BatteryType == SearchBatteryType.Value);
+            query = query.Where(o => o.BatteryCategory == SearchBatteryType.Value);
         }
 
         OldBattery = await query

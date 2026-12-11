@@ -75,7 +75,7 @@
                 نوع باتری
             </th>
             <th>
-                آمپراژ
+                مجموع آمپراژ 
             </th>
            
             
@@ -93,7 +93,7 @@
                     @Html.DisplayFor(model => item.Branch.Name)
                 </td>
                 <td>
-                    @Html.DisplayFor(model => item.BatteryType)
+                    @Html.DisplayFor(model => item.BatteryCategory)
                 </td>
                 <td>
                     @Html.DisplayFor(model => item.Amperage)
@@ -104,6 +104,8 @@
                 @Html.DisplayFor(model => item.Quantity)
             </td> *@
                 <td>
+                    <a asp-page="./Move" asp-route-id="@item.Id" style="text-decoration:none" class="text-warning"> <i class="bi bi-box-arrow-up-right ms-2" style="font-size:1.5rem"></i> </a>
+                    
                     <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
                     <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
                     <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>

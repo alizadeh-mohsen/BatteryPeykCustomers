@@ -18,7 +18,9 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        var query = _context.UsedBattery.AsNoTracking();
+        var query = _context.UsedBattery
+            .Include(u => u.Branch)
+            .AsNoTracking();
         UsedBattery = await query.ToListAsync();
     }
 }

@@ -32,14 +32,14 @@
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>
-                <label asp-for="Battery.BatteryType" class="control-label">نوع باتری</label>
-                <select asp-for="Battery.BatteryType"
+                <label asp-for="Battery.BatteryCategory" class="control-label">نوع باتری</label>
+                <select asp-for="Battery.BatteryCategory"
                         asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryCategory>()"
                         class="form-select"
                         aria-required="true">
                     <option value=""></option>
                 </select>
-                <span asp-validation-for="Battery.BatteryType" class="text-danger"></span>
+                <span asp-validation-for="Battery.BatteryCategory" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Battery.Price" class="control-label"></label>

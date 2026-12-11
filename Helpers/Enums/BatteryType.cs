@@ -11,7 +11,7 @@ namespace BatteryPeykCustomers.Helpers.Enums
         [Display(Name = "باتری معیوب ")]
         Warranty,
         [Display(Name = "برق دار")]
-        Refurbished,
+        Used,
         [Display(Name = "موتورسیکلت")]
         Motorcycle,
         [Display(Name = "یو پی اس")]

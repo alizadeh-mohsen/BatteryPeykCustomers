@@ -12,15 +12,15 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BatteryPeykCustomers.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261206145556_ords")]
-    partial class ords
+    [Migration("20261211142346_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -89,10 +89,7 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("BrandId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Guaranty")
-                        .HasColumnType("int");
-
-                    b.Property<int>("LifeExpectancy")
+                    b.Property<int?>("Price")
                         .HasColumnType("int");
 
                     b.Property<string>("Title")
@@ -235,8 +232,11 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<long>("Amount")
+                    b.Property<long?>("Amount")
                         .HasColumnType("bigint");
+
+                    b.Property<string>("Battery")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("CounterpartyId")
                         .HasColumnType("int");
@@ -246,9 +246,6 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("DueDate")
-                        .HasColumnType("datetime2");
 
                     b.Property<int>("ReasonId")
                         .HasColumnType("int");
@@ -263,6 +260,38 @@ namespace BatteryPeykCustomers.Migrations
                     b.HasIndex("ReasonId");
 
                     b.ToTable("Debt");
+                });
+
+            modelBuilder.Entity("BatteryPeykCustomers.Model.Delivery", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DeliveryDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DeliveryStaffId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Overtime")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeliveryStaffId");
+
+                    b.HasIndex("OrderId");
+
+                    b.ToTable("Delivery");
                 });
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.Employee", b =>
@@ -311,9 +340,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("BatteryId")
                         .HasColumnType("int");
 
-                    b.Property<int>("BatteryType")
-                        .HasColumnType("int");
-
                     b.Property<int>("BranchId")
                         .HasColumnType("int");
 
@@ -338,23 +364,18 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BatteryId")
+                    b.Property<int>("Amperage")
                         .HasColumnType("int");
 
-                    b.Property<int?>("BatteryType")
+                    b.Property<int>("BatteryCategory")
                         .HasColumnType("int");
 
                     b.Property<int>("BranchId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("BatteryId");
-
-                    b.HasIndex("BranchId", "BatteryId")
+                    b.HasIndex("BranchId", "BatteryCategory")
                         .IsUnique();
 
                     b.ToTable("OldBattery");
@@ -371,6 +392,9 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("BatteryId")
                         .HasColumnType("int");
 
+                    b.Property<int>("BatteryType")
+                        .HasColumnType("int");
+
                     b.Property<string>("Comments")
                         .HasColumnType("nvarchar(max)");
 
@@ -385,6 +409,9 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.Property<DateTime>("PurchaseDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("ReplaceDate")
                         .HasColumnType("datetime2");
@@ -445,7 +472,7 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("BranchId")
                         .HasColumnType("int");
 
-                    b.Property<int>("CounterpartyId")
+                    b.Property<int?>("CounterpartyId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Date")
@@ -505,7 +532,7 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BatteryType")
+                    b.Property<int>("Amperage")
                         .HasColumnType("int");
 
                     b.Property<int>("BranchId")
@@ -516,9 +543,10 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BranchId");
+                    b.HasIndex("BranchId", "Amperage")
+                        .IsUnique();
 
-                    b.ToTable("ReferbishedBattery");
+                    b.ToTable("UsedBattery");
                 });
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.Vehicle", b =>
@@ -549,10 +577,16 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BatteryCategory")
+                    b.Property<int?>("Amperage")
                         .HasColumnType("int");
 
-                    b.Property<int>("BranchId")
+                    b.Property<string>("Battery")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("BatteryCategory")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("BatteryType")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Date")
@@ -562,6 +596,9 @@ namespace BatteryPeykCustomers.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Destination")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DestinationBranchId")
                         .HasColumnType("int");
 
                     b.Property<int>("MovementReason")
@@ -579,13 +616,18 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("Source")
                         .HasColumnType("int");
 
+                    b.Property<int?>("SourceBranchId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("BranchId");
+                    b.HasIndex("DestinationBranchId");
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("Movement");
+                    b.HasIndex("SourceBranchId");
+
+                    b.ToTable("WarehouseMovement");
                 });
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.Warranty", b =>
@@ -623,13 +665,13 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("BatteryId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("BatteryType")
-                        .HasColumnType("int");
-
                     b.Property<int>("BranchId")
                         .HasColumnType("int");
 
                     b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WarrantyType")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -882,6 +924,25 @@ namespace BatteryPeykCustomers.Migrations
                     b.Navigation("Reason");
                 });
 
+            modelBuilder.Entity("BatteryPeykCustomers.Model.Delivery", b =>
+                {
+                    b.HasOne("BatteryPeykCustomers.Model.Employee", "DeliveryStaff")
+                        .WithMany()
+                        .HasForeignKey("DeliveryStaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BatteryPeykCustomers.Model.Order", "Order")
+                        .WithMany()
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DeliveryStaff");
+
+                    b.Navigation("Order");
+                });
+
             modelBuilder.Entity("BatteryPeykCustomers.Model.NewBattery", b =>
                 {
                     b.HasOne("BatteryPeykCustomers.Model.Battery", "Battery")
@@ -903,19 +964,11 @@ namespace BatteryPeykCustomers.Migrations
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.OldBattery", b =>
                 {
-                    b.HasOne("BatteryPeykCustomers.Model.Battery", "Battery")
-                        .WithMany()
-                        .HasForeignKey("BatteryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("BatteryPeykCustomers.Model.Branch", "Branch")
                         .WithMany("OldBatteries")
                         .HasForeignKey("BranchId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Battery");
 
                     b.Navigation("Branch");
                 });
@@ -969,9 +1022,7 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasOne("BatteryPeykCustomers.Model.Counterparty", "Counterparty")
                         .WithMany()
-                        .HasForeignKey("CounterpartyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("CounterpartyId");
 
                     b.HasOne("BatteryPeykCustomers.Model.Order", "Order")
                         .WithMany()
@@ -1007,19 +1058,23 @@ namespace BatteryPeykCustomers.Migrations
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.WarehouseMovement", b =>
                 {
-                    b.HasOne("BatteryPeykCustomers.Model.Branch", "Branch")
+                    b.HasOne("BatteryPeykCustomers.Model.Branch", "DestinationBranch")
                         .WithMany()
-                        .HasForeignKey("BranchId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("DestinationBranchId");
 
                     b.HasOne("BatteryPeykCustomers.Model.Order", "Order")
                         .WithMany()
                         .HasForeignKey("OrderId");
 
-                    b.Navigation("Branch");
+                    b.HasOne("BatteryPeykCustomers.Model.Branch", "SourceBranch")
+                        .WithMany()
+                        .HasForeignKey("SourceBranchId");
+
+                    b.Navigation("DestinationBranch");
 
                     b.Navigation("Order");
+
+                    b.Navigation("SourceBranch");
                 });
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.Warranty", b =>

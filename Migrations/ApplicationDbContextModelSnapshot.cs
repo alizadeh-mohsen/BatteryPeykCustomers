@@ -80,7 +80,7 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("AmperId")
                         .HasColumnType("int");
 
-                    b.Property<int>("BatteryType")
+                    b.Property<int>("BatteryCategory")
                         .HasColumnType("int");
 
                     b.Property<int>("BrandId")
@@ -361,10 +361,10 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<byte>("Amperage")
-                        .HasColumnType("tinyint");
+                    b.Property<int>("Amperage")
+                        .HasColumnType("int");
 
-                    b.Property<int?>("BatteryType")
+                    b.Property<int>("BatteryCategory")
                         .HasColumnType("int");
 
                     b.Property<int>("BranchId")
@@ -372,7 +372,8 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BranchId");
+                    b.HasIndex("BranchId", "BatteryCategory")
+                        .IsUnique();
 
                     b.ToTable("OldBattery");
                 });
@@ -539,7 +540,8 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BranchId");
+                    b.HasIndex("BranchId", "Amperage")
+                        .IsUnique();
 
                     b.ToTable("UsedBattery");
                 });
@@ -572,6 +574,9 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("Amperage")
+                        .HasColumnType("int");
+
                     b.Property<string>("Battery")
                         .HasColumnType("nvarchar(max)");
 
@@ -602,7 +607,7 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int?>("OrderId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Quantity")
+                    b.Property<int?>("Quantity")
                         .HasColumnType("int");
 
                     b.Property<int>("Source")

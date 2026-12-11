@@ -24,6 +24,15 @@
             <th>
                 نوع جابجایی
             </th>
+            <th>
+                تعداد
+            </th>
+            <th>
+                نوع باتری
+            </th>
+            <th>
+                باتری
+            </th>
             
             <th>
                 از
@@ -34,19 +43,11 @@
             <th>
                 بابت
             </th>
-            <th>
-                تعداد
-            </th>
+          
             <th>
                 گروه باتری
             </th>
-            <th>
-                نوع باتری
-            </th>
-            <th>
-                 باتری
-            </th>
-            
+           
             <th></th>
         </tr>
     </thead>
@@ -66,6 +67,15 @@
                     @Html.DisplayFor(model => item.MovementType)
                 </td>
                 <td>
+                    @Html.DisplayFor(model => item.Quantity)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.BatteryType)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Battery)
+                </td>
+                <td>
                     @Html.DisplayFor(model => item.Source)
                 </td>
                 <td>
@@ -74,20 +84,14 @@
                 <td>
                     @Html.DisplayFor(model => item.MovementReason)
                 </td>
-                <td>
-                    @Html.DisplayFor(model => item.Quantity)
-                </td>
+              
+              
                 <td>
                     @Html.DisplayFor(model => item.BatteryCategory)
                 </td>
                
                
-                <td>
-                    @Html.DisplayFor(model => item.BatteryType)
-                </td>
-                <td>
-                    @Html.DisplayFor(model => item.Battery)
-                </td>
+               
                
                 <td>
                     <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |

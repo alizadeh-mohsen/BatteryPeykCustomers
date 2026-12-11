@@ -1,0 +1,97 @@
+﻿@page
+@model BatteryPeykCustomers.Pages.Admin.OldBatteries.MoveModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <p class="col-sm-10">
+            شعبه:
+            
+            @Html.DisplayFor(model => model.Battery.Branch.Name)
+             
+            نوع باتری:
+            
+            
+            @Html.DisplayFor(model => model.Battery.BatteryCategory)
+            آمپر
+        </p> <p class="col-sm-10">
+        مجموع آمپراژ:
+            
+        
+        @Html.DisplayFor(model => model.Battery.Amperage)
+    </p>
+        <p class="col-sm-10">
+                انتفال از:
+                @Html.DisplayFor(model => model.Battery.Branch.Name)
+            </p>
+    </div>
+
+   
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <input type="hidden" asp-for="Battery.Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group mb-2">
+                به
+                <select asp-for="Movement.DestinationBranchId" class="form-select" asp-items="ViewBag.BranchId"></select>
+                <span asp-validation-for="Movement.DestinationBranchId" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                آمپراژ
+                <input asp-for="Movement.Amperage" class="form-control" />
+                <span asp-validation-for="Movement.Amperage" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Movement.MovementReason" class="control-label">دلیل جابجایی</label>
+                <select asp-for="Movement.MovementReason"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.MovementReason>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Movement.MovementReason" class="text-danger"></span>
+            </div>
+           
+           
+           
+            <div class="form-group mb-2">
+                <input type="submit" value="ذخیره" class="btn btn-primary mt-2" />
+                <a asp-page="./Index" class="btn btn-primary mt-2">بازگشت</a>
+
+            </div>
+        </form>
+    </div>
+
+
+
+</div>
+
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $(document).ready(function () {
+            $('#numberInput').on('input', function () {
+                var value = $(this).val();
+                value = value.replace(/,/g, ''); // Remove existing commas
+                if (!isNaN(value) && value !== '') {
+                    value = parseFloat(value).toLocaleString('en-US');
+                }
+                $('#amount').text(value);
+            });
+        });
+    </script>
+}
