@@ -7,6 +7,8 @@ namespace BatteryPeykCustomers.Model
         public int Id { get; set; }
         public int? OrderId { get; set; }
         public Order? Order { get; set; }
+        public int? DeliveryId { get; set; }
+        public Delivery? Delivery { get; set; }
         public required DateTime Date { get; set; } = DateTime.Now;
         public int? SourceBranchId { get; set; }
         public Branch? SourceBranch { get; set; }

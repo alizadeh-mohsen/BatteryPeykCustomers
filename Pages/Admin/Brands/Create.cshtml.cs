@@ -19,7 +19,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Brands
             _context = context;
         }
 
-        public IActionResult OnGet()
+        public async Task<IActionResult> OnGetAsync()
         {
             return Page();
         }

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using BatteryPeykCustomers.Model;
 using BatteryPeykCustomers.Data;
 
-namespace BatteryPeykCustomers.Pages.Admin.Movements;
+namespace BatteryPeykCustomers.Pages.Admin.WarehouseMovements;
 
 public class DetailsModel : PageModel
 {

@@ -4,6 +4,7 @@
 @{
     ViewData["Title"] = "Create";
 }
+<link rel="stylesheet" href="~/css/persianDatepicker-default.css" />
 
 <h1>Create</h1>
 
@@ -13,36 +14,103 @@
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                تاریخ
+                <input type="text" id="input1" class="form-control" />
+                <input style="display:none" type="text" id="date" asp-for="DeliveryViewModel.Date" />
+            </div>
+
+
+            <div class="form-group mb-2" id="delivery">
+                پیک
+                <select asp-for="DeliveryViewModel.DeliveryStaffId" class="form-select" asp-items="ViewBag.staff" id="staffSelect">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="DeliveryViewModel.DeliveryStaffId" class="text-danger"></span>
+
+            </div>
+            <div class="form-group mb-2">
+                تعداد
+                <input asp-for="DeliveryViewModel.Quantity" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-check mb-2 d-flex align-items-center gap-1">
+                <input class="form-check-input m-0"
+                       style="width:22px;height:22px;"
+                       id="overtime"
+                       type="checkbox"
+                       asp-for="DeliveryViewModel.Overtime">
+                <label for="overtime" class="mb-0">اضافه کاری</label>
+            </div>
+           
             <div class="form-group">
-                <label asp-for="Delivery.OrderId" class="control-label"></label>
-                <input asp-for="Delivery.OrderId" class="form-control" />
-                <span asp-validation-for="Delivery.OrderId" class="text-danger"></span>
+                <label asp-for="DeliveryViewModel.OrderId" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.OrderId" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.OrderId" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Delivery.Order" class="control-label"></label>
-                <input asp-for="Delivery.Order" class="form-control" />
-                <span asp-validation-for="Delivery.Order" class="text-danger"></span>
+                <label asp-for="DeliveryViewModel.Order" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.Order" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.Order" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Delivery.DeliveryStaffId" class="control-label"></label>
-                <input asp-for="Delivery.DeliveryStaffId" class="form-control" />
-                <span asp-validation-for="Delivery.DeliveryStaffId" class="text-danger"></span>
+                <label asp-for="DeliveryViewModel.Date" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.Date" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.Date" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Delivery.DeliveryStaff" class="control-label"></label>
-                <input asp-for="Delivery.DeliveryStaff" class="form-control" />
-                <span asp-validation-for="Delivery.DeliveryStaff" class="text-danger"></span>
+                <label asp-for="DeliveryViewModel.SourceBranchId" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.SourceBranchId" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.SourceBranchId" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Delivery.Overtime" class="control-label"></label>
-                <input asp-for="Delivery.Overtime" class="form-check-input" />
-                <span asp-validation-for="Delivery.Overtime" class="text-danger"></span>
+                <label asp-for="DeliveryViewModel.SourceBranch" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.SourceBranch" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.SourceBranch" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Delivery.DeliveryDate" class="control-label"></label>
-                <input asp-for="Delivery.DeliveryDate" class="form-control" />
-                <span asp-validation-for="Delivery.DeliveryDate" class="text-danger"></span>
+                <label asp-for="DeliveryViewModel.BatteryCategory" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.BatteryCategory" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.BatteryCategory" class="text-danger"></span>
             </div>
+            <div class="form-group">
+                <label asp-for="DeliveryViewModel.Quantity" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.Quantity" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeliveryViewModel.MovementType" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.MovementType" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.MovementType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeliveryViewModel.Source" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.Source" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.Source" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeliveryViewModel.Destination" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.Destination" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.Destination" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeliveryViewModel.MovementReason" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.MovementReason" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.MovementReason" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeliveryViewModel.BatteryType" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.BatteryType" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.BatteryType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeliveryViewModel.Description" class="control-label"></label>
+                <input asp-for="DeliveryViewModel.Description" class="form-control" />
+                <span asp-validation-for="DeliveryViewModel.Description" class="text-danger"></span>
+            </div>
+            
+            
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>
@@ -54,6 +122,27 @@
     <a asp-page="./Index">Back to List</a>
 </div>
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/persianDatepicker.js"></script>
+
+    <script>
+        $(function () {
+
+            $("#input1").persianDatepicker({
+                cellWidth: 30,
+                cellHeight: 30,
+                fontSize: 14,
+
+                onSelect: function () {
+                    let date = $("#input1").attr("data-gdate");
+                    $("#date").val(date);
+                }
+            });
+
+        });
+    </script>
 }

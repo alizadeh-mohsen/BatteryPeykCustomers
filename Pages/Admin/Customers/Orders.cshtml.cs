@@ -140,10 +140,21 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                 #endregion
 
+                #region NewBatteryQuantityUpdate
+
+                var battery = await context.NewBattery
+                    .Include(b => b.Battery).
+                    ThenInclude(b => b.Amper)
+                    .FirstOrDefaultAsync(x => x.BatteryId == vm.NewBatteryId);
+
+                battery?.Quantity -= vm.OrderQuantity;
+                #endregion
+
+
                 #region AddOrder
                 var order = new Order
                 {
-                    BatteryId = vm.NewBatteryId,
+                    BatteryId = battery.Id,
                     VehicleId = vm.VehicleId,
                     PurchaseDate = DateTime.Now,
                     ReplaceDate = DateTime.Today.AddMonths(vm.LifeExpectancy),
@@ -173,15 +184,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                 #endregion
 
-                #region NewBatteryQuantityUpdate
 
-                var battery = await context.NewBattery
-                    .Include(b => b.Battery).
-                    ThenInclude(b => b.Amper)
-                    .FirstOrDefaultAsync(x => x.BatteryId == vm.NewBatteryId);
-
-                battery?.Quantity -= vm.OrderQuantity;
-                #endregion
 
                 var MovementSale = new WarehouseMovement
                 {
@@ -252,15 +255,27 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         .ThenInclude(b => b.Brand)
                         .FirstAsync(b => b.BatteryId == vm.NewBatteryId);
 
-                    var warrantyBattery = new WarrantyBattery
-                    {
-                        BatteryId = vm.NewBatteryId,
-                        BranchId = vm.BranchId,
-                        Quantity = vm.OrderQuantity,
-                        WarrantyType = selectedBattery.Battery.Brand.WarrantyType
-                    };
+                    var DbWarrantQuery = context.WarrantyBattery
+                        .Where(c => c.BatteryId == selectedBattery.BatteryId && c.BranchId == vm.BranchId)
+                        .AsQueryable();
 
-                    context.WarrantyBattery.Add(warrantyBattery);
+                    var existingWarrantyBattery = await DbWarrantQuery.FirstOrDefaultAsync();
+
+                    if (existingWarrantyBattery != null)
+                    {
+                        existingWarrantyBattery.Quantity += vm.OrderQuantity;
+                    }
+                    else
+                    {
+                        var warrantyBattery = new WarrantyBattery
+                        {
+                            BatteryId = vm.NewBatteryId,
+                            BranchId = vm.BranchId,
+                            Quantity = vm.OrderQuantity,
+                            WarrantyType = selectedBattery.Battery.Brand.WarrantyType
+                        };
+                        context.WarrantyBattery.Add(warrantyBattery);
+                    }
 
                     var movementIn = new WarehouseMovement
                     {
@@ -288,7 +303,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     {
                         Order = order,
                         DeliveryStaffId = vm.DeliveryStaffId ?? 0,
-                        DeliveryDate = DateTime.Now,
+                        Date = DateTime.Now,
                         Overtime = vm.Overtime,
                         Quantity = vm.OrderQuantity
                     };

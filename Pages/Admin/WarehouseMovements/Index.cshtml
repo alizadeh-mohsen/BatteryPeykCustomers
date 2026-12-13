@@ -1,0 +1,182 @@
+@page
+@model BatteryPeykCustomers.Pages.Admin.WarehouseMovements.IndexModel
+@using BatteryPeykCustomers.Helpers.Enums
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<link rel="stylesheet" href="~/css/persianDatepicker-default.css" />
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">از تاریخ</label>
+           
+                <input type="text" id="input1" class="form-control" />
+                <input style="display:none" type="text" id="from" asp-for="From" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">تا تاریخ</label>
+
+                
+                <input type="text" id="input2" class="form-control" />
+                <input style="display:none" type="text" id="to" asp-for="To" /> </div>
+            <div class="col-md-3">
+                <label class="form-label">شعبه</label>
+                <select class="form-control" asp-for="SearchBranchId">
+                    <option value="">-- همه --</option>
+                    @foreach (var branch in Model.BranchOptions)
+                    {
+                        <option value="@branch.Value">@branch.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">نوع باتری</label>
+                <select class="form-control" asp-for="SearchBatteryType">
+                    <option value="">-- همه --</option>
+                    @foreach (BatteryType batteryType in Enum.GetValues(typeof(BatteryType)))
+                    {
+                        var displayName = batteryType.GetDisplayName();
+                        <option value="@batteryType">@displayName</option>
+                    }
+                </select>
+            </div>
+
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">جستجو</button>
+                <a asp-page="Index" class="btn btn-secondary">پاک کردن</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            
+            <th>
+                @Html.DisplayNameFor(model => model.WarehouseMovement[0].Date)
+            </th>
+            
+            <th>
+                شعبه
+            </th>
+            <th>
+                نوع جابجایی
+            </th>
+            <th>
+                تعداد
+            </th>
+            <th>
+                نوع باتری
+            </th>
+            <th>
+                باتری
+            </th>
+            
+            <th>
+                از
+            </th>
+            <th>
+                به
+            </th>
+            <th>
+                بابت
+            </th>
+          
+            <th>
+                گروه باتری
+            </th>
+           
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.WarehouseMovement)
+        {
+            <tr>
+          
+                <td>
+                    @item.Date.ToPersianDateString()
+                </td>
+          
+                <td>
+                    @Html.DisplayFor(model => item.SourceBranch.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.MovementType)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Quantity)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.BatteryType)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Battery)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Source)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Destination)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.MovementReason)
+                </td>
+              
+              
+                <td>
+                    @Html.DisplayFor(model => item.BatteryCategory)
+                </td>
+               
+               
+               
+               
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none" class="text-success"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id" style="text-decoration:none" class="text-danger"><i class="bi bi-trash-fill ms-2" style="font-size:1.5rem"></i> </a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id" style="text-decoration:none" class="text-info"><i class="bi bi-file-earmark-text-fill" style="font-size:1.5rem"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+
+        <script src="~/js/persianDatepicker.js"></script>
+        <script type="text/javascript">
+            $(function () {
+                $("#input1, #input2").persianDatepicker(
+                    {
+                        cellWidth: 30,
+                        cellHeight: 30,
+                        fontSize: 14,
+
+                        onSelect: function () {
+
+                            let from = $("#input1").attr("data-gdate");
+                            let to = $("#input2").attr("data-gdate");
+                            $("#from").val(from);
+                            $("#to").val(to);
+                        }
+                    }
+                );
+            });
+        </script>
+
+    }
+}
+
+

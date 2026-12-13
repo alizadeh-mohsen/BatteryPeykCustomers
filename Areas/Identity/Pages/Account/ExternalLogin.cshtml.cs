@@ -81,7 +81,7 @@ namespace BatteryPeykCustomers.Areas.Identity.Pages.Account
             public string Email { get; set; }
         }
         
-        public IActionResult OnGet() => RedirectToPage("./Login");
+        public async Task<IActionResult> OnGetAsync() => RedirectToPage("./Login");
 
         public IActionResult OnPost(string provider, string returnUrl = null)
         {

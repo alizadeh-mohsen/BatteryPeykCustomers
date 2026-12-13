@@ -4,12 +4,12 @@
     {
         public int Id { get; set; }
 
-        public int OrderId { get; set; }
+        public int? OrderId { get; set; }
         public Order? Order { get; set; }
         public int DeliveryStaffId { get; set; }
         public Employee? DeliveryStaff { get; set; }
         public bool Overtime { get; set; }
-        public DateTime DeliveryDate { get; set; } = DateTime.Now;
+        public DateTime Date { get; set; } = DateTime.Now;
 
         public int Quantity { get; set; }
 

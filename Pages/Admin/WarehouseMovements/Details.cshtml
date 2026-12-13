@@ -1,15 +1,14 @@
 @page
-@model BatteryPeykCustomers.Pages.Admin.Movements.DeleteModel
+@model BatteryPeykCustomers.Pages.Admin.WarehouseMovements.DetailsModel
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Details";
 }
 
-<h1>Delete</h1>
+<h1>Details</h1>
 
-<h3>Are you sure you want to delete this?</h3>
 <div>
-    <h4>BatteryPeykCustomers.Model.WarehouseMovement</h4>
+    <h4>WarehouseMovement</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
@@ -91,9 +90,8 @@
             @Html.DisplayFor(model => model.WarehouseMovement.Description)
         </dd>
     </dl>
-    <form method="post">
-        <input type="hidden" asp-for="WarehouseMovement.Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-page="./Index">Back to List</a>
-    </form>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.WarehouseMovement.Id">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
 </div>

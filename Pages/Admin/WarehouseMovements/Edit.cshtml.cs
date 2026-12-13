@@ -1,10 +1,10 @@
-using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using BatteryPeykCustomers.Model;
+using BatteryPeykCustomers.Data;
 
-namespace BatteryPeykCustomers.Pages.Admin.Deliveries;
+namespace BatteryPeykCustomers.Pages.Admin.WarehouseMovements;
 
 public class EditModel : PageModel
 {
@@ -16,7 +16,7 @@ public class EditModel : PageModel
     }
 
     [BindProperty]
-    public Delivery Delivery { get; set; } = default!;
+    public WarehouseMovement WarehouseMovement { get; set; } = default!;
 
     public async Task<IActionResult> OnGetAsync(int? id)
     {
@@ -25,12 +25,12 @@ public class EditModel : PageModel
             return NotFound();
         }
 
-        var delivery = await _context.Delivery.FirstOrDefaultAsync(m => m.Id == id);
-        if (delivery is null)
+        var warehousemovement = await _context.WarehouseMovement.FirstOrDefaultAsync(m => m.Id == id);
+        if (warehousemovement is null)
         {
             return NotFound();
         }
-        Delivery = delivery;
+        WarehouseMovement = warehousemovement;
         return Page();
     }
 
@@ -43,7 +43,7 @@ public class EditModel : PageModel
             return Page();
         }
 
-        _context.Attach(Delivery).State = EntityState.Modified;
+        _context.Attach(WarehouseMovement).State = EntityState.Modified;
 
         try
         {
@@ -51,7 +51,7 @@ public class EditModel : PageModel
         }
         catch (DbUpdateConcurrencyException)
         {
-            if (!DeliveryExists(Delivery.Id))
+            if (!WarehouseMovementExists(WarehouseMovement.Id))
             {
                 return NotFound();
             }
@@ -64,8 +64,8 @@ public class EditModel : PageModel
         return RedirectToPage("./Index");
     }
 
-    private bool DeliveryExists(int id)
+    private bool WarehouseMovementExists(int id)
     {
-        return _context.Delivery.Any(e => e.Id == id);
+        return _context.WarehouseMovement.Any(e => e.Id == id);
     }
 }

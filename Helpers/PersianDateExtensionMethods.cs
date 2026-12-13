@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 using System.Reflection;
 
 namespace System
@@ -45,11 +46,19 @@ namespace System
             return _Culture;
         }
 
-        public static string
-
-            ToPersianDateString(this DateTime date, string format = "yyyy/MM/dd")
+        public static string ToPersianDateString(this DateTime date, string format = "yyyy/MM/dd")
         {
             return date.ToString(format, GetPersianCulture());
+        }
+
+        public static string GetDisplayName(this Enum value)
+        {
+            var field = value.GetType().GetField(value.ToString());
+            if (field == null)
+                return value.ToString();
+
+            var displayAttribute = field.GetCustomAttribute<DisplayAttribute>();
+            return displayAttribute?.Name ?? value.ToString();
         }
     }
 }

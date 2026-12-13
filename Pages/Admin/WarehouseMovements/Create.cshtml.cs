@@ -3,7 +3,7 @@ using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace BatteryPeykCustomers.Pages.Admin.Movements;
+namespace BatteryPeykCustomers.Pages.Admin.WarehouseMovements;
 
 public class CreateModel : PageModel
 {
@@ -14,7 +14,7 @@ public class CreateModel : PageModel
         _context = context;
     }
 
-    public IActionResult OnGet()
+    public async Task<IActionResult> OnGetAsync()
     {
         return Page();
     }

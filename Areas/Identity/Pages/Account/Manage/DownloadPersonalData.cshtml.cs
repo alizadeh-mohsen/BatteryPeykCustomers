@@ -28,7 +28,7 @@ namespace BatteryPeykCustomers.Areas.Identity.Pages.Account.Manage
             _logger = logger;
         }
 
-        public IActionResult OnGet()
+        public async Task<IActionResult> OnGetAsync()
         {
             return NotFound();
         }
