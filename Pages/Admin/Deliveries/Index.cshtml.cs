@@ -1,5 +1,5 @@
 using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Model.ViewModels;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,7 +14,7 @@ public class IndexModel : PageModel
         _context = context;
     }
 
-    public IList<DeliveryViewModel> Delivery { get; set; } = default!;
+    public IList<Delivery> DeliveryList { get; set; } = default!;
 
     public async Task OnGetAsync()
     {
@@ -23,18 +23,8 @@ public class IndexModel : PageModel
             .OrderByDescending(d => d.Date)
             .AsQueryable();
 
+        var delivery = await query.ToListAsync();
 
-
-        var delivery = new DeliveryViewModel
-        {
-            Id = query.Select(d => d.Id).FirstOrDefault(),
-            Date = query.Select(d => d.Date).FirstOrDefault(),
-            DeliveryStaffId = query.Select(d => d.DeliveryStaffId).FirstOrDefault(),
-            DeliveryStaff = query.Select(d => d.DeliveryStaff).FirstOrDefault(),
-            Overtime = query.Select(d => d.Overtime).FirstOrDefault()
-        };
-
-
-        Delivery = delivery;
+        DeliveryList = delivery;
     }
 }

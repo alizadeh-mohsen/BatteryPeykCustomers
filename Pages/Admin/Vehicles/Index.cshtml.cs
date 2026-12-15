@@ -1,13 +1,14 @@
 ﻿using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Helpers;
 using BatteryPeykCustomers.Helpers.Enums;
 using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
 namespace BatteryPeykCustomers.Pages.Admin.Vehicles
 {
-    public class IndexModel : PageModel
+    public class IndexModel(ApplicationDbContext context, IPaginationService<Vehicle> paginationService) : PaginationModel
+
     {
         [BindProperty(SupportsGet = true)]
         public string? SearchNameString { get; set; }
@@ -15,18 +16,14 @@ namespace BatteryPeykCustomers.Pages.Admin.Vehicles
         [BindProperty(SupportsGet = true)]
         public string? SearchOwnerTypeString { get; set; }
 
-        private readonly ApplicationDbContext _context;
-
-        public IndexModel(ApplicationDbContext context)
-        {
-            _context = context;
-        }
 
         public IList<Vehicle> Vehicle { get; set; } = default!;
 
-        public async Task<IActionResult> OnGetAsync()
+        public async Task OnGetAsync()
         {
-            IQueryable<Vehicle> query = _context.Vehicle;
+            IQueryable<Vehicle> query = context.Vehicle
+                .AsNoTracking()
+                .OrderBy(v => v.Id);
 
             if (!string.IsNullOrWhiteSpace(SearchNameString))
                 query = query.Where(v => v.Name.Contains(SearchNameString));
@@ -37,8 +34,8 @@ namespace BatteryPeykCustomers.Pages.Admin.Vehicles
                 query = query.Where(v => v.OwnerType == ownerType);
             }
 
-            Vehicle = await query.ToListAsync();
-            return Page();
+            Count = await paginationService.GetCount(query);
+            Vehicle = await paginationService.GetPaginatedResult(query, CurrentPage, PageSize);
         }
     }
 }

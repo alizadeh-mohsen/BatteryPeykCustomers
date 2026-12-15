@@ -1,23 +1,16 @@
 ﻿using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Helpers;
 using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
 {
-    public class IndexModel : PageModel
+    public class IndexModel(ApplicationDbContext context, IPaginationService<NewBattery> paginationService) : PaginationModel
+
     {
-        private readonly ApplicationDbContext _context;
-
-        public IndexModel(ApplicationDbContext context)
-        {
-            _context = context;
-        }
-
         public IList<NewBattery> Battery { get; set; } = default;
-
 
         public SelectList BatteryList { get; set; }
         public SelectList BranchList { get; set; }
@@ -38,18 +31,18 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
         public async Task OnGetAsync()
         {
 
-            var batteryQuery = _context.Battery
+            var batteryQuery = context.Battery
                 .OrderBy(b => b.Brand!.Title)
                 .ThenBy(b => b.Amper!.Title);
 
-            var branchQuery = _context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
+            var branchQuery = context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
 
             BatteryList = new SelectList(await batteryQuery.ToListAsync(), "Id", "Title");
             BranchList = new SelectList(await branchQuery.ToListAsync(), "Id", "Name");
 
-            Total = (await _context.NewBattery.SumAsync(b => b.Quantity)).ToString();
+            Total = (await context.NewBattery.SumAsync(b => b.Quantity)).ToString();
 
-            IQueryable<NewBattery> result = _context.NewBattery
+            IQueryable<NewBattery> result = context.NewBattery
                             .Include(b => b.Battery)
                             .Include(b => b.Branch)
                             .OrderBy(c => c.Quantity)
@@ -64,7 +57,7 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
             //if (HideZeroQuantity)
             //    result = result.Where(t => t.Quantity > 0);
 
-            Battery = await result.ToListAsync();
+            Battery = await paginationService.GetPaginatedResult(result, CurrentPage, PageSize);
         }
     }
 }

@@ -13,5 +13,8 @@
 
         public int Quantity { get; set; }
 
+        public int? WarehouseMovementId { get; set; }
+        public WarehouseMovement? WarehouseMovement { get; set; }
+
     }
 }

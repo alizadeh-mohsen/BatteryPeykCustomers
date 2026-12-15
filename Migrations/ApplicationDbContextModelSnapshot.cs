@@ -282,11 +282,16 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
+                    b.Property<int?>("WarehouseMovementId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DeliveryStaffId");
 
                     b.HasIndex("OrderId");
+
+                    b.HasIndex("WarehouseMovementId");
 
                     b.ToTable("Delivery");
                 });
@@ -933,9 +938,15 @@ namespace BatteryPeykCustomers.Migrations
                         .WithMany()
                         .HasForeignKey("OrderId");
 
+                    b.HasOne("BatteryPeykCustomers.Model.WarehouseMovement", "WarehouseMovement")
+                        .WithMany()
+                        .HasForeignKey("WarehouseMovementId");
+
                     b.Navigation("DeliveryStaff");
 
                     b.Navigation("Order");
+
+                    b.Navigation("WarehouseMovement");
                 });
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.NewBattery", b =>

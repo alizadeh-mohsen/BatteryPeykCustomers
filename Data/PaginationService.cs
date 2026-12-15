@@ -10,9 +10,7 @@ namespace BatteryPeykCustomers.Data
         }
         public async Task<int> GetCount(IQueryable<T> query)
         {
-            var customers = await query.ToListAsync();
-            return customers.Count();
-
+            return await query.CountAsync();
         }
     }
 }

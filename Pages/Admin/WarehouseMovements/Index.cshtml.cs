@@ -1,22 +1,16 @@
 using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Helpers;
 using BatteryPeykCustomers.Helpers.Enums;
 using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace BatteryPeykCustomers.Pages.Admin.WarehouseMovements;
 
-public class IndexModel : PageModel
+public class IndexModel(ApplicationDbContext context, IPaginationService<WarehouseMovement> customerService) : PaginationModel
+
 {
-    private readonly ApplicationDbContext _context;
-
-    public IndexModel(ApplicationDbContext context)
-    {
-        _context = context;
-    }
-
     public IList<WarehouseMovement> WarehouseMovement { get; set; } = default!;
 
 
@@ -38,17 +32,15 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        var branches = await _context.Branch.AsNoTracking()
+        var branches = await context.Branch.AsNoTracking()
             .OrderBy(branch => branch.Name)
             .ToListAsync();
         BranchOptions = new SelectList(branches, "Id", "Name", SearchBranchId);
 
 
-        var query = _context.WarehouseMovement.AsNoTracking()
+        var query = context.WarehouseMovement.AsNoTracking()
             .Include(w => w.SourceBranch)
             .AsQueryable();
-
-
 
 
         if (From.HasValue)
@@ -58,11 +50,8 @@ public class IndexModel : PageModel
 
         if (To.HasValue)
         {
-
-            TimeSpan ts = new TimeSpan(11, 59, 59);
-            To = To.Value.Date + ts; query = query.Where(w => w.Date.Date <= To);
-
-
+            To = To.Value.Date.AddDays(1);
+            query = query.Where(w => w.Date.Date <= To);
         }
 
         if (SearchBranchId.HasValue)
@@ -76,9 +65,9 @@ public class IndexModel : PageModel
         }
 
         query = query.OrderByDescending(w => w.Date);
-        WarehouseMovement = await query.ToListAsync();
+        WarehouseMovement = await customerService.GetPaginatedResult(query, CurrentPage, PageSize);
 
-        Branches = await _context.Branch.OrderBy(b => b.Name).ToListAsync();
+        Branches = await context.Branch.OrderBy(b => b.Name).ToListAsync();
     }
 
 }

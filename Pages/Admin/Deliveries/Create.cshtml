@@ -6,7 +6,7 @@
 }
 <link rel="stylesheet" href="~/css/persianDatepicker-default.css" />
 
-<h1>Create</h1>
+
 
 <h4>Delivery</h4>
 <hr />
@@ -18,108 +18,109 @@
             <div class="form-group mb-3">
                 تاریخ
                 <input type="text" id="input1" class="form-control" />
-                <input style="display:none" type="text" id="date" asp-for="DeliveryViewModel.Date" />
+                <input style="display:none" type="text" id="date" asp-for="Delivery.Date" />
             </div>
 
 
             <div class="form-group mb-2" id="delivery">
                 پیک
-                <select asp-for="DeliveryViewModel.DeliveryStaffId" class="form-select" asp-items="ViewBag.staff" id="staffSelect">
+                <select asp-for="Delivery.DeliveryStaffId" class="form-select" asp-items="ViewBag.staff" id="staffSelect">
                     <option value=""></option>
                 </select>
-                <span asp-validation-for="DeliveryViewModel.DeliveryStaffId" class="text-danger"></span>
+                <span asp-validation-for="Delivery.DeliveryStaffId" class="text-danger"></span>
 
             </div>
             <div class="form-group mb-2">
                 تعداد
-                <input asp-for="DeliveryViewModel.Quantity" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.Quantity" class="text-danger"></span>
+                <input asp-for="Delivery.Quantity" class="form-control" />
+                <span asp-validation-for="Delivery.Quantity" class="text-danger"></span>
             </div>
             <div class="form-check mb-2 d-flex align-items-center gap-1">
                 <input class="form-check-input m-0"
                        style="width:22px;height:22px;"
                        id="overtime"
                        type="checkbox"
-                       asp-for="DeliveryViewModel.Overtime">
+                       asp-for="Delivery.Overtime">
                 <label for="overtime" class="mb-0">اضافه کاری</label>
             </div>
+          
+            <div class="form-group">
+                مبدا
+                <select asp-for="Delivery.SourceBranchId" class="form-select"
+                        >
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Delivery.SourceBranchId" class="text-danger"></span>
+
+            </div>
+
            
             <div class="form-group">
-                <label asp-for="DeliveryViewModel.OrderId" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.OrderId" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.OrderId" class="text-danger"></span>
+
+                <label asp-for="Delivery.DestinationBranchId" class="control-label">مقصد</label>
+                <input asp-for="Delivery.DestinationBranchId" class="form-control" />
+                <span asp-validation-for="Delivery.DestinationBranchId" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="DeliveryViewModel.Order" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.Order" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.Order" class="text-danger"></span>
+                <label asp-for="Delivery.BatteryCategory" class="control-label">گروه باتری</label>
+                <select asp-for="Delivery.BatteryCategory"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryCategory>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Delivery.BatteryCategory" class="text-danger"></span>
             </div>
+           
+
+         
             <div class="form-group">
-                <label asp-for="DeliveryViewModel.Date" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.Date" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.Date" class="text-danger"></span>
+                <label asp-for="Delivery.Quantity" class="control-label">تعداد</label>
+                <input asp-for="Delivery.Quantity" class="form-control" />
+                <span asp-validation-for="Delivery.Quantity" class="text-danger"></span>
             </div>
+
+           
+            
+
             <div class="form-group">
-                <label asp-for="DeliveryViewModel.SourceBranchId" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.SourceBranchId" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.SourceBranchId" class="text-danger"></span>
+                <label asp-for="Delivery.MovementReason" class="control-label">بابت</label>
+                <select asp-for="Delivery.MovementReason"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.MovementReason>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Delivery.MovementReason" class="text-danger"></span>
             </div>
+
             <div class="form-group">
-                <label asp-for="DeliveryViewModel.SourceBranch" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.SourceBranch" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.SourceBranch" class="text-danger"></span>
+                <label asp-for="Delivery.BatteryType" class="control-label">نوع باتری</label>
+                <select asp-for="Delivery.BatteryType"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryType>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="Delivery.BatteryType" class="text-danger"></span>
             </div>
+
             <div class="form-group">
-                <label asp-for="DeliveryViewModel.BatteryCategory" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.BatteryCategory" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.BatteryCategory" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DeliveryViewModel.Quantity" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.Quantity" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.Quantity" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DeliveryViewModel.MovementType" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.MovementType" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.MovementType" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DeliveryViewModel.Source" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.Source" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.Source" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DeliveryViewModel.Destination" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.Destination" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.Destination" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DeliveryViewModel.MovementReason" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.MovementReason" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.MovementReason" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DeliveryViewModel.BatteryType" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.BatteryType" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.BatteryType" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DeliveryViewModel.Description" class="control-label"></label>
-                <input asp-for="DeliveryViewModel.Description" class="form-control" />
-                <span asp-validation-for="DeliveryViewModel.Description" class="text-danger"></span>
+                <label asp-for="Delivery.Description" class="control-label">توضیحات</label>
+                <textarea asp-for="Delivery.Description" class="form-control" ></textarea>
+                <span asp-validation-for="Delivery.Description" class="text-danger"></span>
             </div>
             
             
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <button type="submit" class="btn btn-primary">ذخیره</button><a asp-page="Index" class="btn btn-secondary">انصراف</a>
             </div>
         </form>
     </div>
 </div>
 
 <div>
-    <a asp-page="./Index">Back to List</a>
+    
 </div>
 
 

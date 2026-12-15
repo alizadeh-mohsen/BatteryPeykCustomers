@@ -28,7 +28,7 @@ public class CreateModel : PageModel
     }
 
     [BindProperty]
-    public DeliveryViewModel DeliveryViewModel { get; set; } = default!;
+    public DeliveryViewModel Delivery { get; set; } = default!;
 
     // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD.
     public async Task<IActionResult> OnPostAsync()
@@ -41,20 +41,20 @@ public class CreateModel : PageModel
 
         var delivery = new Delivery
         {
-            Date = DeliveryViewModel.Date,
-            DeliveryStaffId = DeliveryViewModel.DeliveryStaffId,
-            Quantity = DeliveryViewModel.Quantity,
-            Overtime = DeliveryViewModel.Overtime
+            Date = Delivery.Date,
+            DeliveryStaffId = Delivery.DeliveryStaffId,
+            Quantity = Delivery.Quantity,
+            Overtime = Delivery.Overtime
         };
 
         var movement = new WarehouseMovement
         {
-            Date = DeliveryViewModel.Date,
+            Date = Delivery.Date,
             SourceBranchId = null,
             DestinationBranchId = null,
-            BatteryType = DeliveryViewModel.BatteryType,
-            Quantity = DeliveryViewModel.Quantity,
-            MovementType = DeliveryViewModel.MovementType
+            BatteryType = Delivery.BatteryType,
+            Quantity = Delivery.Quantity,
+            MovementType = Delivery.MovementType
         };
 
 

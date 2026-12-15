@@ -1,26 +1,20 @@
 using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Helpers;
 using BatteryPeykCustomers.Model;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
 namespace BatteryPeykCustomers.Pages.Admin.UsedBatteries;
 
-public class IndexModel : PageModel
+public class IndexModel(ApplicationDbContext context, IPaginationService<UsedBattery> paginationService) : PaginationModel
+
 {
-    private readonly ApplicationDbContext _context;
-
-    public IndexModel(ApplicationDbContext context)
-    {
-        _context = context;
-    }
-
     public IList<UsedBattery> UsedBattery { get; set; } = default!;
 
     public async Task OnGetAsync()
     {
-        var query = _context.UsedBattery
+        var query = context.UsedBattery
             .Include(u => u.Branch)
-            .AsNoTracking();
-        UsedBattery = await query.ToListAsync();
+            .AsNoTracking().AsQueryable();
+        UsedBattery = await paginationService.GetPaginatedResult(query, CurrentPage, PageSize);
     }
 }

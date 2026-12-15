@@ -5,7 +5,7 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Create</h1>
+
 
 <h4>Counterparty</h4>
 <hr />
@@ -20,14 +20,14 @@
                 <span asp-validation-for="Counterparty.Name" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <button type="submit" class="btn btn-primary">ذخیره</button><a asp-page="Index" class="btn btn-secondary">انصراف</a>
             </div>
         </form>
     </div>
 </div>
 
 <div>
-    <a asp-page="./Index">Back to List</a>
+    
 </div>
 
 @section Scripts {

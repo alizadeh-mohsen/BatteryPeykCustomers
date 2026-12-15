@@ -6,13 +6,16 @@ namespace BatteryPeykCustomers.Model.ViewModels
     {
         public int Id { get; set; }
 
+        public int? OrderId { get; set; }
+        public Order? Order { get; set; }
         public int DeliveryStaffId { get; set; }
         public Employee? DeliveryStaff { get; set; }
         public bool Overtime { get; set; }
         public DateTime Date { get; set; } = DateTime.Now;
 
         public int Quantity { get; set; }
-
+        public int? DeliveryId { get; set; }
+        public Delivery? Delivery { get; set; }
         public int? SourceBranchId { get; set; }
         public Branch? SourceBranch { get; set; }
         public int? DestinationBranchId { get; set; }
