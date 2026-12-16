@@ -199,7 +199,7 @@
                     <div class="form-group mb-2" id="car">
                         واریز به حساب
                         <select asp-for="vm.BankAccountId" class="form-select" asp-items="ViewBag.bankAccounts" id="accountSelect">
-                            <option value=""></option>
+                            @* <option value=""></option> *@
                         </select>
                         <span asp-validation-for="vm.BankAccountId" class="text-danger"></span>
 

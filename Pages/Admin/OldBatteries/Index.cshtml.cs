@@ -11,9 +11,6 @@ namespace BatteryPeykCustomers.Pages.Admin.OldBatteries;
 public class IndexModel(ApplicationDbContext context, IPaginationService<OldBattery> paginationService) : PaginationModel
 
 {
-    [BindProperty]
-    public Dictionary<string, int> Summary { get; set; } = new Dictionary<string, int>();
-
     [BindProperty(SupportsGet = true)]
     public int? SearchBranchId { get; set; }
 
@@ -24,6 +21,8 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
 
 
     public IList<OldBattery> OldBattery { get; set; } = default!;
+    public Dictionary<string, int> BranchAmperageTotals { get; private set; } = [];
+    public int TotalAmperage { get; private set; }
 
     public async Task OnGetAsync()
     {
@@ -32,10 +31,28 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
             .ToListAsync();
         BranchOptions = new SelectList(branches, "Id", "Name", SearchBranchId);
 
+        var amperageTotalsQuery = context.OldBattery.AsNoTracking()
+            .Include(battery => battery.Branch)
+            .AsQueryable();
+
+        if (SearchBranchId.HasValue)
+        {
+            amperageTotalsQuery = amperageTotalsQuery.Where(battery => battery.BranchId == SearchBranchId.Value);
+        }
+
+        BranchAmperageTotals = await amperageTotalsQuery
+            .GroupBy(battery => battery.Branch!.Name)
+            .Select(group => new { BranchName = group.Key, TotalAmperage = group.Sum(battery => battery.Amperage) })
+            .ToDictionaryAsync(group => group.BranchName, group => group.TotalAmperage);
+
+
         var query = context.OldBattery.AsNoTracking()
             .Include(o => o.Branch)
              .OrderBy(o => o.BranchId).ThenBy(o => o.Amperage)
             .AsQueryable();
+
+
+        TotalAmperage = query.Sum(c => c.Amperage);
 
         if (SearchBranchId.HasValue)
         {
@@ -47,21 +64,5 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
         }
 
         OldBattery = await paginationService.GetPaginatedResult(query, CurrentPage, PageSize);
-
-
-
-        //foreach (var item in OldBattery)
-        //{
-        //    if (Summary.ContainsKey(item.Branch.Name))
-        //    {
-        //        Summary[item.Branch.Name] += item.Amperage;
-        //    }
-        //    else
-        //    {
-        //        Summary[item.Branch.Name] = item.Amperage;
-        //    }
-        //}
-
-
     }
 }

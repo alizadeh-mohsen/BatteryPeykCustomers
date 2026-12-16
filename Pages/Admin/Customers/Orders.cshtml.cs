@@ -73,7 +73,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             //var ampersQuery = context.Amper.OrderBy(c => c.Amperage) as IQueryable<Amper>;
             var branchesQuery = context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
             var staffQuery = context.Employee.Where(c => c.EmployeeType == EmployeeType.Delivery).OrderBy(c => c.Name) as IQueryable<Employee>;
-            var bankAccountsQuery = context.BankAccount.OrderBy(c => c.Name) as IQueryable<BankAccount>;
+            var bankAccountsQuery = context.BankAccount.OrderBy(c => c.IsDefault) as IQueryable<BankAccount>;
 
 
             var batteryBrands = await batteryBrandsQuery.ToListAsync();

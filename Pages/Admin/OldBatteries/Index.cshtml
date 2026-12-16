@@ -5,15 +5,27 @@
     ViewData["Title"] = "Index";
 }
 
+<div class="row" >
+    <div class="col">
+        <p>
+            <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>xxxxx</a>
+        </p>
+    </div>
+    <div class="col">
+        <p>
+            مجموع داغی
+            @Model.TotalAmperage
+        </p>
 
-<p>
-    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>xxxxx</a>
-</p>
+        <button></button>
 
-@* <div class="row"> *@
+    </div>
+</div>
+
+
+<div class="row">
     <div class="col-sm-6">
         <form>
-
             <div class="form-group">
                 <label asp-for="SearchBranchId" class="control-label">شعبه</label>
                 <select asp-for="SearchBranchId" asp-items="Model.BranchOptions" class="form-select">
@@ -33,35 +45,27 @@
             <button type="reset" class="btn btn-primary mt-2"><i class="bi bi-eraser ms-2"></i>ریست</button>
         </form>
     </div>
-    @* <div class="col-sm-6">
+    <div class="col-sm-6">
         <table class="table">
             <thead>
                 <tr>
-                    <th>
-                        شعبه
-                    </th>
-                    <th>
-                        مجموع آمپراژ
-                    </th>
-           
+                    <th>شعبه</th>
+                    <th>مجموع آمپراژ</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach (var item in Model.Summary)
+                @foreach (var item in Model.BranchAmperageTotals)
                 {
                     <tr>
-                        <td>
-                            @Html.DisplayFor(model => item.Key)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(model => item.Value)
-                        </td>
+                        <td>@item.Key</td>
+                        <td>@item.Value</td>
                     </tr>
                 }
             </tbody>
         </table>
-    </div> *@
-@* </div> *@
+      
+    </div>
+</div>
 
 
 
@@ -75,10 +79,9 @@
                 نوع باتری
             </th>
             <th>
-                مجموع آمپراژ 
+                مجموع آمپراژ
             </th>
-           
-            
+          
             @* <th>
                 @Html.DisplayNameFor(model => model.OldBattery[0].Quantity)
             </th> *@
@@ -98,8 +101,6 @@
                 <td>
                     @Html.DisplayFor(model => item.Amperage)
                 </td>
-            
-          
                 @* <td>
                 @Html.DisplayFor(model => item.Quantity)
             </td> *@
