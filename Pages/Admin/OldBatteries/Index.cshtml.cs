@@ -79,6 +79,7 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
             query = query.Where(o => o.BatteryCategory == SearchBatteryType.Value);
         }
 
+        Count = await paginationService.GetCount(query);
         OldBattery = await paginationService.GetPaginatedResult(query, CurrentPage, PageSize);
     }
 }

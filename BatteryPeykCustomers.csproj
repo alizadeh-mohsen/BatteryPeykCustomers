@@ -37,11 +37,6 @@
   <ItemGroup>
     <Compile Remove="Model\Expense.cs" />
     <Compile Remove="Model\Profit.cs" />
-    <Compile Remove="Pages\Admin\OldBatteries\QuickSupply.cshtml.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Remove="Pages\Admin\OldBatteries\QuickSupply.cshtml" />
   </ItemGroup>
 
   <ItemGroup>

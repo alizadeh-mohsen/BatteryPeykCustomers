@@ -1,0 +1,27 @@
+@model List<BatteryPeykCustomers.Pages.Admin.OldBatteries.OldBatteryMovementInput>
+
+@if (Model.Count == 0)
+{
+    <div class="list-group-item text-muted">موجودی قابل انتقالی در این شعبه وجود ندارد.</div>
+}
+else
+{
+    @for (var index = 0; index < Model.Count; index++)
+    {
+        var item = Model[index];
+        <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="flex-grow-1">
+                <div class="fw-semibold">@Html.DisplayFor(model => model[index].BatteryCategory)</div>
+                <div class="text-muted small">موجودی: @item.AvailableAmperage.ToString("N0") آمپر</div>
+                <input type="hidden" name="Items[@index].OldBatteryId" value="@item.OldBatteryId" />
+                <input type="hidden" name="Items[@index].BatteryCategory" value="@((int)item.BatteryCategory)" />
+            </div>
+            <div class="d-flex align-items-center gap-2" dir="ltr">
+                <button type="button" class="btn btn-outline-secondary amperage-step" data-step="-1" aria-label="کاهش آمپر">−</button>
+                <input name="Items[@index].AmperageToMove" value="@item.AmperageToMove" class="form-control text-center amperage-input" type="number" min="0" max="@item.AvailableAmperage" inputmode="numeric" style="width: 7rem" aria-label="آمپر انتقالی @item.BatteryCategory" />
+                <button type="button" class="btn btn-outline-primary amperage-step" data-step="1" aria-label="افزایش آمپر">+</button>
+            </div>
+            <span class="text-danger" data-valmsg-for="Items[@index].AmperageToMove" data-valmsg-replace="true"></span>
+        </div>
+    }
+}

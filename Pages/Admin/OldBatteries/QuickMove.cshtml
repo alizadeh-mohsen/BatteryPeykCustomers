@@ -1,0 +1,106 @@
+@page
+@model BatteryPeykCustomers.Pages.Admin.OldBatteries.QuickMoveModel
+
+@{
+    ViewData["Title"] = "انتقال سریع داغی بین شعب";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-1">انتقال سریع داغی بین شعب</h1>
+        <p class="text-muted mb-0">آمپر هر نوع داغی را مشخص کنید؛ فقط مقادیر بیشتر از صفر از شعبه مبدأ به مقصد منتقل می‌شوند.</p>
+    </div>
+    <a asp-page="./Index" class="btn btn-outline-secondary">بازگشت به انبار</a>
+</div>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="card mb-3">
+        <div class="card-body row g-3">
+            <div class="col-md-6">
+                <label asp-for="SourceBranchId" class="form-label">شعبه مبدأ</label>
+                <select asp-for="SourceBranchId" class="form-select" asp-items="Model.Branches"
+                        hx-get="@Url.Page("./QuickMove", "Stock")"
+                        hx-trigger="change"
+                        hx-target="#stock-items"
+                        hx-swap="innerHTML">
+                    <option value="">انتخاب شعبه مبدأ</option>
+                </select>
+                <span asp-validation-for="SourceBranchId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DestinationBranchId" class="form-label">شعبه مقصد</label>
+                <select asp-for="DestinationBranchId" class="form-select" asp-items="Model.Branches">
+                    <option value="">انتخاب شعبه مقصد</option>
+                </select>
+                <span asp-validation-for="DestinationBranchId" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <strong>موجودی داغی شعبه مبدأ</strong>
+            <span>مجموع آمپر انتقالی: <strong id="selected-total" aria-live="polite">0</strong></span>
+        </div>
+        <div id="stock-items" class="list-group list-group-flush">
+            @if (!Model.SourceBranchId.HasValue)
+            {
+                <div class="list-group-item text-muted">برای مشاهده موجودی، شعبه مبدأ را انتخاب کنید.</div>
+            }
+            else
+            {
+                <partial name="_QuickMoveItems" model="Model.Items" />
+            }
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <label asp-for="MovementReason" class="form-label">دلیل جابجایی</label>
+            <select asp-for="MovementReason" asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.MovementReason>()" class="form-select">
+                <option value="">انتخاب دلیل</option>
+            </select>
+            <span asp-validation-for="MovementReason" class="text-danger"></span>
+        </div>
+    </div>
+
+    <button type="submit" formaction="@Url.Page("/Admin/OldBatteries/QuickMove")" class="btn btn-success">
+        <i class="bi bi-arrow-left-right ms-1"></i>انتقال داغی‌های انتخاب‌شده
+    </button>
+    <a asp-page="./Index" class="btn btn-outline-secondary">انصراف</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            function updateTotal() {
+                const inputs = Array.from(document.querySelectorAll('input[name$=".AmperageToMove"]'));
+                const sum = inputs.reduce((value, input) => value + (Number.parseInt(input.value, 10) || 0), 0);
+                document.getElementById('selected-total').textContent = sum.toLocaleString();
+            }
+
+            document.addEventListener('input', event => {
+                if (event.target.matches('input[name$=".AmperageToMove"]')) {
+                    updateTotal();
+                }
+            });
+
+            document.addEventListener('click', event => {
+                const button = event.target.closest('.amperage-step');
+                if (!button) return;
+
+                const input = button.parentElement.querySelector('.amperage-input');
+                const current = Number.parseInt(input.value, 10) || 0;
+                const maximum = Number.parseInt(input.max, 10) || 0;
+                input.value = Math.max(0, Math.min(maximum, current + Number(button.dataset.step)));
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+
+            document.body.addEventListener('htmx:afterSwap', updateTotal);
+            updateTotal();
+        })();
+    </script>
+}

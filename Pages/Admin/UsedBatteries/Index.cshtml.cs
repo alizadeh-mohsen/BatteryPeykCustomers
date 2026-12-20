@@ -16,6 +16,8 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<UsedBat
             .Where(c => c.Quantity > 0)
             .Include(u => u.Branch)
             .AsNoTracking().AsQueryable();
+
+        Count = await paginationService.GetCount(query);
         UsedBattery = await paginationService.GetPaginatedResult(query, CurrentPage, PageSize);
     }
 }

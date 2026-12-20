@@ -58,6 +58,7 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
             //if (HideZeroQuantity)
             //    result = result.Where(t => t.Quantity > 0);
 
+            Count = await paginationService.GetCount(result);
             Battery = await paginationService.GetPaginatedResult(result, CurrentPage, PageSize);
         }
     }
