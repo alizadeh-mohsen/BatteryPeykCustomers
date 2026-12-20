@@ -13,6 +13,7 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<UsedBat
     public async Task OnGetAsync()
     {
         var query = context.UsedBattery
+            .Where(c => c.Quantity > 0)
             .Include(u => u.Branch)
             .AsNoTracking().AsQueryable();
         UsedBattery = await paginationService.GetPaginatedResult(query, CurrentPage, PageSize);

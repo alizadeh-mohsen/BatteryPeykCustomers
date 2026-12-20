@@ -43,29 +43,43 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
             }
 
             Battery = battery;
-            ViewData["BatteryId"] = new SelectList(_context.Battery.OrderBy(c => c.Title), "Id", "Title");
-            ViewData["BranchId"] = new SelectList(_context.Branch.OrderBy(c => c.Name), "Id", "Name");
+            PopulateSelectLists();
             return Page();
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
+            var fromBranch = await _context.NewBattery
+                .Include(b => b.Battery)
+                .Include(b => b.Branch)
+                .FirstOrDefaultAsync(m => m.Id == Battery.Id);
+
+            if (fromBranch == null)
+            {
+                return NotFound();
+            }
+
+            Battery = fromBranch;
+            PopulateSelectLists();
+
             if (!ModelState.IsValid)
             {
                 return Page();
             }
-            if (Battery.Quantity < Movement.Quantity)
+
+            if (!Movement.Quantity.HasValue || Movement.Quantity.Value <= 0)
+            {
+                ModelState.AddModelError("Movement.Quantity", "تعداد باید بیشتر از صفر باشد.");
+                return Page();
+            }
+
+            if (fromBranch.Quantity < Movement.Quantity.Value)
             {
                 ModelState.AddModelError("", "موجودی باتری کافی نیست.");
                 return Page();
             }
-            var fromBranch = await _context.NewBattery
-                .Include(b => b.Battery)
-              .FirstOrDefaultAsync(m => m.Id == Battery.Id);
 
-            fromBranch.Quantity -= Movement.Quantity ?? 0;
-            _context.Attach(fromBranch).State = EntityState.Modified;
-
+            fromBranch.Quantity -= Movement.Quantity.Value;
 
             var toBranch = await _context.NewBattery
               .Where(b => b.BranchId == Movement.DestinationBranchId && b.BatteryId == fromBranch.BatteryId)
@@ -76,14 +90,13 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
                 {
                     BranchId = Movement.DestinationBranchId ?? 1,
                     BatteryId = fromBranch.BatteryId,
-                    Quantity = Movement.Quantity ?? 0
+                    Quantity = Movement.Quantity.Value
                 };
                 _context.NewBattery.Add(toBranch);
             }
             else
             {
-                toBranch.Quantity += Movement.Quantity ?? 0;
-                _context.Attach(toBranch).State = EntityState.Modified;
+                toBranch.Quantity += Movement.Quantity.Value;
             }
 
             try
@@ -94,7 +107,7 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
                     SourceBranchId = fromBranch.BranchId,
                     DestinationBranchId = Movement.DestinationBranchId,
                     //BatteryCategory = Battery.Battery.BatteryCategory,
-                    Quantity = Movement.Quantity,
+                    Quantity = Movement.Quantity.Value,
                     MovementType = MovementType.Transfer,
                     Source = MovementSourceOrDestination.Branch,
                     Destination = MovementSourceOrDestination.Branch,
@@ -109,7 +122,7 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!BatteryExists(Battery.Id))
+                if (!BatteryExists(fromBranch.Id))
                 {
                     return NotFound();
                 }
@@ -120,6 +133,12 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
             }
 
             return RedirectToPage("./Index");
+        }
+
+        private void PopulateSelectLists()
+        {
+            ViewData["BatteryId"] = new SelectList(_context.Battery.OrderBy(c => c.Title), "Id", "Title");
+            ViewData["BranchId"] = new SelectList(_context.Branch.OrderBy(c => c.Name), "Id", "Name");
         }
 
         private bool BatteryExists(int id)

@@ -8,7 +8,7 @@
 
 
 <p>
-    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>xxxxx</a>
+    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>ثبت باتری معیوب</a>
 </p>
 
 <table class="table">
@@ -48,7 +48,19 @@
                     @Html.DisplayFor(model => item.WarrantyType)
                 </td>
                 <td>
-                    <a asp-page="./Edit" asp-route-id="@item.Id">برگشت باتری</a> |
+                    @if (item.WarrantyType == Helpers.Enums.WarrantyType.Credit)
+                    {
+                        <a asp-page="/admin/credits/details" asp-route-id="@item.Id">
+                            مشاهده اعتبار
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-page="./Edit" asp-route-id="@item.Id">
+                            برگشت باتری
+                        </a>
+                    }
+                    |
                     
                     <a asp-page="./Move" asp-route-id="@item.Id" style="text-decoration:none" class="text-warning"> <i class="bi bi-box-arrow-up-right ms-2" style="font-size:1.5rem"></i> </a>
                     |

@@ -73,7 +73,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             //var ampersQuery = context.Amper.OrderBy(c => c.Amperage) as IQueryable<Amper>;
             var branchesQuery = context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
             var staffQuery = context.Employee.Where(c => c.EmployeeType == EmployeeType.Delivery).OrderBy(c => c.Name) as IQueryable<Employee>;
-            var bankAccountsQuery = context.BankAccount.OrderBy(c => c.IsDefault) as IQueryable<BankAccount>;
+            var bankAccountsQuery = context.BankAccount.OrderByDescending(c => c.IsDefault == true) as IQueryable<BankAccount>;
 
 
             var batteryBrands = await batteryBrandsQuery.ToListAsync();
@@ -150,7 +150,6 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 battery?.Quantity -= vm.OrderQuantity;
                 #endregion
 
-
                 #region AddOrder
                 var order = new Order
                 {
@@ -183,8 +182,6 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 context.Transaction.Add(transaction);
 
                 #endregion
-
-
 
                 var MovementSale = new WarehouseMovement
                 {
@@ -255,6 +252,18 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         .ThenInclude(b => b.Brand)
                         .FirstAsync(b => b.BatteryId == vm.NewBatteryId);
 
+
+                    if (selectedBattery.Battery.Brand.WarrantyType == WarrantyType.Credit)
+                    {
+                        var credit = new Credit
+                        {
+                            Amount = vm.Amount,
+                            Description = " مشتری گارانتی " + selectedBattery.Battery.Title
+                        };
+
+                        context.Credit.Add(credit);
+                    }
+
                     var DbWarrantQuery = context.WarrantyBattery
                         .Where(c => c.BatteryId == selectedBattery.BatteryId && c.BranchId == vm.BranchId)
                         .AsQueryable();
@@ -295,6 +304,10 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     };
 
                     context.WarehouseMovement.Add(movementIn);
+
+
+
+
                 }
 
                 if (vm.HasDelivery)

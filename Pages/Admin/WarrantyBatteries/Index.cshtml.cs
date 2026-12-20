@@ -13,6 +13,7 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<Warrant
     public async Task OnGetAsync()
     {
         var query = context.WarrantyBattery
+            .Where(w => w.Quantity > 0)
             .Include(w => w.Branch)
             .Include(w => w.Battery)
             .AsNoTracking()

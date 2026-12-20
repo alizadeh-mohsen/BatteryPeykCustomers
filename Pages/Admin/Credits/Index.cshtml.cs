@@ -1,15 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Model;
 
 namespace BatteryPeykCustomers.Pages.Admin.Credits
 {
     public class IndexModel : PageModel
     {
         [BindProperty(SupportsGet = true)]
-        public int TotalCredit { get; set; }
+        public long TotalCredit { get; set; }
 
         private readonly ApplicationDbContext _context;
 

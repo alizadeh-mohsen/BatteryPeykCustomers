@@ -43,6 +43,7 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
             Total = (await context.NewBattery.SumAsync(b => b.Quantity)).ToString();
 
             IQueryable<NewBattery> result = context.NewBattery
+                .Where(c => c.Quantity > 0)
                             .Include(b => b.Battery)
                             .Include(b => b.Branch)
                             .OrderBy(c => c.Quantity)

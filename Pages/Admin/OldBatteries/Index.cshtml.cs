@@ -39,14 +39,15 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
 
     public async Task OnGetAsync()
     {
-        var branches = await context.Branch.AsNoTracking()
-            .OrderBy(branch => branch.Name)
-            .ToListAsync();
-        BranchOptions = new SelectList(branches, "Id", "Name", SearchBranchId);
+        var branches = context.Branch.AsNoTracking()
+            .OrderBy(branch => branch.Name);
 
-        var amperageTotalsQuery = context.OldBattery.AsNoTracking()
+        BranchOptions = new SelectList(await branches.ToListAsync(), "Id", "Name", SearchBranchId);
+
+        var amperageTotalsQuery = context.OldBattery
             .Where(b => b.SellDate == null)
             .Include(battery => battery.Branch)
+            .AsNoTracking()
             .AsQueryable();
 
         if (SearchBranchId.HasValue)
@@ -61,7 +62,8 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
 
 
         var query = context.OldBattery.AsNoTracking()
-            .Where(b => b.SellDate == null).Include(o => o.Branch)
+            .Where(b => b.SellDate == null && b.Amperage > 0)
+            .Include(o => o.Branch)
              .OrderBy(o => o.BranchId).ThenBy(o => o.Amperage)
             .AsQueryable();
 

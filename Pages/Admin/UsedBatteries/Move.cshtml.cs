@@ -31,18 +31,16 @@ namespace BatteryPeykCustomers.Pages.Admin.UsedBatteries
             }
 
             await LoadBranchesAsync(id);
-
+            var battery = await _context.UsedBattery
+              .Include(b => b.Branch)
+              .FirstOrDefaultAsync(m => m.Id == id);
+            Battery = battery;
             return Page();
         }
 
 
         private async Task LoadBranchesAsync(int id)
         {
-            var battery = await _context.UsedBattery
-              .Include(b => b.Branch)
-              .FirstOrDefaultAsync(m => m.Id == id);
-
-            Battery = battery;
             ViewData["BranchId"] = new SelectList(_context.Branch.OrderBy(c => c.Name), "Id", "Name");
         }
 

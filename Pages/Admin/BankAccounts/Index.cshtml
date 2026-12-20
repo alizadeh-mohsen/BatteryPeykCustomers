@@ -8,41 +8,42 @@
 
 
 <p>
-    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>xxxxx</a>
+    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>حساب بانکی جدید</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.BankAccount[0].Name)
+                نام بانک
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.BankAccount[0].AccountNumber)
+                شماره حساب
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.BankAccount[0].IsDefault)
+                حساب اصلی
             </th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.BankAccount) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.AccountNumber)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.IsDefault)
-            </td>
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none" class="text-success"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a> |
-                <a asp-page="./Delete" asp-route-id="@item.Id" style="text-decoration:none" class="text-danger"><i class="bi bi-trash-fill ms-2" style="font-size:1.5rem"></i> </a> |
-                <a asp-page="./Details" asp-route-id="@item.Id" style="text-decoration:none" class="text-info"><i class="bi bi-file-earmark-text-fill" style="font-size:1.5rem"></i></a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model.BankAccount)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.AccountNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.IsDefault)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none" class="text-success"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id" style="text-decoration:none" class="text-danger"><i class="bi bi-trash-fill ms-2" style="font-size:1.5rem"></i> </a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id" style="text-decoration:none" class="text-info"><i class="bi bi-file-earmark-text-fill" style="font-size:1.5rem"></i></a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
