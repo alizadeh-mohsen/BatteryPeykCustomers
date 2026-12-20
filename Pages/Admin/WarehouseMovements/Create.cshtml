@@ -4,6 +4,7 @@
 @{
     ViewData["Title"] = "Create";
 }
+<link rel="stylesheet" href="~/css/persianDatepicker-default.css" />
 
 
 
@@ -13,7 +14,7 @@
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
+           @*  <div class="form-group">
                 <label asp-for="WarehouseMovement.OrderId" class="control-label"></label>
                 <input asp-for="WarehouseMovement.OrderId" class="form-control" />
                 <span asp-validation-for="WarehouseMovement.OrderId" class="text-danger"></span>
@@ -22,18 +23,27 @@
                 <label asp-for="WarehouseMovement.Order" class="control-label"></label>
                 <input asp-for="WarehouseMovement.Order" class="form-control" />
                 <span asp-validation-for="WarehouseMovement.Order" class="text-danger"></span>
+            </div> *@
+            <div class="form-group mb-3">
+                تاریخ
+                <input type="text" id="input1" class="form-control" />
+                <input style="display:none" type="text" id="date" asp-for="WarehouseMovement.Date" />
             </div>
             <div class="form-group">
-                <label asp-for="WarehouseMovement.Date" class="control-label"></label>
-                <input asp-for="WarehouseMovement.Date" class="form-control" />
-                <span asp-validation-for="WarehouseMovement.Date" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="WarehouseMovement.SourceBranchId" class="control-label"></label>
-                <input asp-for="WarehouseMovement.SourceBranchId" class="form-control" />
+                <label asp-for="WarehouseMovement.SourceBranchId" class="control-label">شعبه مبدا</label>
+                <select asp-for="WarehouseMovement.SourceBranchId" class="form-select" asp-items="ViewBag.SourceBranchId" aria-required="true">
+                    <option value=""></option>
+                </select>
                 <span asp-validation-for="WarehouseMovement.SourceBranchId" class="text-danger"></span>
             </div>
             <div class="form-group">
+                <label asp-for="WarehouseMovement.DestinationBranchId" class="control-label">شعبه مقصد</label>
+                <select asp-for="WarehouseMovement.DestinationBranchId" class="form-select" asp-items="ViewBag.DestinationBranchId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="WarehouseMovement.DestinationBranchId" class="text-danger"></span>
+            </div>
+           @*  <div class="form-group">
                 <label asp-for="WarehouseMovement.SourceBranch" class="control-label"></label>
                 <input asp-for="WarehouseMovement.SourceBranch" class="form-control" />
                 <span asp-validation-for="WarehouseMovement.SourceBranch" class="text-danger"></span>
@@ -42,40 +52,70 @@
                 <label asp-for="WarehouseMovement.BatteryCategory" class="control-label"></label>
                 <input asp-for="WarehouseMovement.BatteryCategory" class="form-control" />
                 <span asp-validation-for="WarehouseMovement.BatteryCategory" class="text-danger"></span>
-            </div>
+            </div> *@
             <div class="form-group">
-                <label asp-for="WarehouseMovement.Quantity" class="control-label"></label>
+                <label asp-for="WarehouseMovement.Quantity" class="control-label">تعداد</label>
                 <input asp-for="WarehouseMovement.Quantity" class="form-control" />
                 <span asp-validation-for="WarehouseMovement.Quantity" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="WarehouseMovement.MovementType" class="control-label"></label>
-                <input asp-for="WarehouseMovement.MovementType" class="form-control" />
+                <span class="text-danger">*</span>
+                <label asp-for="WarehouseMovement.MovementType" class="control-label">نوع جابجایی</label>
+                <select asp-for="WarehouseMovement.MovementType"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.MovementType>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
                 <span asp-validation-for="WarehouseMovement.MovementType" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="WarehouseMovement.Source" class="control-label"></label>
-                <input asp-for="WarehouseMovement.Source" class="form-control" />
+                <span class="text-danger">*</span>
+                <label asp-for="WarehouseMovement.Source" class="control-label">از</label>
+                <select asp-for="WarehouseMovement.Source"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.MovementSourceOrDestination>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
                 <span asp-validation-for="WarehouseMovement.Source" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="WarehouseMovement.Destination" class="control-label"></label>
-                <input asp-for="WarehouseMovement.Destination" class="form-control" />
+                <span class="text-danger">*</span>
+                <label asp-for="WarehouseMovement.Destination" class="control-label">به</label>
+                <select asp-for="WarehouseMovement.Destination"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.MovementSourceOrDestination>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
                 <span asp-validation-for="WarehouseMovement.Destination" class="text-danger"></span>
             </div>
+          
             <div class="form-group">
-                <label asp-for="WarehouseMovement.MovementReason" class="control-label"></label>
-                <input asp-for="WarehouseMovement.MovementReason" class="form-control" />
-                <span asp-validation-for="WarehouseMovement.MovementReason" class="text-danger"></span>
+                <label asp-for="WarehouseMovement.ReasonId" class="control-label">بابت</label>
+                <select asp-for="WarehouseMovement.ReasonId" class="form-select" asp-items="ViewBag.ReasonId" aria-required="true">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="WarehouseMovement.ReasonId" class="text-danger"></span>
             </div>
+          
             <div class="form-group">
-                <label asp-for="WarehouseMovement.BatteryType" class="control-label"></label>
-                <input asp-for="WarehouseMovement.BatteryType" class="form-control" />
+                <span class="text-danger">*</span>
+                <label asp-for="WarehouseMovement.BatteryType" class="control-label">نوع باتری</label>
+                <select asp-for="WarehouseMovement.BatteryType"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryType>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
                 <span asp-validation-for="WarehouseMovement.BatteryType" class="text-danger"></span>
             </div>
+
+         
             <div class="form-group">
-                <label asp-for="WarehouseMovement.Description" class="control-label"></label>
-                <input asp-for="WarehouseMovement.Description" class="form-control" />
+                <label asp-for="WarehouseMovement.Description" class="control-label">توضیحات</label>
+                <textarea asp-for="WarehouseMovement.Description" class="form-control" ></textarea>
                 <span asp-validation-for="WarehouseMovement.Description" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -89,6 +129,26 @@
     
 </div>
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/persianDatepicker.js"></script>
+
+    <script>
+        $(function () {
+
+            $("#input1").persianDatepicker({
+                cellWidth: 30,
+                cellHeight: 30,
+                fontSize: 14,
+
+                onSelect: function () {
+                    let date = $("#input1").attr("data-gdate");
+                    $("#date").val(date);
+                }
+            });
+
+        });
+    </script>
 }

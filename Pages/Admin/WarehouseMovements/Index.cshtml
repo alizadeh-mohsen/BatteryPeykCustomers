@@ -10,7 +10,7 @@
 
 
 <p>
-    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>xxxxx</a>
+    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>ثبت  ورود/خروج</a>
 </p>
 
 <div class="card mb-3">
@@ -96,6 +96,12 @@
             </th>
             
             <th>
+                شعبه مبدا
+            </th>
+            <th>
+                شعبه مقصد
+            </th>
+            <th>
                 از
             </th>
             <th>
@@ -135,6 +141,12 @@
                 </td>
                 <td>
                     @Html.DisplayFor(model => item.Battery)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.SourceBranch)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.DestinationBranch)
                 </td>
                 <td>
                     @Html.DisplayFor(model => item.Source)

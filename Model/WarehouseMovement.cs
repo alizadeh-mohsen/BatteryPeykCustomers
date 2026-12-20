@@ -18,6 +18,7 @@ namespace BatteryPeykCustomers.Model
         public MovementType MovementType { get; set; }
         public MovementSourceOrDestination Source { get; set; }
         public MovementSourceOrDestination Destination { get; set; }
+        public int? ReasonId { get; set; }
         public MovementReason MovementReason { get; set; }
         public BatteryType? BatteryType { get; set; }
         public string? Battery { get; set; }

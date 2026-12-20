@@ -42,6 +42,7 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<Warehou
 
         var query = context.WarehouseMovement.AsNoTracking()
             .Include(w => w.SourceBranch)
+            .Include(w => w.DestinationBranch)
             .AsQueryable();
 
 
