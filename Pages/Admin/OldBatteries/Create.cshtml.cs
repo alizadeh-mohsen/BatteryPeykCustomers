@@ -1,22 +1,20 @@
+using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using BatteryPeykCustomers.Model;
-using BatteryPeykCustomers.Data;
 
 namespace BatteryPeykCustomers.Pages.Admin.OldBatteries;
 
-public class CreateModel : PageModel
+public class CreateModel(ApplicationDbContext context) : PageModel
 {
-    private readonly ApplicationDbContext _context;
-
-    public CreateModel(ApplicationDbContext context)
-    {
-        _context = context;
-    }
 
     public async Task<IActionResult> OnGetAsync()
     {
+        var branchesQuery = context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
+        var branches = await branchesQuery.ToListAsync();
+        ViewData["Branches"] = new SelectList(branches, "Id", "Name");
         return Page();
     }
 
@@ -31,8 +29,10 @@ public class CreateModel : PageModel
             return Page();
         }
 
-        _context.OldBattery.Add(OldBattery);
-        await _context.SaveChangesAsync();
+
+
+        context.OldBattery.Add(OldBattery);
+        await context.SaveChangesAsync();
 
         return RedirectToPage("./Index");
     }

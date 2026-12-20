@@ -14,8 +14,9 @@ namespace BatteryPeykCustomers.Model
 
         public Branch? Branch { get; set; }
 
-        //[Required(ErrorMessage = "این فیلد اجباری است")]
-        //public int Quantity { get; set; }
+        public DateTime? SellDate { get; set; }
+
+
 
     }
 }

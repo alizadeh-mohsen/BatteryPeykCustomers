@@ -1,5 +1,6 @@
 @page
 @model BatteryPeykCustomers.Pages.Admin.TransactionPages.IndexModel
+<link rel="stylesheet" href="~/css/persianDatepicker-default.css" />
 
 @{
     ViewData["Title"] = "Index";
@@ -10,6 +11,47 @@
 <p>
     <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>xxxxx</a>
 </p>
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-3">
+        <div class="col-md-3">
+            <label class="form-label">از تاریخ</label>
+           
+            <input type="text" id="input1" class="form-control" />
+            <input style="display:none" type="text" id="from" asp-for="From" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">تا تاریخ</label>
+
+                
+            <input type="text" id="input2" class="form-control" />
+            <input style="display:none" type="text" id="to" asp-for="To" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="SearchTransactionType" class="form-label">نوع تراکنش</label>
+            <select asp-for="SearchTransactionType" asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.TransactionType>()" class="form-select">
+                <option value="">همه انواع</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="SearchBranchId" class="form-label">شعبه</label>
+            <select asp-for="SearchBranchId" asp-items="Model.BranchOptions" class="form-select">
+                <option value="">همه شعبه‌ها</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="SearchBankAccountId" class="form-label">حساب بانکی</label>
+            <select asp-for="SearchBankAccountId" asp-items="Model.BankAccountOptions" class="form-select">
+                <option value="">همه حساب‌ها</option>
+            </select>
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-search ms-1"></i>جستجو</button>
+        <a asp-page="./Index" class="btn btn-outline-secondary">پاک کردن فیلترها</a>
+    </div>
+</form>
+
 <table class="table">
     <thead>
         <tr>
@@ -85,3 +127,30 @@
 </table>
 
 <partial name="_Pagination" model="Model" />
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+
+        <script src="~/js/persianDatepicker.js"></script>
+        <script type="text/javascript">
+            $(function () {
+                $("#input1, #input2").persianDatepicker(
+                    {
+                        cellWidth: 30,
+                        cellHeight: 30,
+                        fontSize: 14,
+
+                        onSelect: function () {
+
+                            let from = $("#input1").attr("data-gdate");
+                            let to = $("#input2").attr("data-gdate");
+                            $("#from").val(from);
+                            $("#to").val(to);
+                        }
+                    }
+                );
+            });
+        </script>
+
+    }
+}

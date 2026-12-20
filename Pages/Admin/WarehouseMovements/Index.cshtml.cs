@@ -25,6 +25,8 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<Warehou
 
     [BindProperty(SupportsGet = true)]
     public BatteryType? SearchBatteryType { get; set; }
+    [BindProperty(SupportsGet = true)]
+    public MovementType? SearchMovementType { get; set; }
 
     public SelectList BranchOptions { get; private set; } = null!;
     public IList<Branch> Branches { get; private set; } = default!;
@@ -62,6 +64,11 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<Warehou
         if (SearchBatteryType.HasValue)
         {
             query = query.Where(w => w.BatteryType == SearchBatteryType.Value);
+        }
+
+        if (SearchMovementType.HasValue)
+        {
+            query = query.Where(w => w.MovementType == SearchMovementType.Value);
         }
 
         query = query.OrderByDescending(w => w.Date);

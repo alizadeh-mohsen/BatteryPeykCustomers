@@ -24,6 +24,19 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
     public Dictionary<string, int> BranchAmperageTotals { get; private set; } = [];
     public int TotalAmperage { get; private set; }
 
+    public async Task<IActionResult> OnPostSetMissingSellDatesAsync()
+    {
+        var updatedCount = await context.OldBattery
+            .Where(battery => battery.SellDate == null)
+            .ExecuteUpdateAsync(updates => updates.SetProperty(battery => battery.SellDate, (DateTime?)DateTime.Today));
+
+        TempData["success"] = updatedCount == 0
+            ? "تاریخ فروشی برای تکمیل وجود نداشت."
+            : $"تاریخ فروش امروز برای {updatedCount} مورد ثبت شد.";
+
+        return RedirectToPage("./Index", new { SearchBranchId, SearchBatteryType });
+    }
+
     public async Task OnGetAsync()
     {
         var branches = await context.Branch.AsNoTracking()
@@ -32,6 +45,7 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
         BranchOptions = new SelectList(branches, "Id", "Name", SearchBranchId);
 
         var amperageTotalsQuery = context.OldBattery.AsNoTracking()
+            .Where(b => b.SellDate == null)
             .Include(battery => battery.Branch)
             .AsQueryable();
 
@@ -41,13 +55,13 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
         }
 
         BranchAmperageTotals = await amperageTotalsQuery
-            .GroupBy(battery => battery.Branch!.Name)
+            .Where(b => b.SellDate == null).GroupBy(battery => battery.Branch!.Name)
             .Select(group => new { BranchName = group.Key, TotalAmperage = group.Sum(battery => battery.Amperage) })
             .ToDictionaryAsync(group => group.BranchName, group => group.TotalAmperage);
 
 
         var query = context.OldBattery.AsNoTracking()
-            .Include(o => o.Branch)
+            .Where(b => b.SellDate == null).Include(o => o.Branch)
              .OrderBy(o => o.BranchId).ThenBy(o => o.Amperage)
             .AsQueryable();
 

@@ -13,26 +13,33 @@
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="OldBattery.BatteryCategory" class="control-label"></label>
-                <input asp-for="OldBattery.BatteryCategory" class="form-control" />
+            <div class="form-group mb-2" id="car">
+                شعبه
+                <select asp-for="OldBattery.BranchId" class="form-select"
+                        asp-items="ViewBag.Branches">
+                    <option value=""></option>
+                </select>
+                <span asp-validation-for="OldBattery.BranchId" class="text-danger"></span>
+
+            </div>
+            <div class="form-group mb-2 daghi">
+                <span class="text-danger">*</span>
+                <label asp-for="OldBattery.BatteryCategory" class="control-label">نوع داغی</label>
+                <select asp-for="OldBattery.BatteryCategory"
+                        asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryCategory>()"
+                        class="form-select"
+                        aria-required="true">
+                    <option value=""></option>
+                </select>
                 <span asp-validation-for="OldBattery.BatteryCategory" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="OldBattery.Amperage" class="control-label"></label>
+                <label asp-for="OldBattery.Amperage" class="control-label">آمپر</label>
                 <input asp-for="OldBattery.Amperage" class="form-control" />
                 <span asp-validation-for="OldBattery.Amperage" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="OldBattery.BranchId" class="control-label"></label>
-                <input asp-for="OldBattery.BranchId" class="form-control" />
-                <span asp-validation-for="OldBattery.BranchId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="OldBattery.Branch" class="control-label"></label>
-                <input asp-for="OldBattery.Branch" class="form-control" />
-                <span asp-validation-for="OldBattery.Branch" class="text-danger"></span>
-            </div>
+          
+            
           @*   <div class="form-group">
                 <span class="text-danger">*</span>
                 <label asp-for="OldBattery.Quantity" class="control-label"></label>

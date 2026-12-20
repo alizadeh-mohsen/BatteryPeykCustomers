@@ -1,6 +1,7 @@
 @page
 @model BatteryPeykCustomers.Pages.Admin.WarehouseMovements.IndexModel
 @using BatteryPeykCustomers.Helpers.Enums
+<link rel="stylesheet" href="~/css/persianDatepicker-default.css" />
 
 @{
     ViewData["Title"] = "Index";
@@ -11,7 +12,6 @@
 <p>
     <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>xxxxx</a>
 </p>
-<link rel="stylesheet" href="~/css/persianDatepicker-default.css" />
 
 <div class="card mb-3">
     <div class="card-body">
@@ -27,7 +27,8 @@
 
                 
                 <input type="text" id="input2" class="form-control" />
-                <input style="display:none" type="text" id="to" asp-for="To" /> </div>
+                <input style="display:none" type="text" id="to" asp-for="To" />
+            </div>
             <div class="col-md-3">
                 <label class="form-label">شعبه</label>
                 <select class="form-control" asp-for="SearchBranchId">
@@ -35,6 +36,17 @@
                     @foreach (var branch in Model.BranchOptions)
                     {
                         <option value="@branch.Value">@branch.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">نوع جابجایی</label>
+                <select class="form-control" asp-for="SearchMovementType">
+                    <option value="">-- همه --</option>
+                    @foreach (MovementType movementType in Enum.GetValues(typeof(MovementType)))
+                    {
+                        var displayName = movementType.GetDisplayName();
+                        <option value="@movementType">@displayName</option>
                     }
                 </select>
             </div>
@@ -104,11 +116,11 @@
         @foreach (var item in Model.WarehouseMovement)
         {
             <tr>
-          
+
                 <td>
                     @item.Date.ToPersianDateString()
                 </td>
-          
+
                 <td>
                     @Html.DisplayFor(model => item.SourceBranch.Name)
                 </td>
@@ -133,24 +145,30 @@
                 <td>
                     @Html.DisplayFor(model => item.MovementReason)
                 </td>
-              
-              
+
+
                 <td>
                     @Html.DisplayFor(model => item.BatteryCategory)
                 </td>
-               
-               
-               
-               
+
+
+
+
                 <td>
                     <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none" class="text-success"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a> |
                     <a asp-page="./Delete" asp-route-id="@item.Id" style="text-decoration:none" class="text-danger"><i class="bi bi-trash-fill ms-2" style="font-size:1.5rem"></i> </a> |
                     <a asp-page="./Details" asp-route-id="@item.Id" style="text-decoration:none" class="text-info"><i class="bi bi-file-earmark-text-fill" style="font-size:1.5rem"></i></a>
+                    @if (item.OrderId != null)
+                    {
+                        <a asp-page="/Admin/OrderDetails/Details" asp-route-id="@item.OrderId" style="text-decoration:none" class="text-info">سفارش</a>
+                    }
                 </td>
             </tr>
         }
     </tbody>
 </table>
+<partial name="_Pagination" model="Model" />
+
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
@@ -179,4 +197,3 @@
     }
 }
 
-<partial name="_Pagination" model="Model" />
