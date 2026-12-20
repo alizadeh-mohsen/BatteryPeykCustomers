@@ -28,21 +28,21 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             if (_context.Customer != null)
             {
                 var resultQuery = _context.Order.Include(c => c.Customer).
-                    Where(c => c.ReplaceDate.AddDays(-30) <= DateTime.Today && c.Sms == 0).OrderBy(c => c.PurchaseDate).Select(
+                    Where(c => c.ReplaceDate.AddDays(-30) <= DateTime.Today && c.SmsSent == false).OrderBy(c => c.PurchaseDate).Select(
                     c => new Expire
                     {
                         Id = c.Id,
                         CustomerId = c.Customer.Id,
                         Name = c.Customer.Name,
                         Phone = c.Customer.Phone,
-                        Make = c.Make,
-                        Battery = c.Battery,
+                        Make = c.Vehicle.Name,
+                        Battery = c.Battery.Battery.Title,
                         PurchaseDate = c.PurchaseDate,
                         ReplaceDate = c.ReplaceDate,
-                        LifeExpectancy = c.LifeExpectancy,
+                        LifeExpectancy = c.Battery.Battery.Brand.LifeExpectancy,
                         Address = c.Customer.Address,
                         Comments = c.Comments,
-                        Guaranty = c.Guaranty,
+                        Guaranty = c.Battery.Battery.Brand.Warranty,
                         VipLink = "https://batterypeyk.com/vip.html?m=" + c.Customer.Phone
 
 
@@ -77,7 +77,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 else
                 {
                     var car = await _context.Order.FindAsync(Id);
-                    car.Sms = 1;
+                    car.SmsSent = true;
                     _context.Update(car);
                     var result = await _context.SaveChangesAsync();
 

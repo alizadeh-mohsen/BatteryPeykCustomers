@@ -1,6 +1,5 @@
-﻿using Newtonsoft.Json;
-using System.Text;
-
+﻿using System.Text;
+using System.Text.Json;
 namespace BatteryPeykCustomers.Helpers
 {
     public class SmsHelper
@@ -154,7 +153,7 @@ namespace BatteryPeykCustomers.Helpers
                 }
             };
 
-            var payload = JsonConvert.SerializeObject(request);
+            var payload = JsonSerializer.Serialize(request);
 
             return payload;
         }
@@ -162,7 +161,7 @@ namespace BatteryPeykCustomers.Helpers
         private async Task<Response> GetResponse(HttpResponseMessage httpResponseMessage)
         {
             var result = await httpResponseMessage.Content.ReadAsStringAsync();
-            var response = JsonConvert.DeserializeObject<Response>(result);
+            var response = JsonSerializer.Deserialize<Response>(result);
             return response;
         }
 
