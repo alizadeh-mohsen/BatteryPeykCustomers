@@ -1,5 +1,5 @@
-﻿using Newtonsoft.Json;
-using System.Text;
+﻿using System.Text;
+using System.Text.Json;
 
 namespace BatteryPeykCustomers.Helpers
 {
@@ -73,24 +73,24 @@ namespace BatteryPeykCustomers.Helpers
                 //if (!string.IsNullOrWhiteSpace(smsEnabled) && bool.Parse(smsEnabled) == true)
                 //{
 
-                    int templateId = GetTemplateId(messageType);
-                    var sendresponse = await Send(templateId);
-                    //if (sendresponse.Status != 1)
-                    //    return new Response
-                    //    {
-                    //        IsSuccess = false,
-                    //        Message = "خطا در ارسال پیامک",
-                    //    };
-                    ////return GetErrorMessage(sendresponse, true);
+                int templateId = GetTemplateId(messageType);
+                var sendresponse = await Send(templateId);
+                //if (sendresponse.Status != 1)
+                //    return new Response
+                //    {
+                //        IsSuccess = false,
+                //        Message = "خطا در ارسال پیامک",
+                //    };
+                ////return GetErrorMessage(sendresponse, true);
 
-                    //var reportresponse = await GetReport(sendresponse.Data.messageId);
-                    //if (reportresponse.Data.DeliveryState != 1)
-                    //    //return GetErrorMessage(reportresponse, false);
-                    //    return new Response
-                    //    {
-                    //        IsSuccess = false,
-                    //        Message = "اختلال در ارسال پیامک",
-                    //    };
+                //var reportresponse = await GetReport(sendresponse.Data.messageId);
+                //if (reportresponse.Data.DeliveryState != 1)
+                //    //return GetErrorMessage(reportresponse, false);
+                //    return new Response
+                //    {
+                //        IsSuccess = false,
+                //        Message = "اختلال در ارسال پیامک",
+                //    };
 
                 //}
                 return new Response
@@ -154,7 +154,7 @@ namespace BatteryPeykCustomers.Helpers
                 }
             };
 
-            var payload = JsonConvert.SerializeObject(request);
+            var payload = JsonSerializer.Serialize(request);
 
             return payload;
         }
@@ -162,7 +162,7 @@ namespace BatteryPeykCustomers.Helpers
         private async Task<Response> GetResponse(HttpResponseMessage httpResponseMessage)
         {
             var result = await httpResponseMessage.Content.ReadAsStringAsync();
-            var response = JsonConvert.DeserializeObject<Response>(result);
+            var response = JsonSerializer.Deserialize<Response>(result);
             return response;
         }
 
