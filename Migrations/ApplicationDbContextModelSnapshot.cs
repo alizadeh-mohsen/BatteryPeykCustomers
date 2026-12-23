@@ -411,9 +411,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int?>("DeliveryStaffId")
                         .HasColumnType("int");
 
-                    b.Property<int>("InvoiceNumber")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("PurchaseDate")
                         .HasColumnType("datetime2");
 

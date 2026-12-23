@@ -163,7 +163,6 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     Comments = vm.Comments,
                     CustomerId = CustomerId ?? 0,
                     DeliveryStaffId = vm.HasDelivery ? vm.DeliveryStaffId : null,
-                    InvoiceNumber = lastOrder?.InvoiceNumber + 1 ?? 1,
                     BatteryType = vm.IsWarrantyCustomer ? BatteryType.Warranty : BatteryType.New,
                     Quantity = vm.OrderQuantity
                 };

@@ -1,0 +1,49 @@
+﻿@page
+@model BatteryPeykCustomers.Pages.Admin.OldBatteries.ResetModel
+
+@{
+    ViewData["Title"] = "Reset";
+}
+
+<form method="get">
+    <div class="form-group">
+        <label asp-for="SearchBranchId" class="control-label">شعبه</label>
+        <select asp-for="SearchBranchId" asp-items="Model.BranchOptions" class="form-select">
+            <option value="">همه شعبه‌ها</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2"><i class="bi bi-search ms-2"></i>جستجو</button>
+    <a asp-page="./Reset" class="btn btn-primary mt-2"><i class="bi bi-eraser ms-2"></i>ریست</a>
+</form>
+
+<h5>تعداد داغی بر اساس نوع باتری</h5>
+<table class="table">
+    <thead>
+        <tr>
+            <th>نوع باتری</th>
+            <th>تعداد</th>
+            <th>مجموع آمپراژ</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.BatteryCategoryTotals)
+        {
+            <tr>
+                <td>@Html.DisplayFor(model => item.Key)</td>
+                <td>@item.Value.Count</td>
+                <td>@item.Value.TotalAmperage</td>
+                <td>
+                    @if (item.Value.Count > 0)
+                    {
+                        <form method="post" asp-page-handler="SellCategory" onsubmit="return confirm('تاریخ فروش همه داغی‌های این نوع باتری ثبت شود؟');">
+                            <input type="hidden" name="batteryCategory" value="@item.Key" />
+                            <input type="hidden" asp-for="SearchBranchId" />
+                            <button type="submit" class="btn btn-danger">ثبت فروش</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

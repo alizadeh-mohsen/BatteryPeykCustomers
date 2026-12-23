@@ -18,9 +18,7 @@
 <table class="table">
     <thead>
         <tr>
-            <th>
-                شماره فاکتور
-            </th>
+           
             <th>
            ماشین
             </th><th>
@@ -44,9 +42,7 @@
         @foreach (var item in Model.Order)
         {
             <tr>
-                <td>
-                    @Html.DisplayFor(model => item.InvoiceNumber)
-                </td>
+              
             
                 <td>
                     @Html.DisplayFor(model => item.Vehicle.Name)

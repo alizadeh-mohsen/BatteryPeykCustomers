@@ -10,6 +10,7 @@
         <p>
             <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-square ms-2"></i>ثبت داغی</a>
             <a class="btn btn-primary m-1" asp-page="QuickMove"><i class="bi bi-arrow-left-right ms-2"></i>انتقال سریع بین شعب</a>
+            <a class="btn btn-primary m-1" asp-page="Reset"><i class="bi bi-arrow-left-right ms-2"></i>فروش داغی</a>
         </p>
     </div>
     <div class="col">
@@ -63,25 +64,6 @@
                 {
                     <tr>
                         <td>@item.Key</td>
-                        <td>@item.Value</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-
-        <h5>تعداد داغی بر اساس نوع باتری</h5>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>نوع باتری</th>
-                    <th>تعداد</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.BatteryCategoryTotals)
-                {
-                    <tr>
-                        <td>@Html.DisplayFor(model => item.Key)</td>
                         <td>@item.Value</td>
                     </tr>
                 }
