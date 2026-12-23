@@ -68,7 +68,25 @@
                 }
             </tbody>
         </table>
-      
+
+        <h5>تعداد داغی بر اساس نوع باتری</h5>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>نوع باتری</th>
+                    <th>تعداد</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.BatteryCategoryTotals)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(model => item.Key)</td>
+                        <td>@item.Value</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 </div>
 

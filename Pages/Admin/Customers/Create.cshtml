@@ -16,20 +16,11 @@
             <label asp-for="Customer.CustomerType" class="form-label"></label>
             <select asp-for="Customer.CustomerType"
                     asp-items="Html.GetEnumSelectList<CustomerType>()"
-                    class="form-select"
-                    hx-get="@Url.Page("Create", "NextNumber")"
-                    hx-trigger="change"
-                    hx-target="#customer-number"
-                    hx-swap="innerHTML"></select>
+                    ></select>
         </div>
 
       
-        <div class="mb-3">
-            <label asp-for="Customer.CustomerNumber" class="form-label"></label>
-            <div id="customer-number">
-                <partial name="_CustomerNumber" model="Model.Customer.CustomerNumber" />
-            </div>
-        </div>
+      
 
         <div class="mb-3">
             <label asp-for="Customer.Name" class="form-label"></label>

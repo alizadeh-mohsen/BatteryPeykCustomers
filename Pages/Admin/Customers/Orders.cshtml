@@ -8,12 +8,12 @@
 
 <div class="container">
     <div class="row">
-        <div class="col">
+        <div class="col">مشتری :
             @Html.DisplayFor(model => model.vm.Name)
 
         </div>
         <div class="col">
-            شماره اشتراک : @Html.DisplayFor(model => model.vm.CustomerNumber)
+            شماره موبایل : @Html.DisplayFor(model => model.vm.Phone)
 
         </div>
         <hr />
@@ -89,6 +89,17 @@
 
                         <label  class="mb-0">
                             مشتری گارانتی
+                        </label>
+                    </div>
+                    <div class="form-check mb-2 d-flex align-items-center gap-1">
+                        <input class="form-check-input m-0"
+                               style="width:22px;height:22px;"
+                               id="warranty"
+                               type="checkbox"
+                               asp-for="vm.IsDebt" />
+
+                        <label  class="mb-0">
+                            بدهکار میشود
                         </label>
                     </div>
 
@@ -192,8 +203,7 @@
                         <span asp-validation-for="vm.OrderQuantity" class="text-danger"></span>
                     </div>
                     <div class="form-group mb-2">
-                        مبلغ دریافتی
-                        <input id=price asp-for="vm.Amount" class="form-control" />
+سود                        <input id=price asp-for="vm.Amount" class="form-control" />
                         <span asp-validation-for="vm.Amount" class="text-danger"></span>
                     </div>
                     <div class="form-group mb-2" id="car">

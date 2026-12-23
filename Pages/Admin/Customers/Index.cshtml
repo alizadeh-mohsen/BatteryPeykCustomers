@@ -24,10 +24,6 @@
                 <label for="phone">تلفن</label>
             </div>
             <div class="form-floating">
-                <input type="text" class="form-control mb-1" asp-for="SearchCustomerNumberString" id="customerNumber" placeholder="CustomerNumber" />
-                <label for="customerNumber">شماره اشتراک</label>
-            </div>
-            <div class="form-floating">
                 <input type="text" class="form-control mb-1" asp-for="SearchCommentString" id="Desc" placeholder="توضیحات" />
                 <label for="Comments">توضیحات</label>
             </div>
@@ -45,7 +41,6 @@
                 <th class="text-center">
                     نام
                 </th>
-                <th class="text-center">شماره اشتراک</th>
 
                 <th class="text-center">تلفن</th>
                 <th></th>
@@ -59,9 +54,7 @@
                         <a class="text-info" asp-page="Details" asp-route-id="@item.Id" style="text-decoration:none"> @item.Name </a>
 
                     </td>
-                    <td class="text-center">
-                        @item.CustomerNumber
-                    </td>
+                   
                     <td class="text-center">
                         @item.Phone
                     </td>

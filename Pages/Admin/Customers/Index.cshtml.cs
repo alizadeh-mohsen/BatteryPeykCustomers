@@ -31,8 +31,6 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
             if (!string.IsNullOrEmpty(SearchNameString))
                 query = query.Where(c => c.Name.Contains(SearchNameString));
-            if (!string.IsNullOrEmpty(SearchCustomerNumberString))
-                query = query.Where(c => c.CustomerNumber.ToString().Contains(SearchCustomerNumberString));
             if (!string.IsNullOrEmpty(SearchPhoneString))
                 query = query.Where(c => c.Phone.Contains(SearchPhoneString));
             if (!string.IsNullOrEmpty(SearchCommentString))

@@ -59,7 +59,6 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 Phone = customer.Phone,
                 Name = customer.Name,
                 IsCompany = customer.CustomerType == CustomerType.Company,
-                CustomerNumber = customer.CustomerNumber
             };
 
             await PopulateData(vm.IsCompany);
@@ -97,6 +96,13 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
         {
             try
             {
+
+                var counterParty = await context.Counterparty.FirstOrDefaultAsync(c => c.Code == "vip-customer");
+                var reason =
+          vm.IsWarrantyCustomer ?
+              await context.Reason.FirstOrDefaultAsync(x => x.Code == "warranty")
+          : await context.Reason.FirstOrDefaultAsync(x => x.Code == "sale");
+
                 #region Validation
                 if (!ModelState.IsValid)
                 {
@@ -133,10 +139,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                 var lastOrder = await context.Order.OrderByDescending(x => x.Id).FirstOrDefaultAsync();
 
-                var reason =
-                vm.IsWarrantyCustomer ?
-                    await context.Reason.FirstOrDefaultAsync(x => x.Code == "Battery_Warranty")
-                : await context.Reason.FirstOrDefaultAsync(x => x.Code == "Battery_Sale");
+
 
                 #endregion
 
@@ -183,6 +186,24 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                 #endregion
 
+
+                #region AddDebt
+                if (vm.IsDebt)
+                {
+                    var debt = new Debt
+                    {
+                        Amount = vm.Amount,
+                        Battery = selectedBatteryBrand?.Title,
+                        CustomerId = CustomerId ?? 0,
+                        Description = "بابت خرید باتری",
+                        CounterpartyId = counterParty.Id,
+                        ReasonId = reason.Id
+
+                    };
+                    context.Debt.Add(debt);
+                }
+                #endregion
+
                 var MovementSale = new WarehouseMovement
                 {
                     SourceBranchId = vm.BranchId,
@@ -209,21 +230,22 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         .Where(b => b.BranchId == vm.BranchId && b.BatteryCategory == vm.UsedBatteryCategory)
                         .AsSingleQuery();
 
-                    var oldBattery = await oldBatteryQuery.FirstOrDefaultAsync();
+                    //var oldBattery = await oldBatteryQuery.FirstOrDefaultAsync();
 
-                    if (oldBattery == null)
+                    //if (oldBattery == null)
+                    //{
+
+                    var oldBattery = new OldBattery
                     {
-
-                        oldBattery = new OldBattery
-                        {
-                            Amperage = vm.UsedBatteryAmper,
-                            BatteryCategory = vm.UsedBatteryCategory ?? BatteryCategory.Unknown,
-                            BranchId = vm.BranchId
-                        };
-                        context.OldBattery.Add(oldBattery);
-                    }
-                    else
-                        oldBattery.Amperage += vm.UsedBatteryAmper;
+                        Amperage = vm.UsedBatteryAmper,
+                        BatteryCategory = vm.UsedBatteryCategory ?? BatteryCategory.Unknown,
+                        BranchId = vm.BranchId
+                    };
+                    //    context.OldBattery.Add(oldBattery);
+                    //}
+                    //else
+                    //    oldBattery.Amperage += vm.UsedBatteryAmper;
+                    context.OldBattery.Add(oldBattery);
 
                     var movementIn = new WarehouseMovement
                     {
@@ -385,7 +407,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 {
                     Warranty = b.Brand == null ? 0 : b.Brand.Warranty,
                     LifeExpectancy = b.Brand == null ? 0 : b.Brand.LifeExpectancy,
-                    Price = b.Price
+                    Price = b.Profit
 
                 })
                 .FirstOrDefaultAsync();

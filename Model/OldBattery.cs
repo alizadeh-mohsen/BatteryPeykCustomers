@@ -11,9 +11,7 @@ namespace BatteryPeykCustomers.Model
         public BatteryCategory BatteryCategory { get; set; }
         public int Amperage { get; set; }
         public int BranchId { get; set; }
-
         public Branch? Branch { get; set; }
-
         public DateTime? SellDate { get; set; }
 
 

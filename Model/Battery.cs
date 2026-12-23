@@ -15,7 +15,7 @@ namespace BatteryPeykCustomers.Model
 
         public string? Title { get; set; }
 
-        public int? Price { get; set; }
+        public int? Profit { get; set; }
 
         //public int Guaranty { get; set; }
         //public int LifeExpectancy { get; set; }

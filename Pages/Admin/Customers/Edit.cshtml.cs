@@ -1,7 +1,5 @@
 using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Helpers.Enums;
 using BatteryPeykCustomers.Model;
-using BatteryPeykCustomers.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -10,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace BatteryPeykCustomers.Pages.Admin.Customers
 {
 
-    public class EditModel(ApplicationDbContext context, CustomerNumberService numbers) : PageModel
+    public class EditModel(ApplicationDbContext context) : PageModel
     {
 
         [BindProperty]
@@ -65,11 +63,5 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             return context.Customer.Any(c => c.Id == id);
         }
 
-        public async Task<IActionResult> OnGetNextNumberAsync(
-           [FromQuery(Name = "Customer.CustomerType")] CustomerType customerType)
-        {
-            var next = await numbers.GetNextAsync(customerType);
-            return Partial("_CustomerNumber", next);
-        }
     }
 }

@@ -7,8 +7,6 @@ namespace BatteryPeykCustomers.Model
     {
         public int Id { get; set; }
 
-        public required int CustomerNumber { get; set; }
-
         [MaxLength(20)]
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public required string Phone { get; set; }

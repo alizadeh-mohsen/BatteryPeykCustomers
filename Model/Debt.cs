@@ -11,10 +11,10 @@ namespace BatteryPeykCustomers.Model
 
         public long? Amount { get; set; }
 
-        [Required(ErrorMessage = "این فیلد اجباری است")]
         public int CounterpartyId { get; set; }
 
-        [Required(ErrorMessage = "این فیلد اجباری است")]
+        public int CustomerId { get; set; }
+
         public int ReasonId { get; set; }
 
         //public DateTime? DueDate { get; set; }
@@ -24,6 +24,7 @@ namespace BatteryPeykCustomers.Model
         public Reason? Reason { get; set; }
 
         public Counterparty? Counterparty { get; set; }
+        public Customer? Customer { get; set; }
 
         public string? Battery { get; set; }
         public string? Description { get; set; }

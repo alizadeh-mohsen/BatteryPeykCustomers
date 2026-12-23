@@ -67,30 +67,29 @@ namespace BatteryPeykCustomers.Pages.Admin.OldBatteries
                 return Page();
             }
 
-            fromBranch.Amperage -= Movement.Amperage ?? 0;
+            fromBranch.BranchId = Movement.DestinationBranchId ?? 0;
             _context.Attach(fromBranch).State = EntityState.Modified;
 
 
-
-            var toBranch = await _context.OldBattery
-              .Where(b => b.BranchId == Movement.DestinationBranchId &&
-              b.BatteryCategory == fromBranch.BatteryCategory)
-              .FirstOrDefaultAsync();
-            if (toBranch == null)
-            {
-                toBranch = new OldBattery
-                {
-                    BranchId = Movement.DestinationBranchId ?? 1,
-                    Amperage = Movement.Amperage ?? 0,
-                    BatteryCategory = fromBranch.BatteryCategory,
-                };
-                _context.OldBattery.Add(toBranch);
-            }
-            else
-            {
-                toBranch.Amperage += Movement.Amperage ?? 0;
-                _context.Attach(toBranch).State = EntityState.Modified;
-            }
+            //var toBranch = await _context.OldBattery
+            //  .Where(b => b.BranchId == Movement.DestinationBranchId &&
+            //  b.BatteryCategory == fromBranch.BatteryCategory)
+            //  .FirstOrDefaultAsync();
+            //if (toBranch == null)
+            //{
+            //    toBranch = new OldBattery
+            //    {
+            //        BranchId = Movement.DestinationBranchId ?? 1,
+            //        Amperage = Movement.Amperage ?? 0,
+            //        BatteryCategory = fromBranch.BatteryCategory,
+            //    };
+            //    _context.OldBattery.Add(toBranch);
+            //}
+            //else
+            //{
+            //    toBranch.Amperage += Movement.Amperage ?? 0;
+            //    _context.Attach(toBranch).State = EntityState.Modified;
+            //}
 
             try
             {

@@ -22,7 +22,9 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
 
     public IList<OldBattery> OldBattery { get; set; } = default!;
     public Dictionary<string, int> BranchAmperageTotals { get; private set; } = [];
+    public Dictionary<BatteryCategory, int> BatteryCategoryTotals { get; private set; } = [];
     public int TotalAmperage { get; private set; }
+    public int TotalCount { get; private set; }
 
     public async Task<IActionResult> OnPostSetMissingSellDatesAsync()
     {
@@ -59,6 +61,15 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
             .Where(b => b.SellDate == null).GroupBy(battery => battery.Branch!.Name)
             .Select(group => new { BranchName = group.Key, TotalAmperage = group.Sum(battery => battery.Amperage) })
             .ToDictionaryAsync(group => group.BranchName, group => group.TotalAmperage);
+
+
+        var batteryCategoryCounts = await amperageTotalsQuery
+            .GroupBy(battery => battery.BatteryCategory)
+            .Select(group => new { BatteryCategory = group.Key, TotalCount = group.Count() })
+            .ToDictionaryAsync(group => group.BatteryCategory, group => group.TotalCount);
+
+        BatteryCategoryTotals = Enum.GetValues<BatteryCategory>()
+            .ToDictionary(category => category, category => batteryCategoryCounts.GetValueOrDefault(category));
 
 
         var query = context.OldBattery.AsNoTracking()

@@ -36,13 +36,13 @@ namespace BatteryPeykCustomers.Model.ViewModel
         public bool IsCompany { get; set; }
         public int UsedBatteryAmper { get; set; }
         public int BranchId { get; set; }
-        public int CustomerNumber { get; set; }
 
         public BatteryCategory? UsedBatteryCategory { get; set; }
 
         public int BankAccountId { get; set; }
         public bool HasDelivery { get; set; }
         public bool IsWarrantyCustomer { get; set; }
+        public bool IsDebt { get; set; }
         public int? DeliveryStaffId { get; set; }
         public bool Overtime { get; set; } = false;
         public int BatteryQuantity { get; set; }

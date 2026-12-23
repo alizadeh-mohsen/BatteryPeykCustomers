@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using BatteryPeykCustomers.Data;
 using BatteryPeykCustomers.Helpers.Enums;
 using BatteryPeykCustomers.Model;
@@ -6,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace BatteryPeykCustomers.Pages.Admin.OldBatteries;
 
@@ -127,24 +127,24 @@ public class QuickMoveModel(ApplicationDbContext context) : PageModel
         foreach (var item in selectedItems)
         {
             var fromBranch = sourceStock[item.OldBatteryId];
-            fromBranch.Amperage -= item.AmperageToMove;
+            fromBranch.BranchId = DestinationBranchId ?? 0;
 
-            if (destinationStock.TryGetValue(item.BatteryCategory, out var toBranch))
-            {
-                toBranch.Amperage = checked(toBranch.Amperage + item.AmperageToMove);
-                toBranch.SellDate = null;
-            }
-            else
-            {
-                toBranch = new OldBattery
-                {
-                    BranchId = DestinationBranchId!.Value,
-                    BatteryCategory = item.BatteryCategory,
-                    Amperage = item.AmperageToMove
-                };
-                context.OldBattery.Add(toBranch);
-                destinationStock.Add(item.BatteryCategory, toBranch);
-            }
+            //if (destinationStock.TryGetValue(item.BatteryCategory, out var toBranch))
+            //{
+            //    toBranch.Amperage = checked(toBranch.Amperage + item.AmperageToMove);
+            //    toBranch.SellDate = null;
+            //}
+            //else
+            //{
+            //    toBranch = new OldBattery
+            //    {
+            //        BranchId = DestinationBranchId!.Value,
+            //        BatteryCategory = item.BatteryCategory,
+            //        Amperage = item.AmperageToMove
+            //    };
+            //    context.OldBattery.Add(toBranch);
+            //    destinationStock.Add(item.BatteryCategory, toBranch);
+            //}
 
             context.WarehouseMovement.Add(new WarehouseMovement
             {
@@ -159,7 +159,7 @@ public class QuickMoveModel(ApplicationDbContext context) : PageModel
                 Destination = MovementSourceOrDestination.Branch,
                 MovementReason = MovementReason.Value,
                 BatteryType = BatteryType.Old,
-                Battery = item.BatteryCategory.ToString(),
+                Battery = item.BatteryCategory.GetDisplayName(),
                 Description = "انتقال سریع داغی بین شعب"
             });
         }

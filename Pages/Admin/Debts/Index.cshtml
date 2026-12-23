@@ -39,24 +39,28 @@
         <tr>
             <th>
                 <a asp-page="./index" asp-route-sortOrder="@ViewData["DateSort"]" class="text-info">
-                 تاریخ
+                    تاریخ
                 </a>
             </th>
-             <th>
+            <th>
                 طرف حساب
-                </th>
-                <th>
+            </th>
+            <th>
+                مشتری
+            </th>
+            <th>
                 بابت
-                </th>
+            </th>
             <th>
                 <a asp-page="./index" asp-route-sortOrder="@ViewData["AmountSort"]" class="text-info">
 
-                مبلغ
+                    مبلغ
                 </a>
             </th>
             <th>
                 باتری
-            </th> <th>
+            </th>
+            <th>
                 توضیحات
             </th>@*  <th>
                 تاریخ سررسید
@@ -76,11 +80,17 @@
                 <td>
                     @item.Date.ToShortDateString()
                 </td>
+                
                 <td>
-                @Html.DisplayFor(modelItem => item.Counterparty.Name)
+                    @Html.DisplayFor(modelItem => item.Counterparty.Name)
                 </td>
                 <td>
-                @Html.DisplayFor(modelItem => item.Reason.Title)
+                    <a href="@Url.Page("/Admin/OrderDetails/Index", new { customerId = item.CustomerId })">
+                        @Html.DisplayFor(modelItem => item.Customer.Name)
+                    </a>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Reason.Title)
                 </td>
                 <td>
                     @item.Amount?.ToString("N0")

@@ -9,5 +9,6 @@ namespace BatteryPeykCustomers.Model
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public required string Name { get; set; }
+        public string Code { get; set; }
     }
 }
