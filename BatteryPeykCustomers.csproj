@@ -8,24 +8,28 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Pages\Admin\BankAccounts\**" />
     <Compile Remove="Pages\Admin\Cars\**" />
     <Compile Remove="Pages\Admin\Counterparties\**" />
     <Compile Remove="Pages\Admin\Expenses\**" />
     <Compile Remove="Pages\Admin\Reasons\**" />
     <Compile Remove="Pages\Admin\Transactions\**" />
     <Compile Remove="Pages\Admin\Useds\**" />
+    <Content Remove="Pages\Admin\BankAccounts\**" />
     <Content Remove="Pages\Admin\Cars\**" />
     <Content Remove="Pages\Admin\Counterparties\**" />
     <Content Remove="Pages\Admin\Expenses\**" />
     <Content Remove="Pages\Admin\Reasons\**" />
     <Content Remove="Pages\Admin\Transactions\**" />
     <Content Remove="Pages\Admin\Useds\**" />
+    <EmbeddedResource Remove="Pages\Admin\BankAccounts\**" />
     <EmbeddedResource Remove="Pages\Admin\Cars\**" />
     <EmbeddedResource Remove="Pages\Admin\Counterparties\**" />
     <EmbeddedResource Remove="Pages\Admin\Expenses\**" />
     <EmbeddedResource Remove="Pages\Admin\Reasons\**" />
     <EmbeddedResource Remove="Pages\Admin\Transactions\**" />
     <EmbeddedResource Remove="Pages\Admin\Useds\**" />
+    <None Remove="Pages\Admin\BankAccounts\**" />
     <None Remove="Pages\Admin\Cars\**" />
     <None Remove="Pages\Admin\Counterparties\**" />
     <None Remove="Pages\Admin\Expenses\**" />
@@ -35,6 +39,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Model\BankAccount.cs" />
     <Compile Remove="Model\Counterparty.cs" />
     <Compile Remove="Model\Expense.cs" />
     <Compile Remove="Model\Reason.cs" />

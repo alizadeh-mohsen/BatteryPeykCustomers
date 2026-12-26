@@ -81,7 +81,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Profits
             var branches = await _context.Branch.OrderBy(b => b.Name).ToListAsync();
             //var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
             //var reasons = await _context.Reason.OrderBy(r => r.Title).ToListAsync();
-            var bankAccounts = await _context.BankAccount.OrderBy(b => b.Name).ToListAsync();
+            //var bankAccounts = await _context.BankAccount.OrderBy(b => b.Name).ToListAsync();
 
             ViewData["BranchId"] = new SelectList(branches, "Id", "Name", Profit?.BranchId);
             //ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Name", Profit?.CounterpartyId);

@@ -32,7 +32,6 @@ namespace BatteryPeykCustomers.Model.ViewModel
 
         public BatteryCategory? OldBatteryCategory { get; set; }
 
-        public int BankAccountId { get; set; }
         public bool HasDelivery { get; set; }
         public bool IsWarrantyCustomer { get; set; }
         public bool IsDebt { get; set; }

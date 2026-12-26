@@ -1,8 +1,79 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "میانبرها";
 }
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <section class="container py-3" aria-labelledby="shortcut-heading">
+        <div class="text-center mb-4">
+            <h1 id="shortcut-heading" class="h3 fw-bold">دسترسی سریع</h1>
+            <p class="text-muted mb-0">برای ورود به بخش موردنظر، یکی از میانبرها را انتخاب کنید.</p>
+        </div>
+
+        <h2 class="h5 fw-bold mb-3">مشتریان و عملیات</h2>
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3 mb-4">
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Customers/Index"><span class="card-body text-center py-4"><i class="bi bi-people fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">مشتریان</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Customers/Expire"><span class="card-body text-center py-4"><i class="bi bi-arrow-repeat fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">تعویضی‌ها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Deliveries/Index"><span class="card-body text-center py-4"><i class="bi bi-bicycle fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">مدیریت پیک‌ها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Cars/Index"><span class="card-body text-center py-4"><i class="bi bi-car-front fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">خودروهای مشتریان</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/OrderDetails/Index"><span class="card-body text-center py-4"><i class="bi bi-receipt fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">جزئیات سفارش</span></span></a></div>
+        </div>
+
+        <h2 class="h5 fw-bold mb-3">انبار و باتری</h2>
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3 mb-4">
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/WarehouseMovements/Index"><span class="card-body text-center py-4"><i class="bi bi-boxes fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">مدیریت انبار</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/NewBatteries/Index"><span class="card-body text-center py-4"><i class="bi bi-battery-charging fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">باتری‌های نو</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/UsedBatteries/Index"><span class="card-body text-center py-4"><i class="bi bi-battery-half fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">باتری‌های برق‌دار</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/OldBatteries/Index"><span class="card-body text-center py-4"><i class="bi bi-recycle fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">باتری‌های داغی</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/WarrantyBatteries/Index"><span class="card-body text-center py-4"><i class="bi bi-shield-check fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">باتری‌های گارانتی</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Batteries/Index"><span class="card-body text-center py-4"><i class="bi bi-battery fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">باتری‌ها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Useds/Index"><span class="card-body text-center py-4"><i class="bi bi-box-seam fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">داغی‌ها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Guaranties/Index"><span class="card-body text-center py-4"><i class="bi bi-patch-check fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">گارانتی‌ها</span></span></a></div>
+        </div>
+
+        <h2 class="h5 fw-bold mb-3">امور مالی</h2>
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3 mb-4">
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Profits/Index"><span class="card-body text-center py-4"><i class="bi bi-graph-up-arrow fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">مدیریت سود</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Expenses/Index"><span class="card-body text-center py-4"><i class="bi bi-wallet2 fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">هزینه‌ها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Debts/Index"><span class="card-body text-center py-4"><i class="bi bi-person-exclamation fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">بدهکاران</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Credits/Index"><span class="card-body text-center py-4"><i class="bi bi-credit-card fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">اعتبار خرید</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Transactions/Index"><span class="card-body text-center py-4"><i class="bi bi-arrow-left-right fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">تراکنش‌ها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/BankAccounts/Index"><span class="card-body text-center py-4"><i class="bi bi-bank fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">حساب‌های بانکی</span></span></a></div>
+        </div>
+
+        <h2 class="h5 fw-bold mb-3">اطلاعات پایه و ابزارها</h2>
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3 mb-4">
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Branches/Index"><span class="card-body text-center py-4"><i class="bi bi-geo-alt fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">شعب</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Ampers/Index"><span class="card-body text-center py-4"><i class="bi bi-lightning-charge fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">آمپرها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Brands/Index"><span class="card-body text-center py-4"><i class="bi bi-tag fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">برندهای باتری</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Vehicles/Index"><span class="card-body text-center py-4"><i class="bi bi-truck fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">ماشین‌ها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Reasons/Index"><span class="card-body text-center py-4"><i class="bi bi-list-check fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">بابت‌ها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Staffs/Index"><span class="card-body text-center py-4"><i class="bi bi-person-badge fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">پرسنل</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Counterparties/Index"><span class="card-body text-center py-4"><i class="bi bi-person-lines-fill fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">طرف‌حساب‌ها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Sms/Index"><span class="card-body text-center py-4"><i class="bi bi-chat-dots fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">تست پیامک</span></span></a></div>
+        </div>
+
+        <h2 class="h5 fw-bold mb-3">گزارش‌ها</h2>
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3 mb-4">
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Report/Index"><span class="card-body text-center py-4"><i class="bi bi-graph-up fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">گزارش سود</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Report/Sales"><span class="card-body text-center py-4"><i class="bi bi-bar-chart-line fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">گزارش فروش</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Report/DailyTotals"><span class="card-body text-center py-4"><i class="bi bi-calendar-check fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">گزارش فروش روزانه</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Report/Used"><span class="card-body text-center py-4"><i class="bi bi-recycle fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">گزارش داغی‌ها</span></span></a></div>
+            <div class="col"><a class="card h-100 border-0 shadow-sm text-decoration-none text-body" asp-page="/Admin/Report/Batteries"><span class="card-body text-center py-4"><i class="bi bi-boxes fs-1 text-primary" aria-hidden="true"></i><span class="d-block mt-2 fw-semibold">گزارش انبار</span></span></a></div>
+        </div>
+    </section>
+}
+else
+{
+    <section class="container py-5 text-center" dir="rtl">
+        <h1 class="h3 fw-bold">به پنل مشتریان باتری پیک خوش آمدید</h1>
+        <p class="text-muted">برای مشاهده میانبرها وارد حساب کاربری خود شوید.</p>
+        <a class="btn btn-primary btn-lg" asp-area="Identity" asp-page="/Account/Login">ورود</a>
+    </section>
+}
+
 @*
 <div class="text-center">
     <h5 style="direction:rtl">

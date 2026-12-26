@@ -75,7 +75,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             //var ampersQuery = context.Amper.OrderBy(c => c.Amperage) as IQueryable<Amper>;
             var branchesQuery = context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
             var staffQuery = context.Employee.Where(c => c.EmployeeType == EmployeeType.Delivery).OrderBy(c => c.Name) as IQueryable<Employee>;
-            var bankAccountsQuery = context.BankAccount.OrderByDescending(c => c.IsDefault == true) as IQueryable<BankAccount>;
+            //var bankAccountsQuery = context.BankAccount.OrderByDescending(c => c.IsDefault == true) as IQueryable<BankAccount>;
 
 
             var batteryBrands = await batteryBrandsQuery.ToListAsync();
@@ -89,7 +89,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             //var ampers = await ampersQuery.ToListAsync();
             var branches = await branchesQuery.ToListAsync();
             var staff = await staffQuery.ToListAsync();
-            var bankAccounts = await bankAccountsQuery.ToListAsync();
+            //var bankAccounts = await bankAccountsQuery.ToListAsync();
 
 
             ViewData["Batteries"] = new SelectList(batteryBrands, "Id", "Title");
@@ -97,7 +97,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             //ViewData["Ampers"] = new SelectList(ampers, "Id", "Title");
             ViewData["Branches"] = new SelectList(branches, "Id", "Name");
             ViewData["Staff"] = new SelectList(staff, "Id", "Name");
-            ViewData["BankAccounts"] = new SelectList(bankAccounts, "Id", "Name");
+            //ViewData["BankAccounts"] = new SelectList(bankAccounts, "Id", "Name");
 
         }
 
@@ -144,7 +144,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 var selectedVehicle = await context.Vehicle.FindAsync(vm.VehicleId);
                 var selectedBranches = await context.Branch.FindAsync(vm.BranchId);
                 var selectedStaff = await context.Employee.FindAsync(vm.DeliveryStaffId);
-                var selectedBankAccount = await context.BankAccount.FindAsync(vm.BankAccountId);
+                //var selectedBankAccount = await context.BankAccount.FindAsync(vm.BankAccountId);
 
                 var lastOrder = await context.Order.OrderByDescending(x => x.Id).FirstOrDefaultAsync();
 

@@ -11,7 +11,7 @@ namespace BatteryPeykCustomers.Data
         {
         }
         public DbSet<Amper> Amper { get; set; }
-        public DbSet<BankAccount> BankAccount { get; set; }
+        //public DbSet<BankAccount> BankAccount { get; set; }
         public DbSet<Battery> Battery { get; set; }
         public DbSet<Brand> Brand { get; set; }
         public DbSet<Branch> Branch { get; set; }
@@ -75,9 +75,9 @@ namespace BatteryPeykCustomers.Data
                     })
                     .IsUnique();
 
-            builder.Entity<BankAccount>()
-                    .HasIndex(x => x.AccountNumber)
-                    .IsUnique();
+            //builder.Entity<BankAccount>()
+            //        .HasIndex(x => x.AccountNumber)
+            //        .IsUnique();
 
             //builder.Entity<Branch>()
             //        .HasIndex(x => x.Code)

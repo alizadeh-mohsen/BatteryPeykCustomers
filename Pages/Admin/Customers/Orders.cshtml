@@ -8,7 +8,8 @@
 
 <div class="container">
     <div class="row">
-        <div class="col">مشتری :
+        <div class="col">
+            مشتری :
             @Html.DisplayFor(model => model.vm.Name)
 
         </div>
@@ -25,8 +26,8 @@
                    
                     <div class="form-group mb-2" id="car">
                         شعبه
-                        <select asp-for="vm.BranchId" class="form-select" 
-                        asp-items="ViewBag.Branches" id="branchSelect"
+                        <select asp-for="vm.BranchId" class="form-select"
+                                asp-items="ViewBag.Branches" id="branchSelect"
                                 hx-get="@Url.Page("Orders", "BatteryQuantity")"
                                 hx-include="#battery"
                                 hx-trigger="change"
@@ -71,7 +72,6 @@
                         <input class="form-check-input m-0"
                                style="width:22px;height:22px;"
                                id="hasUsed"
-                               
                                type="checkbox"
                                asp-for="vm.HasOld" />
 
@@ -87,7 +87,7 @@
                                type="checkbox"
                                asp-for="vm.IsWarrantyCustomer" />
 
-                        <label  class="mb-0">
+                        <label class="mb-0">
                             مشتری گارانتی
                         </label>
                     </div>
@@ -98,7 +98,7 @@
                                type="checkbox"
                                asp-for="vm.IsDebt" />
 
-                        <label  class="mb-0">
+                        <label class="mb-0">
                             بدهکار شود
                         </label>
                     </div>
@@ -198,7 +198,7 @@
                         <span asp-validation-for="vm.LifeExpectancy" class="text-danger"></span>
                     </div>
                     <div class="form-group mb-2">
-                         تعداد باتری
+                        تعداد باتری
                         <input id="orderQuantity" asp-for="vm.OrderQuantity" class="form-control"
                                hx-get="@Url.Page("Orders", "OrderAmount")"
                                hx-include="#unitAmount"
@@ -211,15 +211,6 @@
                         سود <input id="price" asp-for="vm.Amount" class="form-control" />
                         <span asp-validation-for="vm.Amount" class="text-danger"></span>
                     </div>
-                    <div class="form-group mb-2" id="car">
-                        واریز به حساب
-                        <select asp-for="vm.BankAccountId" class="form-select" asp-items="ViewBag.bankAccounts" id="accountSelect">
-                            @* <option value=""></option> *@
-                        </select>
-                        <span asp-validation-for="vm.BankAccountId" class="text-danger"></span>
-
-                    </div>
-                  
                     
 
                     <div class="form-group mb-2 daghi">
