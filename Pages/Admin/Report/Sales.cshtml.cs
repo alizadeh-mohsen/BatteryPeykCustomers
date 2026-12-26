@@ -8,7 +8,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Report
 {
     public class SalesModel : PageModel
     {
-        public IList<Sale> Cars { get; set; } = default!;
+        public IList<Order> Cars { get; set; } = default!;
         public long TotalBatteries { get; set; }
 
         [BindProperty(SupportsGet = true)]
@@ -33,7 +33,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Report
             TimeSpan ts = new TimeSpan(11, 59, 59);
             To = To.Value.Date + ts;
 
-            var carsQuery = _context.Sale.Include(c => c.Customer)
+            var carsQuery = _context.Order.Include(c => c.Customer)
                 .Where(c => c.PurchaseDate >= From && c.PurchaseDate <= To)
                 .AsQueryable();
             Cars = await carsQuery.ToListAsync();

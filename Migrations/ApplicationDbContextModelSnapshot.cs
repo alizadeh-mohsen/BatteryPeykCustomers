@@ -77,6 +77,9 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("AlertQuantity")
+                        .HasColumnType("int");
+
                     b.Property<int>("AmperId")
                         .HasColumnType("int");
 
@@ -339,9 +342,6 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("AlertQuantity")
-                        .HasColumnType("int");
-
                     b.Property<int>("BatteryId")
                         .HasColumnType("int");
 
@@ -376,6 +376,9 @@ namespace BatteryPeykCustomers.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("BranchId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("SellDate")

@@ -76,7 +76,7 @@ public class EditModel : PageModel
         Profit.Branch = branch!;
         Profit.Counterparty = counterparty!;
         Profit.Reason = reason!;
-        Profit.TransactionType = Helpers.Enums.TransactionType.Withdrawal;
+        Profit.TransactionType = Helpers.Enums.TransactionType.Withdraw;
         _context.Attach(Profit).State = EntityState.Modified;
 
         try

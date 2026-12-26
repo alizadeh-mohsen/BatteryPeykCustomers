@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using BatteryPeykCustomers.Model;
 using BatteryPeykCustomers.Data;
@@ -31,6 +32,7 @@ public class EditModel : PageModel
             return NotFound();
         }
         OldBattery = oldbattery;
+        await PopulateBranchesAsync();
         return Page();
     }
 
@@ -40,6 +42,7 @@ public class EditModel : PageModel
     {
         if (!ModelState.IsValid)
         {
+            await PopulateBranchesAsync();
             return Page();
         }
 
@@ -62,6 +65,12 @@ public class EditModel : PageModel
         }
 
         return RedirectToPage("./Index");
+    }
+
+    private async Task PopulateBranchesAsync()
+    {
+        var branches = await _context.Branch.OrderBy(branch => branch.Name).ToListAsync();
+        ViewData["Branches"] = new SelectList(branches, "Id", "Name", OldBattery.BranchId);
     }
 
     private bool OldBatteryExists(int id)

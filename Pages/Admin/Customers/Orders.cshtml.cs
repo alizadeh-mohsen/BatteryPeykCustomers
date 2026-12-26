@@ -238,7 +238,8 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     {
                         Amperage = vm.UsedBatteryAmper,
                         BatteryCategory = vm.UsedBatteryCategory ?? BatteryCategory.Unknown,
-                        BranchId = vm.BranchId
+                        BranchId = vm.BranchId,
+                        Quantity = vm.BatteryQuantity
                     };
                     //    context.OldBattery.Add(oldBattery);
                     //}

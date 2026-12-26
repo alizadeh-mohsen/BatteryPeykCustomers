@@ -8,6 +8,6 @@ namespace BatteryPeykCustomers.Helpers.Enums
         [Display(Name = "واریز")]
         Deposit = 1,
         [Display(Name = "برداشت")]
-        Withdrawal = 2
+        Withdraw = 2
     }
 }

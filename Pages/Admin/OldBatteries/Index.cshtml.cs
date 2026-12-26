@@ -21,7 +21,7 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
 
 
     public IList<OldBattery> OldBattery { get; set; } = default!;
-    public Dictionary<string, int> BranchAmperageTotals { get; private set; } = [];
+    public IList<BranchAmperageTotal> BranchAmperageTotals { get; private set; } = [];
     public int TotalAmperage { get; private set; }
     public int TotalCount { get; private set; }
 
@@ -57,9 +57,12 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
         }
 
         BranchAmperageTotals = await amperageTotalsQuery
-            .Where(b => b.SellDate == null).GroupBy(battery => battery.Branch!.Name)
-            .Select(group => new { BranchName = group.Key, TotalAmperage = group.Sum(battery => battery.Amperage) })
-            .ToDictionaryAsync(group => group.BranchName, group => group.TotalAmperage);
+            .GroupBy(battery => battery.Branch!.Name)
+            .Select(group => new BranchAmperageTotal(
+                group.Key,
+                group.Sum(battery => battery.Amperage),
+                group.Sum(battery => battery.Quantity)))
+            .ToListAsync();
 
 
         var query = context.OldBattery.AsNoTracking()
@@ -70,6 +73,7 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
 
 
         TotalAmperage = query.Sum(c => c.Amperage);
+        TotalCount = query.Sum(c => c.Quantity);
 
         if (SearchBranchId.HasValue)
         {
@@ -84,3 +88,5 @@ public class IndexModel(ApplicationDbContext context, IPaginationService<OldBatt
         OldBattery = await paginationService.GetPaginatedResult(query, CurrentPage, PageSize);
     }
 }
+
+public sealed record BranchAmperageTotal(string BranchName, int TotalAmperage, int TotalQuantity);

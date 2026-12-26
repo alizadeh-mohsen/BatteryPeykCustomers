@@ -14,7 +14,7 @@ namespace BatteryPeykCustomers.Model
         public Branch? Branch { get; set; }
         public DateTime? SellDate { get; set; }
 
-
-
+        [Range(1, int.MaxValue, ErrorMessage = "تعداد باید حداقل 1 باشد.")]
+        public int Quantity { get; set; }
     }
 }

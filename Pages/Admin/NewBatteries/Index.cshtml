@@ -29,7 +29,7 @@
     </div>
     <div class="col">
         <div class="mb-2">
-            موجودی کل انبار:
+            تعداد باتری:
             <span>@Model.Total</span>
         </div>
         <a class="btn btn-primary ms-2" asp-page="ExportPdf">
@@ -98,13 +98,13 @@
                 </td>
                 
                 <td class="text-center">
-                    <span class="@(item.Quantity <= item.AlertQuantity ? "text-danger" : "text-success")">
+                    <span class="@(item.Quantity <= item.Battery.AlertQuantity ? "text-danger" : "text-success")">
                         @Html.DisplayFor(modelItem => item.Quantity)
                     </span>
                 </td>
-              
+
                 <td class="text-center">
-                    @Html.DisplayFor(modelItem => item.AlertQuantity)
+                    @Html.DisplayFor(modelItem => item.Battery.AlertQuantity)
                 </td>
                 <td class="text-center">
 

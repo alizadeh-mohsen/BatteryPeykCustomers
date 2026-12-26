@@ -1,4 +1,5 @@
 using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Helpers.Enums;
 using BatteryPeykCustomers.Model.ViewModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -35,25 +36,27 @@ namespace BatteryPeykCustomers.Pages.Admin.Report
 
             //var from = GetGregorianDate(From.Value);
             //var to = GetGregorianDate(To.Value);
-            TimeSpan ts = new TimeSpan(11, 59, 59);
-            To = To.Value.Date + ts;
+            //TimeSpan ts = new TimeSpan(11, 59, 59);
+            //To = To.Value.Date + ts;
 
-            var batteriesSold = await _context.Sale
-                .Where(c => c.PurchaseDate >= From && c.PurchaseDate <= To)
+            var batteriesSold = await _context.Order
+                .Where(c => c.PurchaseDate >= From && c.PurchaseDate.AddDays(1) <= To)
                 .CountAsync();
 
-            var profit = await _context.Profit
-                .Where(c => c.Date >= From && c.Date <= To).ToListAsync();
+            var profit = await _context.Transaction
+                .Where(c => c.TransactionType == TransactionType.Deposit && c.Date >= From && c.Date <= To).ToListAsync();
 
-            var profitSum = 0;
+            long profitSum = 0;
             foreach (var itemP in profit)
                 profitSum += itemP.Amount;
 
-            var loss = await _context.Expense
-                .Where(c => c.Date >= From && c.Date <= To).ToListAsync();
-            var lossSum = 0;
+            var loss = await _context.Transaction
+                .Where(c => c.TransactionType == TransactionType.Withdraw && c.Date >= From && c.Date <= To).ToListAsync();
+
+            long lossSum = 0;
             foreach (var itemL in loss)
                 lossSum += itemL.Amount;
+
             vm = new LossAndProfitViewModel
             {
 

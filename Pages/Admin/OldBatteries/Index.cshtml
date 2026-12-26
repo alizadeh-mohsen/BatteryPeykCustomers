@@ -15,8 +15,12 @@
     </div>
     <div class="col">
         <p>
-            مجموع داغی
+            مجموع آمپراژ:
             @Model.TotalAmperage
+        </p>
+        <p>
+            تعداد داغی:
+            @Model.TotalCount
         </p>
 
         <form method="post" asp-page-handler="SetMissingSellDates" onsubmit="return confirm('داغی ها رو میخوای ریست کنی؟ مطمینی؟ اشتباهی ریست نکنی برینی به حساب کتابا');">
@@ -56,15 +60,17 @@
             <thead>
                 <tr>
                     <th>شعبه</th>
-                    <th>مجموع آمپراژ</th>
+                    <th>مجموع آمپر</th>
+                    <th>مجموع تعداد</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var item in Model.BranchAmperageTotals)
                 {
                     <tr>
-                        <td>@item.Key</td>
-                        <td>@item.Value</td>
+                        <td>@item.BranchName</td>
+                        <td>@item.TotalAmperage</td>
+                        <td>@item.TotalQuantity</td>
                     </tr>
                 }
             </tbody>
@@ -84,13 +90,11 @@
                 نوع باتری
             </th>
             <th>
-                مجموع آمپراژ
+              آمپر
             </th>
           
-            @* <th>
-                @Html.DisplayNameFor(model => model.OldBattery[0].Quantity)
-            </th> *@
-            <th></th>
+            
+            <th>تعداد</th>
         </tr>
     </thead>
     <tbody>
@@ -106,9 +110,9 @@
                 <td>
                     @Html.DisplayFor(model => item.Amperage)
                 </td>
-                @* <td>
+                <td>
                 @Html.DisplayFor(model => item.Quantity)
-            </td> *@
+            </td>
                 <td>
                     <a asp-page="./Move" asp-route-id="@item.Id" style="text-decoration:none" class="text-warning"> <i class="bi bi-box-arrow-up-right ms-2" style="font-size:1.5rem"></i> </a>
                     
@@ -116,8 +120,6 @@
                     <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none" class="text-success"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a> |
                     <a asp-page="./Delete" asp-route-id="@item.Id" style="text-decoration:none" class="text-danger"><i class="bi bi-trash-fill ms-2" style="font-size:1.5rem"></i> </a> |
                     <a asp-page="./Details" asp-route-id="@item.Id" style="text-decoration:none" class="text-info"><i class="bi bi-file-earmark-text-fill" style="font-size:1.5rem"></i></a>
-
-                    
                 </td>
             </tr>
         }

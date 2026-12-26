@@ -4,7 +4,6 @@ namespace BatteryPeykCustomers.Model
 {
     public class Profit
     {
-        [Key]
         public int Id { get; set; }
 
         public DateTime Date { get; set; } = DateTime.Now;
@@ -18,9 +17,9 @@ namespace BatteryPeykCustomers.Model
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public int ReasonId { get; set; }
 
-        public Reason Reason { get; set; } 
+        public Reason Reason { get; set; }
 
-        public Counterparty Counterparty { get; set; } 
+        public Counterparty Counterparty { get; set; }
 
         public string? Description { get; set; }
 

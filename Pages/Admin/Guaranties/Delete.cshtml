@@ -19,18 +19,18 @@
                     <option value="battery">باتری معادل</option>
                     <option value="cash">نقدی</option>
                 </select>
-                <span asp-validation-for="Guarranty.AmperId" class="text-danger"></span>
+                <span asp-validation-for="Guarranty.Battery.AmperId" class="text-danger"></span>
             </div>
             <div id="battery" style="display:none">
                 <div class="form-group mb-2">
                     آمپر
-                    <select asp-for="Guarranty.AmperId" class="form-select" asp-items="ViewBag.AmperId"></select>
-                    <span asp-validation-for="Guarranty.AmperId" class="text-danger"></span>
+                    <select asp-for="Guarranty.Battery.AmperId" class="form-select" asp-items="ViewBag.AmperId"></select>
+                    <span asp-validation-for="Guarranty.Battery.AmperId" class="text-danger"></span>
                 </div>
                 <div class="form-group">
                     باتری
-                    <select asp-for="Guarranty.CompanyId" class="form-select" asp-items="ViewBag.CompanyId"></select>
-                    <span asp-validation-for="Guarranty.CompanyId" class="text-danger"></span>
+                    <select asp-for="Guarranty.Battery.BrandId" class="form-select" asp-items="ViewBag.CompanyId"></select>
+                    <span asp-validation-for="Guarranty.Battery.BrandId" class="text-danger"></span>
                 </div>
             </div><div id="cash" style="display:none">
                 <div class="form-group mb-2">

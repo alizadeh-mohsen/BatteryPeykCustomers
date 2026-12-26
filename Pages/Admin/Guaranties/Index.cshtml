@@ -38,10 +38,10 @@
                         @item.Date.ToShortDateString()
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.Amper.Title)
+                    @Html.DisplayFor(modelItem => item.Battery.Amper.Title)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.Company.Title)
+                    @Html.DisplayFor(modelItem => item.Battery.Brand.Title)
                     </td>
                     <td class="text-center">
                     <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a> 

@@ -38,14 +38,14 @@
                 <input asp-for="OldBattery.Amperage" class="form-control" />
                 <span asp-validation-for="OldBattery.Amperage" class="text-danger"></span>
             </div>
-          
-            
-          @*   <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="OldBattery.Quantity" class="control-label"></label>
-                <input asp-for="OldBattery.Quantity" class="form-control" aria-required="true"/>
-                <span asp-validation-for="OldBattery.Quantity" class="text-danger"></span>
-            </div> *@
+
+
+          <div class="form-group">
+              <span class="text-danger">*</span>
+              <label asp-for="OldBattery.Quantity" class="control-label">تعداد</label>
+              <input asp-for="OldBattery.Quantity" class="form-control" aria-required="true" min="1" />
+              <span asp-validation-for="OldBattery.Quantity" class="text-danger"></span>
+          </div>
             <div class="form-group">
                 <button type="submit" class="btn btn-primary">ذخیره</button><a asp-page="Index" class="btn btn-secondary">انصراف</a>
             </div>

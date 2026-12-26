@@ -92,8 +92,7 @@ public class QuickSupplyModel(ApplicationDbContext context) : PageModel
                 {
                     BatteryId = item.BatteryId,
                     BranchId = BranchId!.Value,
-                    Quantity = item.Quantity,
-                    AlertQuantity = 0
+                    Quantity = item.Quantity
                 };
                 context.NewBattery.Add(stock);
                 stockByBattery.Add(item.BatteryId, stock);

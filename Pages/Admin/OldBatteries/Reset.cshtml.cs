@@ -61,7 +61,7 @@ namespace BatteryPeykCustomers.Pages.Admin.OldBatteries
                 .Select(group => new
                 {
                     BatteryCategory = group.Key,
-                    Count = group.Count(),
+                    Count = group.Sum(battery => battery.Quantity),
                     TotalAmperage = group.Sum(battery => battery.Amperage)
                 })
                 .ToDictionaryAsync(

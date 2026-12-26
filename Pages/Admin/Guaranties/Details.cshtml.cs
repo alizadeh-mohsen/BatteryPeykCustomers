@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Model;
 
 namespace BatteryPeykCustomers.Pages.Admin.Guaranties
 {
@@ -19,7 +15,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Guaranties
             _context = context;
         }
 
-        public Guarranty Guarranty { get; set; } = default!;
+        public Warranty Guarranty { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -28,7 +24,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Guaranties
                 return NotFound();
             }
 
-            var guarranty = await _context.Guarranty.FirstOrDefaultAsync(m => m.Id == id);
+            var guarranty = await _context.Warranty.FirstOrDefaultAsync(m => m.Id == id);
             if (guarranty == null)
             {
                 return NotFound();

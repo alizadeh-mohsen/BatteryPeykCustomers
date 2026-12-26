@@ -40,7 +40,8 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
             BatteryList = new SelectList(await batteryQuery.ToListAsync(), "Id", "Title");
             BranchList = new SelectList(await branchQuery.ToListAsync(), "Id", "Name");
 
-            Total = (await context.NewBattery.SumAsync(b => b.Quantity)).ToString();
+            var totalQuery = context.NewBattery.AsQueryable();
+
 
             IQueryable<NewBattery> result = context.NewBattery
                 .Where(c => c.Quantity > 0)
@@ -53,11 +54,15 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
                 result = result.Where(t => t.BatteryId == int.Parse(SelectedBattery));
 
             if (!string.IsNullOrEmpty(SelectedBranch))
-                result = result.Where(t => t.BranchId == int.Parse(SelectedBranch));
-
+            {
+                var branchId = int.Parse(SelectedBranch);
+                result = result.Where(t => t.BranchId == branchId);
+                totalQuery = totalQuery.Where(c => c.BranchId == branchId);
+            }
             //if (HideZeroQuantity)
             //    result = result.Where(t => t.Quantity > 0);
 
+            Total = (await totalQuery.SumAsync(b => b.Quantity)).ToString();
             Count = await paginationService.GetCount(result);
             Battery = await paginationService.GetPaginatedResult(result, CurrentPage, PageSize);
         }

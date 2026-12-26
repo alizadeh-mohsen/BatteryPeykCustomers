@@ -24,6 +24,9 @@
             <th>
                 سود
             </th>
+            <th>
+                حد نصاب هشدار موجودی
+            </th>
             <th></th>
         </tr>
     </thead>
@@ -41,6 +44,9 @@
               
                 <td>
                     @Html.DisplayFor(model => item.Profit)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.AlertQuantity)
                 </td>
                @*  <td>
                     @item.Profit.ToString("N0")

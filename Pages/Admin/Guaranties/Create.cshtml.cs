@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using BatteryPeykCustomers.Data;
+using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Model;
 
 namespace BatteryPeykCustomers.Pages.Admin.Guaranties
 {
@@ -21,13 +17,13 @@ namespace BatteryPeykCustomers.Pages.Admin.Guaranties
 
         public IActionResult OnGet()
         {
-        ViewData["AmperId"] = new SelectList(_context.Amper, "Id", "Title");
-        ViewData["CompanyId"] = new SelectList(_context.Company, "Id", "Title");
+            ViewData["AmperId"] = new SelectList(_context.Amper, "Id", "Title");
+            ViewData["CompanyId"] = new SelectList(_context.Brand, "Id", "Title");
             return Page();
         }
 
         [BindProperty]
-        public Guarranty Guarranty { get; set; } = default!;
+        public Warranty Guarranty { get; set; } = default!;
 
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
@@ -37,7 +33,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Guaranties
                 return Page();
             }
 
-            _context.Guarranty.Add(Guarranty);
+            _context.Warranty.Add(Guarranty);
             await _context.SaveChangesAsync();
 
             return RedirectToPage("./Index");

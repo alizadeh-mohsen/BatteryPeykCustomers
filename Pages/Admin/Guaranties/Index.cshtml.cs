@@ -14,13 +14,13 @@ namespace BatteryPeykCustomers.Pages.Admin.Guaranties
             _context = context;
         }
 
-        public IList<Guarranty> Guarranty { get; set; } = default!;
+        public IList<Warranty> Guarranty { get; set; } = default!;
 
         public async Task OnGetAsync()
         {
-            var guarantyQuery = _context.Guarranty
-                .Include(g => g.Amper)
-                .Include(g => g.Company).OrderBy(c => c.Id).AsQueryable();
+            var guarantyQuery = _context.Warranty
+                .Include(g => g.Battery.Amper)
+                .Include(g => g.Battery.Brand).OrderBy(c => c.Id).AsQueryable();
             Guarranty = await guarantyQuery.ToListAsync();
         }
     }

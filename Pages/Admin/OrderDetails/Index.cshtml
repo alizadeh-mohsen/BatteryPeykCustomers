@@ -20,57 +20,53 @@
         <tr>
            
             <th>
-           ماشین
-            </th><th>
-           باتری
-            <th>
-           تاریخ خرید
+                ماشین
             </th>
             <th>
+                باتری
+                <th>
+                    تاریخ خرید
+                </th>
+                <th>
                     تاریخ تعویض
-            </th>
-            <th>
-                توضیحات
-            </th>
-            <th>
-                تعداد سفارش
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model.Order)
-        {
-            <tr>
+                </th>
+           
+                <th>
+                    تعداد سفارش
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Order)
+            {
+                <tr>
               
             
-                <td>
-                    @Html.DisplayFor(model => item.Vehicle.Name)
-                </td>
-                <td>
-                    @Html.DisplayFor(model => item.Battery.Battery.Title)
-                </td>
+                    <td>
+                        @Html.DisplayFor(model => item.Vehicle.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.Battery.Battery.Title)
+                    </td>
             
-                <td>
-                    @item.PurchaseDate.ToShortDateString()
-                </td>
-                <td>
-                    @item.ReplaceDate.ToPersianDateString()
-                </td>
-                <td>
-                    @Html.DisplayFor(model => item.Comments)
-                </td>
-                
-                <td>
-                    @Html.DisplayFor(model => item.Quantity)
-                </td>
-                <td>
-                    <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none" class="text-success"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a> |
-                    <a asp-page="./Delete" asp-route-id="@item.Id" style="text-decoration:none" class="text-danger"><i class="bi bi-trash-fill ms-2" style="font-size:1.5rem"></i> </a> |
-                    <a asp-page="./Details" asp-route-id="@item.Id" style="text-decoration:none" class="text-info"><i class="bi bi-file-earmark-text-fill" style="font-size:1.5rem"></i></a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+                    <td>
+                        @item.PurchaseDate.ToShortDateString()
+                    </td>
+                    <td>
+                        @item.ReplaceDate.ToPersianDateString()
+                    </td>
+             
+                    <td>
+                        @Html.DisplayFor(model => item.Quantity)
+                    </td>
+                    <td>
+                        <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none" class="text-success"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a> |
+                        <a asp-page="./Delete" asp-route-id="@item.Id" style="text-decoration:none" class="text-danger"><i class="bi bi-trash-fill ms-2" style="font-size:1.5rem"></i> </a> |
+                        <a asp-page="./Details" asp-route-id="@item.Id" style="text-decoration:none" class="text-info"><i class="bi bi-file-earmark-text-fill" style="font-size:1.5rem"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
     

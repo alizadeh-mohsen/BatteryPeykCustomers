@@ -70,16 +70,15 @@ app.UseCors(x => x
                .AllowAnyHeader()
                .AllowAnyOrigin()); // allow credentials
 
-SeedDatabase();
+ApplyMigrations();
+
 app.UseAuthorization();
-
-
-
 app.MapRazorPages();
 app.MapControllers();
+
 app.Run();
 
-void SeedDatabase()
+void ApplyMigrations()
 {
     using (var scope = app.Services.CreateScope())
     {
