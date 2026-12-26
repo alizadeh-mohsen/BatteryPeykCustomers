@@ -42,7 +42,7 @@
                     تاریخ
                 </a>
             </th>
-            <th>
+         @*    <th>
                 طرف حساب
             </th>
             <th>
@@ -50,25 +50,19 @@
             </th>
             <th>
                 بابت
-            </th>
+            </th> *@
             <th>
                 <a asp-page="./index" asp-route-sortOrder="@ViewData["AmountSort"]" class="text-info">
 
                     مبلغ
                 </a>
             </th>
-            <th>
+           @*  <th>
                 باتری
-            </th>
+            </th> *@
             <th>
                 توضیحات
-            </th>@*  <th>
-                تاریخ سررسید
-                </th>
-                <th>
-                تسویه شده
-                </th> *@
-
+            </th>
 
             <th></th>
         </tr>
@@ -81,7 +75,7 @@
                     @item.Date.ToShortDateString()
                 </td>
                 
-                <td>
+               @*  <td>
                     @Html.DisplayFor(modelItem => item.Counterparty.Name)
                 </td>
                 <td>
@@ -91,21 +85,16 @@
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Reason.Title)
-                </td>
+                </td> *@
                 <td>
                     @item.Amount?.ToString("N0")
                 </td>
-                <td>
+               @*  <td>
                     @Html.DisplayFor(modelItem => item.Battery)
-                </td>
+                </td> *@
                 <td>
                     @Html.DisplayFor(modelItem => item.Description)
                 </td>
-                
-                @* <td>
-                @Html.DisplayFor(modelItem => item.Settled)
-                </td> *@
-
 
                 <td class="text-center">
                     <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a>

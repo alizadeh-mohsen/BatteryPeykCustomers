@@ -43,13 +43,13 @@
                 <span asp-validation-for="Transaction.BranchId" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
+          @*   <div class="form-group">
                 <label asp-for="Transaction.CounterpartyId" class="control-label">طرف حساب</label>
                 <select asp-for="Transaction.CounterpartyId" class="form-select" asp-items="ViewBag.CounterpartyId" aria-required="true">
                     <option value=""></option>
                 </select>
                 <span asp-validation-for="Transaction.CounterpartyId" class="text-danger"></span>
-            </div>
+            </div> *@
             <div class="form-group">
                 <label asp-for="Transaction.BankAccountId" class="control-label">حساب بانکی</label>
                 <select asp-for="Transaction.BankAccountId" class="form-select" asp-items="ViewBag.BankAccountId" aria-required="true">
@@ -58,13 +58,13 @@
                 <span asp-validation-for="Transaction.BankAccountId" class="text-danger"></span>
             </div>
          
-            <div class="form-group">
+        @*     <div class="form-group">
                 <label asp-for="Transaction.ReasonId" class="control-label">بابت</label>
                 <select asp-for="Transaction.ReasonId" class="form-select" asp-items="ViewBag.ReasonId" aria-required="true">
                     <option value=""></option>
                 </select>
                 <span asp-validation-for="Transaction.ReasonId" class="text-danger"></span>
-            </div>
+            </div> *@
             
             <div class="form-group">
                 <label asp-for="Transaction.Description" class="control-label">توضیحات</label>

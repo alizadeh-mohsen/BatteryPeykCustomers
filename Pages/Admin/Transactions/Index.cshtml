@@ -100,15 +100,15 @@
             <td>
                 @Html.DisplayFor(model => item.Branch.Name)
             </td>
-            <td>
+          @*   <td>
                 @(item.Counterparty?.Name ?? "")
-            </td>
+            </td> *@
             <td>
                 @Html.DisplayFor(model => item.BankAccount.Name)
             </td>
-            <td>
+          @*   <td>
                 @Html.DisplayFor(model => item.Reason.Title)
-            </td>
+            </td> *@
                 <td>
                     <a asp-page="/Admin/OrderDetails/Details" asp-route-id="@item.Order?.Id">
 

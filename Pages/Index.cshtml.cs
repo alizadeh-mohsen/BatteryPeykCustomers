@@ -16,7 +16,6 @@ namespace BatteryPeykCustomers.Pages
 
 
 
-        //public Customer Customer { get; set; }
 
         //public async Task<IActionResult> OnGetAsync(string m)
         //{

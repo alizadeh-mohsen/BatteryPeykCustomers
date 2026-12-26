@@ -24,8 +24,8 @@ namespace BatteryPeykCustomers.Pages.Admin.Reasons
             return Page();
         }
 
-        [BindProperty]
-        public Reason Reason { get; set; } = default!;
+        //[BindProperty]
+        //public Reason Reason { get; set; } = default!;
 
         // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD
         public async Task<IActionResult> OnPostAsync()

@@ -15,22 +15,21 @@ namespace BatteryPeykCustomers.Data
         public DbSet<Battery> Battery { get; set; }
         public DbSet<Brand> Brand { get; set; }
         public DbSet<Branch> Branch { get; set; }
-        public DbSet<Counterparty> Counterparty { get; set; }
+        //public DbSet<Counterparty> Counterparty { get; set; }
         public DbSet<Credit> Credit { get; set; }
         public DbSet<Customer> Customer { get; set; }
         public DbSet<Debt> Debt { get; set; }
         public DbSet<Delivery> Delivery { get; set; }
         public DbSet<Employee> Employee { get; set; }
-        //public DbSet<Transaction> Expense { get; set; }
+        public DbSet<Profit> Profit { get; set; }
         public DbSet<Warranty> Warranty { get; set; }
         public DbSet<WarrantyBattery> WarrantyBattery { get; set; }
         public DbSet<NewBattery> NewBattery { get; set; }
         public DbSet<OldBattery> OldBattery { get; set; }
-        //public DbSet<Transaction> Profit { get; set; }
-        public DbSet<Reason> Reason { get; set; }
+        //public DbSet<Reason> Reason { get; set; }
         public DbSet<Order> Order { get; set; }
-        public DbSet<Transaction> Transaction { get; set; }
-        public DbSet<Used> Used { get; set; }
+        //public DbSet<Transaction> Transaction { get; set; }
+        //public DbSet<Used> Used { get; set; }
         public DbSet<UsedBattery> UsedBattery { get; set; }
         public DbSet<Vehicle> Vehicle { get; set; }
         public DbSet<WarehouseMovement> WarehouseMovement { get; set; }

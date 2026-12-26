@@ -68,7 +68,10 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
         private async Task PopulateData(bool isCompany)
         {
             var batteryBrandsQuery = context.Battery.OrderBy(c => c.Title) as IQueryable<Battery>;
-            var vehiclesQuery = context.Vehicle.Where(c => c.OwnerType == (isCompany ? CustomerType.Company : CustomerType.Individual)).OrderBy(c => c.Name) as IQueryable<Vehicle>;
+            var vehiclesQuery = context.Vehicle
+                .Where(c => c.OwnerType == (isCompany ? CustomerType.Company : CustomerType.Individual))
+
+                .OrderBy(c => c.Name) as IQueryable<Vehicle>;
             //var ampersQuery = context.Amper.OrderBy(c => c.Amperage) as IQueryable<Amper>;
             var branchesQuery = context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
             var staffQuery = context.Employee.Where(c => c.EmployeeType == EmployeeType.Delivery).OrderBy(c => c.Name) as IQueryable<Employee>;
@@ -76,7 +79,13 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
 
             var batteryBrands = await batteryBrandsQuery.ToListAsync();
-            var vehicles = await vehiclesQuery.ToListAsync();
+            var vehicles = await vehiclesQuery.Select(c => new
+            {
+                Id = c.Id,
+                Name = (c.Name ?? "") + " " + (c.Department ?? "") + " " + (c.Plate ?? "")
+
+
+            }).ToListAsync();
             //var ampers = await ampersQuery.ToListAsync();
             var branches = await branchesQuery.ToListAsync();
             var staff = await staffQuery.ToListAsync();
@@ -97,11 +106,11 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             try
             {
 
-                var counterParty = await context.Counterparty.FirstOrDefaultAsync(c => c.Code == "vip-customer");
-                var reason =
-          vm.IsWarrantyCustomer ?
-              await context.Reason.FirstOrDefaultAsync(x => x.Code == "warranty")
-          : await context.Reason.FirstOrDefaultAsync(x => x.Code == "sale");
+                //      var counterParty = await context.Counterparty.FirstOrDefaultAsync(c => c.Code == "vip-customer");
+                //      var reason =
+                //vm.IsWarrantyCustomer ?
+                //    await context.Reason.FirstOrDefaultAsync(x => x.Code == "warranty")
+                //: await context.Reason.FirstOrDefaultAsync(x => x.Code == "sale");
 
                 #region Validation
                 if (!ModelState.IsValid)
@@ -115,12 +124,12 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     await PopulateData(vm.IsCompany); return Page();
                 }
 
-                if (vm.HasOld && vm.UsedBatteryCategory == null)
+                if (vm.HasOld && vm.OldBatteryCategory == null)
                 {
                     ModelState.AddModelError("vm.UsedBatteryCategory", "لطفا نوع باتری داغی را انتخاب کنید");
                     await PopulateData(vm.IsCompany); return Page();
                 }
-                if (vm.HasOld && vm.UsedBatteryAmper == null)
+                if (vm.HasOld && vm.OldBatteryAmper == null)
                 {
                     ModelState.AddModelError("vm.UsedBatteryAmper", "لطفا آمپر باتری داغی را انتخاب کنید");
                     await PopulateData(vm.IsCompany); return Page();
@@ -171,17 +180,12 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 #endregion
 
                 #region AddTransaction
-                var transaction = new Transaction
+                var transaction = new Profit
                 {
                     Amount = vm.Amount,
-                    BankAccountId = vm.BankAccountId,
-                    TransactionType = TransactionType.Deposit,
-                    BranchId = vm.BranchId,
-                    Order = order,
-                    ReasonId = reason?.Id ?? 0,
-                    Description = vm.Comments,
+                    Description = "فروش باتری به " + vm.Name + " " + vm.Comments,
                 };
-                context.Transaction.Add(transaction);
+                context.Profit.Add(transaction);
 
                 #endregion
 
@@ -192,12 +196,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     var debt = new Debt
                     {
                         Amount = vm.Amount,
-                        Battery = selectedBatteryBrand?.Title,
-                        CustomerId = CustomerId ?? 0,
-                        Description = "بابت خرید باتری",
-                        CounterpartyId = counterParty.Id,
-                        ReasonId = reason.Id
-
+                        Description = $"{vm.Name} بابت خرید باتری {vm.OrderQuantity} {selectedBatteryBrand?.Title}",
                     };
                     context.Debt.Add(debt);
                 }
@@ -226,7 +225,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 if (vm.HasOld)
                 {
                     var oldBatteryQuery = context.OldBattery
-                        .Where(b => b.BranchId == vm.BranchId && b.BatteryCategory == vm.UsedBatteryCategory)
+                        .Where(b => b.BranchId == vm.BranchId && b.BatteryCategory == vm.OldBatteryCategory)
                         .AsSingleQuery();
 
                     //var oldBattery = await oldBatteryQuery.FirstOrDefaultAsync();
@@ -236,10 +235,10 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
 
                     var oldBattery = new OldBattery
                     {
-                        Amperage = vm.UsedBatteryAmper,
-                        BatteryCategory = vm.UsedBatteryCategory ?? BatteryCategory.Unknown,
+                        Amperage = vm.OldBatteryAmper,
+                        BatteryCategory = vm.OldBatteryCategory ?? BatteryCategory.Unknown,
                         BranchId = vm.BranchId,
-                        Quantity = vm.BatteryQuantity
+                        Quantity = vm.OldBatteryQuantity
                     };
                     //    context.OldBattery.Add(oldBattery);
                     //}
@@ -252,16 +251,16 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         SourceBranchId = vm.BranchId,
                         Quantity = vm.OrderQuantity,
                         MovementType = MovementType.In,
-                        BatteryCategory = vm.UsedBatteryCategory,
+                        BatteryCategory = vm.OldBatteryCategory,
                         Date = DateTime.Now,
                         BatteryType = BatteryType.Old,
                         Description = "باتری داغی",
-                        Amperage = vm.UsedBatteryAmper,
+                        Amperage = vm.OldBatteryAmper,
                         MovementReason = MovementReason.Sale,
                         Source = MovementSourceOrDestination.Customer,
                         Destination = MovementSourceOrDestination.Branch,
                         Order = order,
-                        Battery = vm.UsedBatteryAmper + " آمپر "
+                        Battery = vm.OldBatteryAmper + " آمپر "
 
                     };
                     context.WarehouseMovement.Add(movementIn);
@@ -313,7 +312,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         SourceBranchId = vm.BranchId,
                         Quantity = vm.OrderQuantity,
                         MovementType = MovementType.In,
-                        BatteryCategory = vm.UsedBatteryCategory,
+                        BatteryCategory = vm.OldBatteryCategory,
                         Date = DateTime.Now,
                         BatteryType = BatteryType.Warranty,
                         Description = "باتری گارانتی",
@@ -421,6 +420,19 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
             };
 
             return Partial("_BatteryDetails", details);
+        }
+
+        public IActionResult OnGetOrderAmount(
+            [FromQuery(Name = "unitAmount")] int unitAmount,
+            [FromQuery(Name = "vm.OrderQuantity")] int orderQuantity)
+        {
+            var totalAmount = (long)unitAmount * orderQuantity;
+            if (totalAmount < int.MinValue || totalAmount > int.MaxValue)
+            {
+                return BadRequest("The calculated amount is outside the supported range.");
+            }
+
+            return Partial("_OrderAmount", (int)totalAmount);
         }
 
     }

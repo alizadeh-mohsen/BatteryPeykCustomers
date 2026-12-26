@@ -21,11 +21,5 @@ namespace BatteryPeykCustomers.Model
 
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public int AlertQuantity { get; set; }
-
-        //public int Guaranty { get; set; }
-        //public int LifeExpectancy { get; set; }
-
-        //[Required(ErrorMessage = "سود را وارد کنید")]
-        //public int Profit { get; set; }
     }
 }

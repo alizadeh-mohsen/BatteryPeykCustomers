@@ -17,8 +17,20 @@
             </div>
             <div class="form-group mb-2">
                 نوع مالک
-                <select asp-for="Vehicle.OwnerType" asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.CustomerType>()" class="form-control"></select>
+                <select asp-for="Vehicle.OwnerType" id="ownerType" asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.CustomerType>()" class="form-control"></select>
                 <span asp-validation-for="Vehicle.OwnerType" class="text-danger"></span>
+            </div>
+            <div id="companyVehicleFields" class="@(Model.Vehicle.OwnerType == BatteryPeykCustomers.Helpers.Enums.CustomerType.Company ? "" : "d-none")">
+                <div class="form-group mb-2">
+                    پلاک
+                    <input asp-for="Vehicle.Plate" class="form-control" />
+                    <span asp-validation-for="Vehicle.Plate" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-2">
+                    بخش
+                    <input asp-for="Vehicle.Department" class="form-control" />
+                    <span asp-validation-for="Vehicle.Department" class="text-danger"></span>
+                </div>
             </div>
             <div class="form-group mb-2">
                 <input type="submit" value="ذخیره" class="btn btn-primary mt-2" />
@@ -34,4 +46,15 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+    <script>
+        const ownerType = document.getElementById('ownerType');
+        const companyVehicleFields = document.getElementById('companyVehicleFields');
+
+        function toggleCompanyVehicleFields() {
+            companyVehicleFields.classList.toggle('d-none', ownerType.value !== '1');
+        }
+
+        ownerType.addEventListener('change', toggleCompanyVehicleFields);
+        toggleCompanyVehicleFields();
+    </script>
 }

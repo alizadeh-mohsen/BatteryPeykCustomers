@@ -26,9 +26,10 @@ namespace BatteryPeykCustomers.Pages.Admin.Debts
         public async Task OnGetAsync(string sortOrder = "date_asc")
         {
             var query = _context.Debt
-                .Include(d => d.Customer)
-                .Include(d => d.Counterparty)
-                .Include(d => d.Reason).Where(d => d.Settled == false)
+                //.Include(d => d.Customer)
+                //.Include(d => d.Counterparty)
+                //.Include(d => d.Reason)
+                .Where(d => d.Settled == false)
                 .AsNoTracking().AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(SearchCommentString))

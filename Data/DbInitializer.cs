@@ -22,7 +22,7 @@ namespace BatteryPeykCustomers.Data
                     _db.Database.Migrate();
                 }
 
-                SeedReasons();
+                //SeedReasons();
 
                 var user = _userManager.FindByNameAsync("Qwerty").GetAwaiter().GetResult();
                 if (user == null)
@@ -46,28 +46,28 @@ namespace BatteryPeykCustomers.Data
             }
         }
 
-        private void SeedReasons()
-        {
+        //private void SeedReasons()
+        //{
 
-            if (!_db.Reason.Any())
-            {
-                var reasons = new List<Model.Reason> {
-            new() { Title="فروش باتری" ,Code="sale"},
-            new (){ Title="گارانتی باتری" ,Code="warranty"}
-                };
-                _db.Reason.AddRange(reasons);
-            }
+        //    if (!_db.Reason.Any())
+        //    {
+        //        var reasons = new List<Model.Reason> {
+        //    new() { Title="فروش باتری" ,Code="sale"},
+        //    new (){ Title="گارانتی باتری" ,Code="warranty"}
+        //        };
+        //        _db.Reason.AddRange(reasons);
+        //    }
 
-            if (!_db.Counterparty.Any())
-            {
-                var counterparties = new List<Model.Counterparty> {
-                    new() { Name = "مشتری باشگاه مشتریان", Code = "vip-customer" }
-                };
+        //    if (!_db.Counterparty.Any())
+        //    {
+        //        var counterparties = new List<Model.Counterparty> {
+        //            new() { Name = "مشتری باشگاه مشتریان", Code = "vip-customer" }
+        //        };
 
-                _db.Counterparty.AddRange(counterparties);
-            }
+        //        _db.Counterparty.AddRange(counterparties);
+        //    }
 
-            _db.SaveChanges();
-        }
+        //    _db.SaveChanges();
+        //}
     }
 }

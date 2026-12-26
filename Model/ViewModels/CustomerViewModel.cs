@@ -9,13 +9,6 @@ namespace BatteryPeykCustomers.Model.ViewModel
 
         public string? Name { get; set; }
 
-        //public string? Address { get; set; }
-
-        //public string? Vehicle { get; set; }
-
-        //public string? Battery { get; set; }
-
-        //public DateTime? PurchaseDate { get; set; }
 
         [Required(ErrorMessage = "گارانتی را وارد کنید")]
         public int Warranty { get; set; }
@@ -34,10 +27,10 @@ namespace BatteryPeykCustomers.Model.ViewModel
         public bool GuarrantyCustomer { get; set; }
         public int Amount { get; set; }
         public bool IsCompany { get; set; }
-        public int UsedBatteryAmper { get; set; }
+        public int OldBatteryAmper { get; set; }
         public int BranchId { get; set; }
 
-        public BatteryCategory? UsedBatteryCategory { get; set; }
+        public BatteryCategory? OldBatteryCategory { get; set; }
 
         public int BankAccountId { get; set; }
         public bool HasDelivery { get; set; }
@@ -47,6 +40,7 @@ namespace BatteryPeykCustomers.Model.ViewModel
         public bool Overtime { get; set; } = false;
         public int BatteryQuantity { get; set; }
         public int OrderQuantity { get; set; } = 1;
+        public int OldBatteryQuantity { get; set; } = 1;
 
 
     }

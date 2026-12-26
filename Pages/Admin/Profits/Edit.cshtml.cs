@@ -17,7 +17,7 @@ public class EditModel : PageModel
     }
 
     [BindProperty]
-    public Transaction Profit { get; set; } = default!;
+    public Profit Profit { get; set; } = default!;
 
     public async Task<IActionResult> OnGetAsync(int? id)
     {
@@ -26,8 +26,8 @@ public class EditModel : PageModel
             return NotFound();
         }
 
-        var expense = await _context.Transaction
-             .Include(e => e.Counterparty).Include(e => e.Reason)
+        var expense = await _context.Profit
+            //.Include(e => e.Counterparty).Include(e => e.Reason)
             .FirstOrDefaultAsync(m => m.Id == id);
         if (expense is null)
         {
@@ -49,23 +49,23 @@ public class EditModel : PageModel
         }
 
         var branch = await _context.Branch.FindAsync((object)Profit.BranchId);
-        var counterparty = await _context.Counterparty.FindAsync((object)Profit.CounterpartyId);
-        var reason = await _context.Reason.FindAsync((object)Profit.ReasonId);
+        //var counterparty = await _context.Counterparty.FindAsync((object)Profit.CounterpartyId);
+        //var reason = await _context.Reason.FindAsync((object)Profit.ReasonId);
 
         if (branch is null)
         {
             ModelState.AddModelError(nameof(Profit.BranchId), "شعبه معتبر انتخاب کنید.");
         }
 
-        if (counterparty is null)
-        {
-            ModelState.AddModelError(nameof(Profit.CounterpartyId), "طرف حساب معتبر انتخاب کنید.");
-        }
+        //if (counterparty is null)
+        //{
+        //    ModelState.AddModelError(nameof(Profit.CounterpartyId), "طرف حساب معتبر انتخاب کنید.");
+        //}
 
-        if (reason is null)
-        {
-            ModelState.AddModelError(nameof(Profit.ReasonId), "دلیل معتبر انتخاب کنید.");
-        }
+        //if (reason is null)
+        //{
+        //    ModelState.AddModelError(nameof(Profit.ReasonId), "دلیل معتبر انتخاب کنید.");
+        //}
 
         if (!ModelState.IsValid)
         {
@@ -74,9 +74,9 @@ public class EditModel : PageModel
         }
 
         Profit.Branch = branch!;
-        Profit.Counterparty = counterparty!;
-        Profit.Reason = reason!;
-        Profit.TransactionType = Helpers.Enums.TransactionType.Withdraw;
+        //Profit.Counterparty = counterparty!;
+        //Profit.Reason = reason!;
+        //Profit.TransactionType = Helpers.Enums.TransactionType.Withdraw;
         _context.Attach(Profit).State = EntityState.Modified;
 
         try
@@ -101,16 +101,17 @@ public class EditModel : PageModel
     private async Task PopulateDropdownsAsync()
     {
         var BranchIdes = await _context.Branch.OrderBy(b => b.Name).ToListAsync();
-        var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
-        var reasons = await _context.Reason.OrderBy(r => r.Title).ToListAsync();
+        //var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
+        //var reasons = await _context.Reason.OrderBy(r => r.Title).ToListAsync();
 
         ViewData["BranchId"] = new SelectList(BranchIdes, "Id", "Name", Profit?.BranchId);
-        ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Name", Profit?.CounterpartyId);
-        ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title", Profit?.ReasonId);
+        //ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Name", Profit?.CounterpartyId);
+        //ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title", Profit?.ReasonId);
     }
+
 
     private bool ExpenseExists(int id)
     {
-        return _context.Transaction.Any((System.Linq.Expressions.Expression<Func<Transaction, bool>>)(e => e.Id == id));
+        return _context.Profit.Any(e => e.Id == id);
     }
 }

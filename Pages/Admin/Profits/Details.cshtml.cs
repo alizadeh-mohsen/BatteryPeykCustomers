@@ -14,7 +14,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Profits
             _context = context;
         }
 
-        public Transaction Profit { get; set; } = default!;
+        public Profit Profit { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -23,7 +23,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Profits
                 return NotFound();
             }
 
-            var expense = await _context.Transaction
+            var expense = await _context.Profit
                 .Include(e => e.Branch)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (expense is null)

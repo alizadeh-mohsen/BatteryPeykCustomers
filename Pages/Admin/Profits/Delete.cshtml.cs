@@ -15,7 +15,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Profits
         }
 
         [BindProperty]
-        public Transaction Profit { get; set; } = default!;
+        public Profit Profit { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -24,7 +24,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Profits
                 return NotFound();
             }
 
-            var expense = await _context.Transaction
+            var expense = await _context.Profit
                 .Include(e => e.Branch)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (expense is null)
@@ -46,11 +46,11 @@ namespace BatteryPeykCustomers.Pages.Admin.Profits
                 return NotFound();
             }
 
-            var expense = await _context.Transaction.FindAsync(id);
+            var expense = await _context.Profit.FindAsync(id);
             if (expense != null)
             {
                 Profit = expense;
-                _context.Transaction.Remove(Profit);
+                _context.Profit.Remove(Profit);
                 await _context.SaveChangesAsync();
             }
 

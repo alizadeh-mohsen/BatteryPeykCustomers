@@ -2,8 +2,6 @@
 {
     public class CarAndCustomerViewModel
     {
-        public  Customer Customer { get; set; }
-
-        //public IEnumerable<Car>? Cars { get; set; }
+        public Customer Customer { get; set; }
     }
 }

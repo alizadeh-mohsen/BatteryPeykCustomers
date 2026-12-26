@@ -14,16 +14,6 @@
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-           @*  <div class="form-group">
-                <label asp-for="WarehouseMovement.OrderId" class="control-label"></label>
-                <input asp-for="WarehouseMovement.OrderId" class="form-control" />
-                <span asp-validation-for="WarehouseMovement.OrderId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="WarehouseMovement.Order" class="control-label"></label>
-                <input asp-for="WarehouseMovement.Order" class="form-control" />
-                <span asp-validation-for="WarehouseMovement.Order" class="text-danger"></span>
-            </div> *@
             <div class="form-group mb-3">
                 تاریخ
                 <input type="text" id="input1" class="form-control" />
@@ -43,16 +33,6 @@
                 </select>
                 <span asp-validation-for="WarehouseMovement.DestinationBranchId" class="text-danger"></span>
             </div>
-           @*  <div class="form-group">
-                <label asp-for="WarehouseMovement.SourceBranch" class="control-label"></label>
-                <input asp-for="WarehouseMovement.SourceBranch" class="form-control" />
-                <span asp-validation-for="WarehouseMovement.SourceBranch" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="WarehouseMovement.BatteryCategory" class="control-label"></label>
-                <input asp-for="WarehouseMovement.BatteryCategory" class="form-control" />
-                <span asp-validation-for="WarehouseMovement.BatteryCategory" class="text-danger"></span>
-            </div> *@
             <div class="form-group">
                 <label asp-for="WarehouseMovement.Quantity" class="control-label">تعداد</label>
                 <input asp-for="WarehouseMovement.Quantity" class="form-control" />

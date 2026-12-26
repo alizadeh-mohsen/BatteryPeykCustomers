@@ -43,13 +43,13 @@ public class CreateModel : PageModel
     {
         var branches = await _context.Branch.OrderBy(b => b.Name).ToListAsync();
         //var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
-        var reasons = await _context.Reason.OrderBy(r => r.Title).ToListAsync();
+        //var reasons = await _context.Reason.OrderBy(r => r.Title).ToListAsync();
         //var bankAccounts = await _context.BankAccount.OrderBy(b => b.Name).ToListAsync();
 
         ViewData["sourceBranchId"] = new SelectList(branches, "Id", "Name", WarehouseMovement?.SourceBranchId);
         ViewData["destinationBranchId"] = new SelectList(branches, "Id", "Name", WarehouseMovement?.DestinationBranchId);
         //ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Name", WarehouseMovement?.CounterpartyId);
-        ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title", WarehouseMovement?.ReasonId);
+        //ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title", WarehouseMovement?.ReasonId);
         //ViewData["BankAccountId"] = new SelectList(bankAccounts, "Id", "Name", WarehouseMovement?.BankAccountId);
     }
 }

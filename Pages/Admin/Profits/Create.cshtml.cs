@@ -26,7 +26,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Profits
         }
 
         [BindProperty]
-        public Transaction Profit { get; set; } = default!;
+        public Profit Profit { get; set; } = default!;
 
         // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
@@ -67,10 +67,10 @@ namespace BatteryPeykCustomers.Pages.Admin.Profits
             //Expense.Branch = branch!;
             //Expense.Counterparty = counterparty!;
             //Expense.Reason = reason!;
-            Profit.TransactionType = Helpers.Enums.TransactionType.Deposit;
+            //Profit.TransactionType = Helpers.Enums.TransactionType.Deposit;
 
 
-            _context.Transaction.Add(Profit);
+            _context.Profit.Add(Profit);
             await _context.SaveChangesAsync();
 
             return RedirectToPage("./Index");
@@ -79,14 +79,14 @@ namespace BatteryPeykCustomers.Pages.Admin.Profits
         private async Task PopulateDropdownsAsync()
         {
             var branches = await _context.Branch.OrderBy(b => b.Name).ToListAsync();
-            var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
-            var reasons = await _context.Reason.OrderBy(r => r.Title).ToListAsync();
+            //var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
+            //var reasons = await _context.Reason.OrderBy(r => r.Title).ToListAsync();
             var bankAccounts = await _context.BankAccount.OrderBy(b => b.Name).ToListAsync();
 
             ViewData["BranchId"] = new SelectList(branches, "Id", "Name", Profit?.BranchId);
-            ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Name", Profit?.CounterpartyId);
-            ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title", Profit?.ReasonId);
-            ViewData["BankAccountId"] = new SelectList(bankAccounts, "Id", "Name", Profit?.BankAccountId);
+            //ViewData["CounterpartyId"] = new SelectList(counterparties, "Id", "Name", Profit?.CounterpartyId);
+            //ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title", Profit?.ReasonId);
+            //ViewData["BankAccountId"] = new SelectList(bankAccounts, "Id", "Name", Profit?.BankAccountId);
         }
     }
 }

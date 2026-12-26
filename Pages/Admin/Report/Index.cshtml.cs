@@ -1,5 +1,4 @@
 using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Helpers.Enums;
 using BatteryPeykCustomers.Model.ViewModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -43,27 +42,27 @@ namespace BatteryPeykCustomers.Pages.Admin.Report
                 .Where(c => c.PurchaseDate >= From && c.PurchaseDate.AddDays(1) <= To)
                 .CountAsync();
 
-            var profit = await _context.Transaction
-                .Where(c => c.TransactionType == TransactionType.Deposit && c.Date >= From && c.Date <= To).ToListAsync();
+            var profit = await _context.Profit
+                .Where(c => c.Date >= From && c.Date <= To).ToListAsync();
 
             long profitSum = 0;
             foreach (var itemP in profit)
                 profitSum += itemP.Amount;
 
-            var loss = await _context.Transaction
-                .Where(c => c.TransactionType == TransactionType.Withdraw && c.Date >= From && c.Date <= To).ToListAsync();
+            //var loss = await _context.Transaction
+            //    .Where(c => c.TransactionType == TransactionType.Withdraw && c.Date >= From && c.Date <= To).ToListAsync();
 
-            long lossSum = 0;
-            foreach (var itemL in loss)
-                lossSum += itemL.Amount;
+            //long lossSum = 0;
+            //foreach (var itemL in loss)
+            //    lossSum += itemL.Amount;
 
             vm = new LossAndProfitViewModel
             {
 
-                TotalLoss = lossSum,
+                //TotalLoss = lossSum,
                 TotalProfit = profitSum,
                 TotalBatterySold = batteriesSold,
-                Profit = profitSum - lossSum
+                Profit = profitSum// - lossSum
             };
 
             return Page();

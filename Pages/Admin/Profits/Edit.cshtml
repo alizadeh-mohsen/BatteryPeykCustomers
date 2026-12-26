@@ -15,11 +15,6 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Profit.Id" />
-            @*    <div class="form-group">
-                <label asp-for="Expense.Date" class="control-label"></label>
-                <input asp-for="Expense.Date" class="form-control" />
-                <span asp-validation-for="Expense.Date" class="text-danger"></span>
-            </div> *@
             <div class="form-group mb-3">
                 تاریخ
                 <input type="text" id="input1" class="form-control" />
@@ -39,7 +34,7 @@
                 </select>
                 <span asp-validation-for="Profit.BranchId" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            @*   <div class="form-group">
                 <span class="text-danger">*</span>
                 <label asp-for="Profit.BankAccountId" class="control-label">بانک</label>
                 <select asp-for="Profit.BankAccountId" class="form-select" asp-items="ViewBag.BankAccountId" aria-required="true">
@@ -47,7 +42,7 @@
                 </select>
                 <span asp-validation-for="Profit.BankAccountId" class="text-danger"></span>
             </div>
-            <div class="form-group">
+          <div class="form-group">
                 <span class="text-danger">*</span>
                 <label asp-for="Profit.CounterpartyId" class="control-label">طرف حساب</label>
                 <select asp-for="Profit.CounterpartyId" class="form-select" asp-items="ViewBag.CounterpartyId" aria-required="true">
@@ -62,7 +57,7 @@
                     <option value="">انتخاب دلیل</option>
                 </select>
                 <span asp-validation-for="Profit.ReasonId" class="text-danger"></span>
-            </div>
+            </div> *@
             <div class="form-group">
                 <label asp-for="Profit.Description" class="control-label"></label>
                 <textarea asp-for="Profit.Description" class="form-control" /></textarea>

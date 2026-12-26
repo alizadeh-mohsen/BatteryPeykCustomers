@@ -21,18 +21,18 @@ namespace BatteryPeykCustomers.Pages.Admin.Profits
             _context = context;
         }
 
-        public IList<Transaction> Profit { get; set; } = default!;
+        public IList<Profit> Profit { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync()
         {
             TimeSpan ts = new TimeSpan(11, 59, 59);
 
-            IQueryable<Transaction> query = _context.Transaction
-                 .Where(e => e.TransactionType == Helpers.Enums.TransactionType.Deposit)
+            IQueryable<Profit> query = _context.Profit
+                 //.Where(e => e.TransactionType == Helpers.Enums.TransactionType.Deposit)
                  .Include(e => e.Branch)
-                 .Include(e => e.Counterparty)
-                 .Include(e => e.Reason)
-                 .Include(e => e.BankAccount)
+                 //.Include(e => e.Counterparty)
+                 //.Include(e => e.Reason)
+                 //.Include(e => e.BankAccount)
                  .OrderByDescending(c => c.Id);
 
             //if (From != null && To != null)

@@ -43,18 +43,18 @@
                 تاریخ
             </th>
             <th>شعبه</th>
-            <th>بانک</th>
+            @* <th>بانک</th> *@
 
             <th>
                 مبلغ
             </th>
-            
+           @*  
             <th>
                 بابت
             </th>
             <th>
                 طرف حساب
-            </th>
+            </th> *@
             <th>
                 توضیحات
             </th>
@@ -66,24 +66,24 @@
         {
             <tr>
                 <td>
-                    @Html.DisplayFor(model => item.Branch.Name)
-                </td>
-                <td>
-                    @Html.DisplayFor(model => item.BankAccount.Name)
-                </td>
-                <td>
                     @item.Date.ToShortDateString()
+                   
                 </td>
-                
+              @*   <td>
+                    @Html.DisplayFor(model => item.BankAccount.Name)
+                </td> *@
+                <td>
+                </td>
+                @Html.DisplayFor(model => item.Branch.Name)
                 <td>
                     @item.Amount.ToString("N0")
                 </td>
-                <td>
+             @*    <td>
                     @Html.DisplayFor(model => item.Reason.Title)
                 </td>
                 <td>
                     @Html.DisplayFor(model => item.Counterparty.Name)
-                </td>
+                </td> *@
                 <td>
                     @Html.DisplayFor(model => item.Description)
                 </td>

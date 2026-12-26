@@ -30,7 +30,5 @@ namespace BatteryPeykCustomers.Model
 
         public int Quantity { get; set; } = 1;
 
-        //public required string InvoiceNumber { get; set; }
-
     }
 }

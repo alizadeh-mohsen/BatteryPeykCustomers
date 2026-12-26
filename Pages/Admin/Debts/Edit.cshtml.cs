@@ -2,7 +2,6 @@
 using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace BatteryPeykCustomers.Pages.Admin.Debts
@@ -32,11 +31,11 @@ namespace BatteryPeykCustomers.Pages.Admin.Debts
                 return NotFound();
             }
             Debt = debt;
-            var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
-            var reasons = await _context.Reason.OrderBy(c => c.Title).ToListAsync();
+            //var counterparties = await _context.Counterparty.OrderBy(c => c.Name).ToListAsync();
+            //var reasons = await _context.Reason.OrderBy(c => c.Title).ToListAsync();
 
-            ViewData["CounterpartyId"] = new SelectList(counterparties.OrderBy(c => c.Name), "Id", "Name");
-            ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title");
+            //ViewData["CounterpartyId"] = new SelectList(counterparties.OrderBy(c => c.Name), "Id", "Name");
+            //ViewData["ReasonId"] = new SelectList(reasons, "Id", "Title");
 
             return Page();
         }

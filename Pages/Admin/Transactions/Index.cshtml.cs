@@ -50,8 +50,8 @@ public class IndexModel : PaginationModel
             .Include(t => t.Branch)
             .Include(t => t.BankAccount)
             .Include(t => t.Order)
-            .Include(t => t.Counterparty)
-            .Include(t => t.Reason)
+            //.Include(t => t.Counterparty)
+            //.Include(t => t.Reason)
             .AsQueryable();
 
         if (From.HasValue)

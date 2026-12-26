@@ -24,8 +24,6 @@ namespace BatteryPeykCustomers.Pages.Admin.NewBatteries
         [BindProperty(SupportsGet = true)]
         public string Total { get; set; }
 
-        //[BindProperty(SupportsGet = true)]
-        //public bool HideZeroQuantity { get; set; } = false;
 
 
         public async Task OnGetAsync()

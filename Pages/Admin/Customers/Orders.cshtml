@@ -199,11 +199,16 @@
                     </div>
                     <div class="form-group mb-2">
                          تعداد باتری
-                        <input id=orderQuantity asp-for="vm.OrderQuantity" class="form-control" />
+                        <input id="orderQuantity" asp-for="vm.OrderQuantity" class="form-control"
+                               hx-get="@Url.Page("Orders", "OrderAmount")"
+                               hx-include="#unitAmount"
+                               hx-trigger="change"
+                               hx-swap="none" />
                         <span asp-validation-for="vm.OrderQuantity" class="text-danger"></span>
                     </div>
                     <div class="form-group mb-2">
-سود                        <input id=price asp-for="vm.Amount" class="form-control" />
+                        <input id="unitAmount" name="unitAmount" type="hidden" value="@Model.vm.Amount" />
+                        سود <input id="price" asp-for="vm.Amount" class="form-control" />
                         <span asp-validation-for="vm.Amount" class="text-danger"></span>
                     </div>
                     <div class="form-group mb-2" id="car">
@@ -218,8 +223,12 @@
                     
 
                     <div class="form-group mb-2 daghi">
-                        آمپر داغی
-                        <input id=usedBatteryAmper asp-for="vm.UsedBatteryAmper" class="form-control" />
+                        تعداد داغی
+                        <input id=usedBatteryAmper asp-for="vm.OldBatteryQuantity" class="form-control" />
+                    </div>
+                    <div class="form-group mb-2 daghi">
+                        مجموع آمپر داغی
+                        <input id=usedBatteryAmper asp-for="vm.OldBatteryAmper" class="form-control" />
                     </div>
                     @*  <div class="form-group mb-2">
                         برند داغی
@@ -228,14 +237,14 @@
                     </div> *@
                     <div class="form-group mb-2 daghi">
                         <span class="text-danger">*</span>
-                        <label asp-for="vm.UsedBatteryCategory" class="control-label">نوع داغی</label>
-                        <select asp-for="vm.UsedBatteryCategory"
+                        <label asp-for="vm.OldBatteryCategory" class="control-label">نوع داغی</label>
+                        <select asp-for="vm.OldBatteryCategory"
                                 asp-items="Html.GetEnumSelectList<BatteryPeykCustomers.Helpers.Enums.BatteryCategory>()"
                                 class="form-select"
                                 aria-required="true">
                             <option value=""></option>
                         </select>
-                        <span asp-validation-for="vm.UsedBatteryCategory" class="text-danger"></span>
+                        <span asp-validation-for="vm.OldBatteryCategory" class="text-danger"></span>
                     </div>
 
                     
