@@ -42,33 +42,6 @@ namespace BatteryPeykCustomers.Migrations
                     b.ToTable("Amper");
                 });
 
-            modelBuilder.Entity("BatteryPeykCustomers.Model.BankAccount", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("AccountNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<bool>("IsDefault")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AccountNumber")
-                        .IsUnique();
-
-                    b.ToTable("BankAccount");
-                });
-
             modelBuilder.Entity("BatteryPeykCustomers.Model.Battery", b =>
                 {
                     b.Property<int>("Id")
