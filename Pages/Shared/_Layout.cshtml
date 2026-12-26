@@ -18,7 +18,7 @@
     <header>
         <nav dir="rtl" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-primary border-bottom box-shadow mb-3">
             <div class="container">
-                <a class="navbar-brand" asp-page="/Index">میانبرها</a>
+                <a class="navbar-brand" href="https://old.batterypeyk-vip.ir">نسخه قدیم</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -28,9 +28,9 @@
 
                         @if (User != null && User.Identity.IsAuthenticated)
                         {
-                            <li class="nav-item">
+                           @*  <li class="nav-item">
                                 <a class="btn btn-warning" href="https://old.batterypeyk-vip.ir">نسخه قدیم</a>
-                            </li>
+                            </li> *@
                             <li class="nav-item">
                                 <a class="nav-link text-light " asp-page="/Admin/Customers/Index">مشتریان</a>
                             </li>
