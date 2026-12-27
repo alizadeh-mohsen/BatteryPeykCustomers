@@ -20,7 +20,7 @@ public class CreateModel : PageModel
     }
 
     [BindProperty]
-    public Employee Employee { get; set; } = default!;
+    public DeliveryStaff Employee { get; set; } = default!;
 
     public async Task<IActionResult> OnPostAsync()
     {
@@ -29,7 +29,7 @@ public class CreateModel : PageModel
             return Page();
         }
 
-        _context.Employee.Add(Employee);
+        _context.DeliveryStaff.Add(Employee);
         await _context.SaveChangesAsync();
 
         return RedirectToPage("./Index");

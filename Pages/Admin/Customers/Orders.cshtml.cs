@@ -53,6 +53,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 return RedirectToPage("./Index");
             }
 
+            CustomerId = customer.Id;
             vm = new CustomerViewModel
             {
                 //Address = customer.Address,
@@ -74,18 +75,12 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 .OrderBy(c => c.Name) as IQueryable<Vehicle>;
             //var ampersQuery = context.Amper.OrderBy(c => c.Amperage) as IQueryable<Amper>;
             var branchesQuery = context.Branch.OrderBy(c => c.Name) as IQueryable<Branch>;
-            var staffQuery = context.Employee.Where(c => c.EmployeeType == EmployeeType.Delivery).OrderBy(c => c.Name) as IQueryable<Employee>;
+            var staffQuery = context.DeliveryStaff.OrderBy(c => c.Name) as IQueryable<DeliveryStaff>;
             //var bankAccountsQuery = context.BankAccount.OrderByDescending(c => c.IsDefault == true) as IQueryable<BankAccount>;
 
 
             var batteryBrands = await batteryBrandsQuery.ToListAsync();
-            var vehicles = await vehiclesQuery.Select(c => new
-            {
-                Id = c.Id,
-                Name = (c.Name ?? "") + " " + (c.Department ?? "") + " " + (c.Plate ?? "")
-
-
-            }).ToListAsync();
+            var vehicles = await vehiclesQuery.ToListAsync();
             //var ampers = await ampersQuery.ToListAsync();
             var branches = await branchesQuery.ToListAsync();
             var staff = await staffQuery.ToListAsync();
@@ -135,6 +130,12 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     await PopulateData(vm.IsCompany); return Page();
                 }
 
+                if (vm.OrderQuantity <= 0)
+                {
+                    ModelState.AddModelError("vm.OrderQuantity", "تعداد باتری باید بیشتر از صفر باشد.");
+                    await PopulateData(vm.IsCompany); return Page();
+                }
+
                 #endregion
 
 
@@ -143,7 +144,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 var selectedBatteryBrand = await context.Battery.FindAsync(vm.NewBatteryId);
                 var selectedVehicle = await context.Vehicle.FindAsync(vm.VehicleId);
                 var selectedBranches = await context.Branch.FindAsync(vm.BranchId);
-                var selectedStaff = await context.Employee.FindAsync(vm.DeliveryStaffId);
+                var selectedStaff = await context.DeliveryStaff.FindAsync(vm.DeliveryStaffId);
                 //var selectedBankAccount = await context.BankAccount.FindAsync(vm.BankAccountId);
 
                 var lastOrder = await context.Order.OrderByDescending(x => x.Id).FirstOrDefaultAsync();
@@ -155,11 +156,23 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                 #region NewBatteryQuantityUpdate
 
                 var battery = await context.NewBattery
-                    .Include(b => b.Battery).
-                    ThenInclude(b => b.Amper)
-                    .FirstOrDefaultAsync(x => x.BatteryId == vm.NewBatteryId);
+                    .Include(b => b.Battery)
+                    .ThenInclude(b => b.Amper)
+                    .FirstOrDefaultAsync(x => x.BatteryId == vm.NewBatteryId && x.BranchId == vm.BranchId);
 
-                battery?.Quantity -= vm.OrderQuantity;
+                if (battery == null)
+                {
+                    ModelState.AddModelError("vm.NewBatteryId", "این باتری در شعبه انتخاب‌شده موجود نیست.");
+                    await PopulateData(vm.IsCompany); return Page();
+                }
+
+                if (battery.Quantity < vm.OrderQuantity)
+                {
+                    ModelState.AddModelError("vm.OrderQuantity", "موجودی باتری در شعبه انتخاب‌شده کافی نیست.");
+                    await PopulateData(vm.IsCompany); return Page();
+                }
+
+                battery.Quantity -= vm.OrderQuantity;
                 #endregion
 
                 #region AddOrder
@@ -173,32 +186,37 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                     CustomerId = CustomerId ?? 0,
                     DeliveryStaffId = vm.HasDelivery ? vm.DeliveryStaffId : null,
                     BatteryType = vm.IsWarrantyCustomer ? BatteryType.Warranty : BatteryType.New,
-                    Quantity = vm.OrderQuantity
+                    Quantity = vm.OrderQuantity,
+                    Plate = vm.IsCompany ? vm.Plate : null,
+                    Department = vm.IsCompany ? vm.Department : null
                 };
                 context.Order.Add(order);
 
                 #endregion
 
-                #region AddTransaction
-                var transaction = new Profit
-                {
-                    Amount = vm.Amount,
-                    Description = "فروش باتری به " + vm.Name + " " + vm.Comments,
-                };
-                context.Profit.Add(transaction);
 
-                #endregion
+                var customer = await context.Customer.FindAsync(CustomerId);
+                var description = $"{customer?.Name} بابت خرید {vm.OrderQuantity} عدد {selectedBatteryBrand?.Title}";
 
-
-                #region AddDebt
+                #region AddProfitOrDebt
                 if (vm.IsDebt)
                 {
                     var debt = new Debt
                     {
                         Amount = vm.Amount,
-                        Description = $"{vm.Name} بابت خرید باتری {vm.OrderQuantity} {selectedBatteryBrand?.Title}",
+                        Description = description,
                     };
                     context.Debt.Add(debt);
+                }
+                else
+                {
+                    var transaction = new Profit
+                    {
+                        Amount = vm.Amount,
+                        Description = description,
+                        BranchId = vm.BranchId
+                    };
+                    context.Profit.Add(transaction);
                 }
                 #endregion
 

@@ -35,14 +35,15 @@ public class QuickMoveModel(ApplicationDbContext context) : PageModel
     {
         var items = sourceBranchId.HasValue && await context.Branch.AnyAsync(branch => branch.Id == sourceBranchId.Value)
             ? await context.OldBattery.AsNoTracking()
-                .Where(stock => stock.BranchId == sourceBranchId.Value && stock.SellDate == null && stock.Amperage > 0)
+                .Where(stock => stock.BranchId == sourceBranchId.Value && stock.SellDate == null && stock.Quantity > 0)
                 .OrderBy(stock => stock.BatteryCategory)
-                .ThenBy(stock => stock.Amperage)
+                .ThenBy(stock => stock.Quantity)
                 .Select(stock => new OldBatteryMovementInput
                 {
                     OldBatteryId = stock.Id,
                     BatteryCategory = stock.BatteryCategory,
-                    AvailableAmperage = stock.Amperage
+                    AvailableAmperage = stock.Amperage,
+                    AvailableQuantity = stock.Quantity,
                 })
                 .ToListAsync()
             : [];
@@ -202,4 +203,5 @@ public class OldBatteryMovementInput
     public int AmperageToMove { get; set; }
 
     public int AvailableAmperage { get; set; }
+    public int AvailableQuantity { get; set; }
 }

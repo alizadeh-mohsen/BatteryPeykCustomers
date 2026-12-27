@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+
 using BatteryPeykCustomers.Data;
 using BatteryPeykCustomers.Helpers.Enums;
 using BatteryPeykCustomers.Model;
@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace BatteryPeykCustomers.Pages.Admin.NewBatteries;
 
@@ -97,6 +98,7 @@ public class QuickSupplyModel(ApplicationDbContext context) : PageModel
                 context.NewBattery.Add(stock);
                 stockByBattery.Add(item.BatteryId, stock);
             }
+
 
             context.WarehouseMovement.Add(new WarehouseMovement
             {

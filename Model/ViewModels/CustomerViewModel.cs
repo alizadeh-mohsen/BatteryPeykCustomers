@@ -40,6 +40,8 @@ namespace BatteryPeykCustomers.Model.ViewModel
         public int BatteryQuantity { get; set; }
         public int OrderQuantity { get; set; } = 1;
         public int OldBatteryQuantity { get; set; } = 1;
+        public string? Plate { get; set; }
+        public string? Department { get; set; }
 
 
     }

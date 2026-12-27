@@ -11,7 +11,7 @@ namespace BatteryPeykCustomers.Model
         public Customer? Customer { get; set; }
 
         public int? DeliveryStaffId { get; set; }
-        public Employee? DeliveryStaff { get; set; }
+        public DeliveryStaff? DeliveryStaff { get; set; }
 
         public int VehicleId { get; set; }
         public Vehicle? Vehicle { get; set; }
@@ -29,6 +29,8 @@ namespace BatteryPeykCustomers.Model
         public bool SmsSent { get; set; }
 
         public int Quantity { get; set; } = 1;
+        public string? Plate { get; set; }
+        public string? Department { get; set; }
 
     }
 }

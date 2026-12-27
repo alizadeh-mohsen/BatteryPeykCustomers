@@ -1,5 +1,4 @@
 using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Helpers.Enums;
 using BatteryPeykCustomers.Model;
 using BatteryPeykCustomers.Model.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -20,7 +19,7 @@ public class CreateModel : PageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        var staffQuery = _context.Employee.Where(c => c.EmployeeType == EmployeeType.Delivery).OrderBy(c => c.Name) as IQueryable<Employee>;
+        var staffQuery = _context.DeliveryStaff.OrderBy(c => c.Name) as IQueryable<DeliveryStaff>;
         var staff = await staffQuery.ToListAsync();
         ViewData["Staff"] = new SelectList(staff, "Id", "Name");
 

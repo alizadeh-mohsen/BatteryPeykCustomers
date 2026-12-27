@@ -236,7 +236,7 @@ namespace BatteryPeykCustomers.Migrations
                     b.ToTable("Delivery");
                 });
 
-            modelBuilder.Entity("BatteryPeykCustomers.Model.Employee", b =>
+            modelBuilder.Entity("BatteryPeykCustomers.Model.DeliveryStaff", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -244,13 +244,7 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("EmployeeType")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("FeePerdelivery")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("FixedSalary")
+                    b.Property<int?>("FeePerDelivery")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
@@ -260,12 +254,9 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<int?>("OvertimeFeePerDelivery")
                         .HasColumnType("int");
 
-                    b.Property<int>("Stafftype")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.ToTable("Employee");
+                    b.ToTable("DeliveryStaff");
                 });
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.NewBattery", b =>
@@ -347,6 +338,12 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.Property<int?>("DeliveryStaffId")
                         .HasColumnType("int");
+
+                    b.Property<string>("Department")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Plate")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("PurchaseDate")
                         .HasColumnType("datetime2");
@@ -436,18 +433,12 @@ namespace BatteryPeykCustomers.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Department")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("OwnerType")
                         .HasColumnType("int");
-
-                    b.Property<string>("Plate")
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -795,7 +786,7 @@ namespace BatteryPeykCustomers.Migrations
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.Delivery", b =>
                 {
-                    b.HasOne("BatteryPeykCustomers.Model.Employee", "DeliveryStaff")
+                    b.HasOne("BatteryPeykCustomers.Model.DeliveryStaff", "DeliveryStaff")
                         .WithMany()
                         .HasForeignKey("DeliveryStaffId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -860,7 +851,7 @@ namespace BatteryPeykCustomers.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BatteryPeykCustomers.Model.Employee", "DeliveryStaff")
+                    b.HasOne("BatteryPeykCustomers.Model.DeliveryStaff", "DeliveryStaff")
                         .WithMany()
                         .HasForeignKey("DeliveryStaffId");
 

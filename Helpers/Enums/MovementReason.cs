@@ -9,9 +9,9 @@ namespace BatteryPeykCustomers.Helpers.Enums
         NewSupply = 1,
         [Display(Name = "فروش")]
         Sale = 2,
-        [Display(Name = "ثبت اولیه در سیستم")]
-        InitialRegistration = 3,
-        [Display(Name = "ویرایش دستی")]
-        Edit = 4
+        [Display(Name = "انتقال بین شعب")]
+        Relocation = 3,
+        //[Display(Name = "ویرایش دستی")]
+        //Edit = 4
     }
 }

@@ -1,5 +1,4 @@
 ﻿using BatteryPeykCustomers.Data;
-using BatteryPeykCustomers.Helpers.Enums;
 using BatteryPeykCustomers.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -26,12 +25,6 @@ namespace BatteryPeykCustomers.Pages.Admin.Vehicles
         // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD
         public async Task<IActionResult> OnPostAsync()
         {
-            if (Vehicle.OwnerType != CustomerType.Company)
-            {
-                Vehicle.Plate = null;
-                Vehicle.Department = null;
-            }
-
             if (!ModelState.IsValid)
             {
                 return Page();

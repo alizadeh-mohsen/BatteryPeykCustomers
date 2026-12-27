@@ -39,6 +39,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Helpers\Enums\EmployeeType.cs" />
+    <Compile Remove="Helpers\Enums\StaffType.cs" />
+    <Compile Remove="Helpers\Enums\TransactionType.cs" />
     <Compile Remove="Model\BankAccount.cs" />
     <Compile Remove="Model\Counterparty.cs" />
     <Compile Remove="Model\Expense.cs" />

@@ -48,7 +48,7 @@
             <th>
                 مبلغ
             </th>
-           @*  
+            @*  
             <th>
                 بابت
             </th>
@@ -69,16 +69,17 @@
                     @item.Date.ToShortDateString()
                    
                 </td>
-              @*   <td>
+                @*   <td>
                     @Html.DisplayFor(model => item.BankAccount.Name)
                 </td> *@
                 <td>
+                    @item.Branch?.Name
                 </td>
-                @Html.DisplayFor(model => item.Branch.Name)
+               
                 <td>
                     @item.Amount.ToString("N0")
                 </td>
-             @*    <td>
+                @*    <td>
                     @Html.DisplayFor(model => item.Reason.Title)
                 </td>
                 <td>

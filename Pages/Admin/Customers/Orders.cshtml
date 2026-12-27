@@ -22,8 +22,9 @@
         <div class="row">
             <div class="col-md-4">
                 <form method="post">
-                   
-                   
+                    <input type="hidden" asp-for="vm.IsCompany" />
+
+
                     <div class="form-group mb-2" id="car">
                         شعبه
                         <select asp-for="vm.BranchId" class="form-select"
@@ -238,7 +239,17 @@
                         <span asp-validation-for="vm.OldBatteryCategory" class="text-danger"></span>
                     </div>
 
-                    
+                    @if (Model.vm.IsCompany)
+                    {
+                        <div class="form-group mb-2">
+                            پلاک
+                            <input asp-for="vm.Plate" class="form-control" />
+                        </div>
+                        <div class="form-group mb-2">
+                            بخش
+                            <input asp-for="vm.Department" class="form-control" />
+                        </div>
+                    }
                     <div class="form-group mb-2">
                         توضیحات
                         <textarea asp-for="vm.Comments" class="form-control"></textarea>

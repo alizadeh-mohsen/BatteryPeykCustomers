@@ -10,8 +10,6 @@ namespace BatteryPeykCustomers.Model
         [Required(ErrorMessage = "این فیلد اجباری است")]
         public required string Name { get; set; }
         public CustomerType OwnerType { get; set; }
-        public string? Plate { get; set; }
-        public string? Department { get; set; }
 
 
     }

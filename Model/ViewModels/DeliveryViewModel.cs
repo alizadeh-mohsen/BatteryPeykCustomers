@@ -9,7 +9,7 @@ namespace BatteryPeykCustomers.Model.ViewModels
         public int? OrderId { get; set; }
         public Order? Order { get; set; }
         public int DeliveryStaffId { get; set; }
-        public Employee? DeliveryStaff { get; set; }
+        public DeliveryStaff? DeliveryStaff { get; set; }
         public bool Overtime { get; set; }
         public DateTime Date { get; set; } = DateTime.Now;
 

@@ -15,10 +15,10 @@ public class IndexModel : PageModel
         _context = context;
     }
 
-    public IList<Employee> Employee { get; set; } = default!;
+    public IList<DeliveryStaff> Employee { get; set; } = default!;
 
     public async Task OnGetAsync()
     {
-        Employee = await _context.Employee.ToListAsync();
+        Employee = await _context.DeliveryStaff.ToListAsync();
     }
 }

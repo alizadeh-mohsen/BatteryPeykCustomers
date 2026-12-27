@@ -16,7 +16,7 @@ public class EditModel : PageModel
     }
 
     [BindProperty]
-    public Employee Employee { get; set; } = default!;
+    public DeliveryStaff Employee { get; set; } = default!;
 
     public async Task<IActionResult> OnGetAsync(int? id)
     {
@@ -25,7 +25,7 @@ public class EditModel : PageModel
             return NotFound();
         }
 
-        var employee = await _context.Employee.FirstOrDefaultAsync(m => m.Id == id);
+        var employee = await _context.DeliveryStaff.FirstOrDefaultAsync(m => m.Id == id);
         if (employee is null)
         {
             return NotFound();
@@ -66,6 +66,6 @@ public class EditModel : PageModel
 
     private bool EmployeeExists(int id)
     {
-        return _context.Employee.Any(e => e.Id == id);
+        return _context.DeliveryStaff.Any(e => e.Id == id);
     }
 }
