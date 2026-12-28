@@ -19,9 +19,20 @@
             @Html.DisplayFor(model => model.Order.Customer.Name) 
             |
             @Html.DisplayFor(model => model.Order.Customer.Phone)
-            
+
         </dd>
-       
+        @if (Model.Order.Customer?.CustomerType == BatteryPeykCustomers.Helpers.Enums.CustomerType.Company)
+        {
+            <dt class="col-sm-2">بخش</dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Order.Department)
+            </dd>
+            <dt class="col-sm-2">پلاک</dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Order.Plate)
+            </dd>
+        }
+
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Order.Quantity)
         </dt>
@@ -43,10 +54,10 @@
         </dd>
        
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Order.Battery)
+            @Html.DisplayNameFor(model => model.Order.NewBattery)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Order.Battery.Battery.Title)
+            @Html.DisplayFor(model => model.Order.NewBattery.Battery.Title)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Order.BatteryType)

@@ -36,13 +36,13 @@ namespace BatteryPeykCustomers.Pages.Admin.Customers
                         Name = c.Customer.Name,
                         Phone = c.Customer.Phone,
                         Make = c.Vehicle.Name,
-                        Battery = c.Battery.Battery.Title,
+                        Battery = c.NewBattery.Battery.Title,
                         PurchaseDate = c.PurchaseDate,
                         ReplaceDate = c.ReplaceDate,
-                        LifeExpectancy = c.Battery.Battery.Brand.LifeExpectancy,
+                        LifeExpectancy = c.NewBattery.Battery.Brand.LifeExpectancy,
                         Address = c.Customer.Address,
                         Comments = c.Comments,
-                        Guaranty = c.Battery.Battery.Brand.Warranty,
+                        Guaranty = c.NewBattery.Battery.Brand.Warranty,
                         VipLink = "https://batterypeyk.com/vip.html?m=" + c.Customer.Phone
 
 

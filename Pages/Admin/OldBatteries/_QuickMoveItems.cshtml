@@ -9,7 +9,7 @@ else
     @for (var index = 0; index < Model.Count; index++)
     {
         var item = Model[index];
-        <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="list-group-item stock-item d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div class="flex-grow-1">
                 <div class="fw-semibold">@Html.DisplayFor(model => model[index].BatteryCategory)</div>
                 <div class="text-muted small">موجودی: @item.AvailableAmperage.ToString("N0") آمپر</div>

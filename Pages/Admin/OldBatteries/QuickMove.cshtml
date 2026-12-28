@@ -44,6 +44,10 @@
             <strong>موجودی داغی شعبه مبدأ</strong>
             <span>مجموع آمپر انتقالی: <strong id="selected-total" aria-live="polite">0</strong></span>
         </div>
+        <div class="card-body border-bottom">
+            <label for="stock-filter" class="form-label">جستجو در فهرست</label>
+            <input id="stock-filter" type="search" class="form-control" placeholder="نوع یا ویژگی داغی" autocomplete="off">
+        </div>
         <div id="stock-items" class="list-group list-group-flush">
             @if (!Model.SourceBranchId.HasValue)
             {
@@ -76,6 +80,17 @@
     <partial name="_ValidationScriptsPartial" />
     <script>
         (() => {
+            const stockFilter = document.getElementById('stock-filter');
+
+            function applyStockFilter() {
+                const query = stockFilter.value.trim().toLocaleLowerCase();
+                document.querySelectorAll('#stock-items .stock-item').forEach(item => {
+                    item.classList.toggle('d-none', query.length > 0 && !item.textContent.toLocaleLowerCase().includes(query));
+                });
+            }
+
+            stockFilter.addEventListener('input', applyStockFilter);
+
             function updateTotal() {
                 const inputs = Array.from(document.querySelectorAll('input[name$=".AmperageToMove"]'));
                 const sum = inputs.reduce((value, input) => value + (Number.parseInt(input.value, 10) || 0), 0);
@@ -99,7 +114,11 @@
                 input.dispatchEvent(new Event('input', { bubbles: true }));
             });
 
-            document.body.addEventListener('htmx:afterSwap', updateTotal);
+            document.body.addEventListener('htmx:afterSwap', () => {
+                applyStockFilter();
+                updateTotal();
+            });
+            applyStockFilter();
             updateTotal();
         })();
     </script>

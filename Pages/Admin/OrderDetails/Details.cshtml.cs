@@ -25,7 +25,8 @@ public class DetailsModel : PageModel
 
         var orderQuery = _context.Order.AsQueryable().AsNoTracking()
             .Include(o => o.Customer)
-            .Include(o => o.Battery).ThenInclude(o => o.Battery)
+            .Include(o => o.NewBattery)
+            .ThenInclude(o => o.Battery)
             .Include(o => o.Vehicle)
             .Include(o => o.DeliveryStaff);
 

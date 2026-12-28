@@ -43,7 +43,7 @@ namespace BatteryPeykCustomers.Controllers
             {
                 carDtos.Add(new CarDto
                 {
-                    Battery = order.Battery?.Battery?.Title,
+                    Battery = order.NewBattery?.Battery?.Title,
                     Make = order.Vehicle.Name,
                     Expire = setExpire(order.ReplaceDate),
                     PurchaseDate = order.PurchaseDate.ToShortDateString(),

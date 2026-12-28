@@ -17,7 +17,7 @@ namespace BatteryPeykCustomers.Model
         public Vehicle? Vehicle { get; set; }
 
         public int BatteryId { get; set; }
-        public NewBattery? Battery { get; set; }
+        public NewBattery? NewBattery { get; set; }
         public BatteryType BatteryType { get; set; }
 
         public DateTime PurchaseDate { get; set; }

@@ -4,6 +4,7 @@
 @{
     ViewData["Title"] = "Index";
 }
+<link rel="stylesheet" href="~/css/persianDatepicker-default.css" />
 
 
 
@@ -15,28 +16,52 @@
     @Model.CustomerName
 </p>
 
+<form method="get" asp-page="./Index" class="row g-2 mb-3">
+    <input type="hidden" name="customerId" value="@Model.CustomerId" />
+    <div class="form-group mb-3">
+        از تاریخ
+        <input type="text" id="input1" class="form-control" />
+        <input style="display:none" type="text" id="from" asp-for="PurchaseDateFrom" />
+    </div>
+    <div class="form-group mb-2">
+        تا تاریخ
+        <input type="text" id="input2" class="form-control" />
+        <input style="display:none" type="text" id="to" asp-for="PurchaseDateTo" />
+    </div>
+    @if (Model.IsCompany)
+    {
+        <div class="col-auto">
+            <label asp-for="DepartmentFilter" class="form-label">بخش</label>
+            <input asp-for="DepartmentFilter" class="form-control" />
+        </div>
+        <div class="col-auto">
+            <label asp-for="PlateFilter" class="form-label">پلاک</label>
+            <input asp-for="PlateFilter" class="form-control" />
+        </div>
+    }
+    <div class="col-auto align-self-end">
+        <button type="submit" class="btn btn-primary">جستجو</button>
+        <a asp-page="./Index" asp-route-customerId="@Model.CustomerId" class="btn btn-secondary">پاک کردن</a>
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+    </div>
+</form>
+
 <table class="table">
     <thead>
         <tr>
-           
-            <th>
-                ماشین
-            </th>
-            <th>
-                باتری
-                <th>
-                    تاریخ خرید
-                </th>
-                <th>
-                    تاریخ تعویض
-                </th>
-           
-                <th>
-                    تعداد سفارش
-                </th>
-                <th></th>
-            </tr>
-        </thead>
+            <th>ماشین</th>
+            <th>باتری</th>
+            <th>تاریخ خرید</th>
+            <th>تاریخ تعویض</th>
+            <th>تعداد سفارش</th>
+            @if (Model.IsCompany)
+            {
+                <th>بخش</th>
+                <th>پلاک</th>
+            }
+            <th></th>
+        </tr>
+    </thead>
         <tbody>
             @foreach (var item in Model.Order)
             {
@@ -47,7 +72,7 @@
                         @Html.DisplayFor(model => item.Vehicle.Name)
                     </td>
                     <td>
-                        @Html.DisplayFor(model => item.Battery.Battery.Title)
+                        @Html.DisplayFor(model => item.NewBattery.Battery.Title)
                     </td>
             
                     <td>
@@ -60,6 +85,11 @@
                     <td>
                         @Html.DisplayFor(model => item.Quantity)
                     </td>
+                    @if (Model.IsCompany)
+                    {
+                        <td>@Html.DisplayFor(model => item.Department)</td>
+                        <td>@Html.DisplayFor(model => item.Plate)</td>
+                    }
                     <td>
                         <a asp-page="./Edit" asp-route-id="@item.Id" style="text-decoration:none" class="text-success"> <i class="bi bi-pencil-square ms-2" style="font-size:1.5rem"></i> </a> |
                         <a asp-page="./Delete" asp-route-id="@item.Id" style="text-decoration:none" class="text-danger"><i class="bi bi-trash-fill ms-2" style="font-size:1.5rem"></i> </a> |
@@ -69,4 +99,30 @@
             }
         </tbody>
     </table>
-    
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+
+        <script src="~/js/persianDatepicker.js"></script>
+        <script type="text/javascript">
+            $(function () {
+                $("#input1, #input2").persianDatepicker(
+                    {
+                        cellWidth: 30,
+                        cellHeight: 30,
+                        fontSize: 14,
+
+                        onSelect: function () {
+
+                            let fromDateValue = $("#input1").attr("data-gdate") || "";
+                            let toDateValue = $("#input2").attr("data-gdate") || "";
+                            $("#from").val(fromDateValue);
+                            $("#to").val(toDateValue);
+                        }
+                    }
+                );
+            });
+        </script>
+
+    }
+}

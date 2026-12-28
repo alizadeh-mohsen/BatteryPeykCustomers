@@ -1,0 +1,28 @@
+@model List<BatteryPeykCustomers.Pages.Admin.WarrantyBatteries.WarrantyBatteryMovementInput>
+
+@if (Model.Count == 0)
+{
+    <div class="list-group-item text-muted">موجودی قابل انتقالی در این شعبه وجود ندارد.</div>
+}
+else
+{
+    @for (var index = 0; index < Model.Count; index++)
+    {
+        var item = Model[index];
+        <div class="list-group-item stock-item d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="flex-grow-1">
+                <div class="fw-semibold">@item.BatteryTitle</div>
+                <div class="text-muted small">نوع گارانتی: @Html.DisplayFor(model => model[index].WarrantyType)</div>
+                <div class="text-muted small">موجودی: @item.AvailableQuantity.ToString("N0") عدد</div>
+                <input type="hidden" name="Items[@index].WarrantyBatteryId" value="@item.WarrantyBatteryId" />
+                <input type="hidden" name="Items[@index].BatteryId" value="@item.BatteryId" />
+                <input type="hidden" name="Items[@index].WarrantyType" value="@((int)item.WarrantyType)" />
+            </div>
+            <div class="d-flex align-items-center gap-2" dir="ltr">
+                <button type="button" class="btn btn-outline-secondary quantity-step" data-step="-1" aria-label="کاهش تعداد">−</button>
+                <input name="Items[@index].QuantityToMove" value="@item.QuantityToMove" class="form-control text-center quantity-input" type="number" min="0" max="@item.AvailableQuantity" inputmode="numeric" style="width: 7rem" aria-label="تعداد انتقالی @item.BatteryTitle" />
+                <button type="button" class="btn btn-outline-primary quantity-step" data-step="1" aria-label="افزایش تعداد">+</button>
+            </div>
+        </div>
+    }
+}

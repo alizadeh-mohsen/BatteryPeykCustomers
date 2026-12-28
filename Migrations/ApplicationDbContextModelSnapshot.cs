@@ -342,6 +342,9 @@ namespace BatteryPeykCustomers.Migrations
                     b.Property<string>("Department")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("NewBatteryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Plate")
                         .HasColumnType("nvarchar(max)");
 
@@ -362,11 +365,11 @@ namespace BatteryPeykCustomers.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BatteryId");
-
                     b.HasIndex("CustomerId");
 
                     b.HasIndex("DeliveryStaffId");
+
+                    b.HasIndex("NewBatteryId");
 
                     b.HasIndex("VehicleId");
 
@@ -839,12 +842,6 @@ namespace BatteryPeykCustomers.Migrations
 
             modelBuilder.Entity("BatteryPeykCustomers.Model.Order", b =>
                 {
-                    b.HasOne("BatteryPeykCustomers.Model.NewBattery", "Battery")
-                        .WithMany()
-                        .HasForeignKey("BatteryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("BatteryPeykCustomers.Model.Customer", "Customer")
                         .WithMany("Orders")
                         .HasForeignKey("CustomerId")
@@ -855,17 +852,21 @@ namespace BatteryPeykCustomers.Migrations
                         .WithMany()
                         .HasForeignKey("DeliveryStaffId");
 
+                    b.HasOne("BatteryPeykCustomers.Model.NewBattery", "NewBattery")
+                        .WithMany()
+                        .HasForeignKey("NewBatteryId");
+
                     b.HasOne("BatteryPeykCustomers.Model.Vehicle", "Vehicle")
                         .WithMany()
                         .HasForeignKey("VehicleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Battery");
-
                     b.Navigation("Customer");
 
                     b.Navigation("DeliveryStaff");
+
+                    b.Navigation("NewBattery");
 
                     b.Navigation("Vehicle");
                 });

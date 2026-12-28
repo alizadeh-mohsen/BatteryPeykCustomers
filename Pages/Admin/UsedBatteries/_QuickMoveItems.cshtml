@@ -1,0 +1,26 @@
+@model List<BatteryPeykCustomers.Pages.Admin.UsedBatteries.UsedBatteryMovementInput>
+
+@if (Model.Count == 0)
+{
+    <div class="list-group-item text-muted">موجودی قابل انتقالی در این شعبه وجود ندارد.</div>
+}
+else
+{
+    @for (var index = 0; index < Model.Count; index++)
+    {
+        var item = Model[index];
+        <div class="list-group-item stock-item d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="flex-grow-1">
+                <div class="fw-semibold">@item.Amperage.ToString("N0") آمپر</div>
+                <div class="text-muted small">موجودی: @item.AvailableQuantity.ToString("N0") عدد</div>
+                <input type="hidden" name="Items[@index].UsedBatteryId" value="@item.UsedBatteryId" />
+                <input type="hidden" name="Items[@index].Amperage" value="@item.Amperage" />
+            </div>
+            <div class="d-flex align-items-center gap-2" dir="ltr">
+                <button type="button" class="btn btn-outline-secondary quantity-step" data-step="-1" aria-label="کاهش تعداد">−</button>
+                <input name="Items[@index].QuantityToMove" value="@item.QuantityToMove" class="form-control text-center quantity-input" type="number" min="0" max="@item.AvailableQuantity" inputmode="numeric" style="width: 7rem" aria-label="تعداد انتقالی @item.Amperage آمپر" />
+                <button type="button" class="btn btn-outline-primary quantity-step" data-step="1" aria-label="افزایش تعداد">+</button>
+            </div>
+        </div>
+    }
+}

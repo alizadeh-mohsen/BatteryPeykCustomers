@@ -51,6 +51,12 @@ namespace System
             return date.ToString(format, GetPersianCulture());
         }
 
+        public static DateTime ToGregorainDate(this string? PurchaseDateFrom)
+        {
+            return DateTime.ParseExact(PurchaseDateFrom, "yyyy/MM/dd", CultureInfo.InvariantCulture,
+                    DateTimeStyles.None);
+        }
+
         public static string GetDisplayName(this Enum value)
         {
             var field = value.GetType().GetField(value.ToString());
