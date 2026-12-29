@@ -16,9 +16,11 @@ namespace BatteryPeykCustomers.Model
 
         //public int? FixedSalary { get; set; }
 
-        public int? FeePerDelivery { get; set; }
+        [Required(ErrorMessage = "این فیلد اجباری است")]
+        public int FeePerDelivery { get; set; }
 
-        public int? OvertimeFeePerDelivery { get; set; }
+        [Required(ErrorMessage = "این فیلد اجباری است")]
+        public int OvertimeFeePerDelivery { get; set; }
 
         //public EmployeeType EmployeeType { get; set; }
 
