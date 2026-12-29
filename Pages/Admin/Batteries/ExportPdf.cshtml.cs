@@ -57,7 +57,7 @@ namespace BatteryPeykCustomers.Pages.Admin.Batteries
                     page.Size(PageSizes.A5);
                     page.Margin(20);
                     page.PageColor(Colors.White);
-                    page.DefaultTextStyle(x => x.FontSize(12));
+                    page.DefaultTextStyle(x => x.FontFamily("Shabnam FD").FontSize(12));
 
                     //page.Header().Text("گزارش انبار - " + DateTime.Now.ToString("yyyy/MM/dd HH:mm")).SemiBold().FontSize(16).AlignCenter();
                     page.Header().Column(column =>
